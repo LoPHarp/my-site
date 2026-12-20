@@ -4,7 +4,7 @@ import Magnetic from '../components/Magnetic.jsx'
 import Marquee from '../components/Marquee.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { projects } from '../data/projects.js'
-import { services } from '../data/services.js'
+import { services, process as steps } from '../data/services.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle, revealBlocks, parallax, drawPaths } from '../lib/effects.js'
 
@@ -44,6 +44,7 @@ export default function Home() {
     parallax(el)
     el.querySelectorAll('.big-title').forEach((t) => revealTitle(t, { scroll: true }))
     drawPaths(el.querySelector('.flow__svg'), el.querySelector('.flow'), { start: 'top 65%', end: 'center 45%', scrub: 1 })
+    drawPaths(el.querySelector('.how__line'), el.querySelector('.how__wrap'), { start: 'top 70%', end: 'bottom 70%', scrub: 1 })
     if (!reduceMotion) {
       gsap.from(el.querySelectorAll('.flow__node'), {
         scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.25,
@@ -59,12 +60,21 @@ export default function Home() {
         <div className="orb orb--b" />
         <div className="hero__inner">
           <p className="kicker hero__fade">Разработчик · под заказ</p>
-          <h1 className="display hero__title">Делаю то, что работает красиво</h1>
+          <h1 className="display hero__title">Делаю то, что работает <span className="grad">красиво</span></h1>
+          <svg className="trace hero__fade" viewBox="0 0 600 40" fill="none" aria-hidden="true">
+            <path className="trace__base" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
+            <path className="trace__pulse" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
+            <circle cx="140" cy="6" r="3" /><circle cx="280" cy="20" r="3" /><circle cx="420" cy="34" r="3" /><circle cx="540" cy="20" r="3" />
+          </svg>
           <p className="lead hero__fade">Приложения, сайты, демоны, Telegram-боты и автоматизации. От идеи до запуска.</p>
           <div className="hero__cta hero__fade">
             <Magnetic><TLink to="/works" className="btn btn--solid" data-cursor="link">Смотреть работы →</TLink></Magnetic>
             <Magnetic><TLink to="/contacts" className="btn" data-cursor="link">Написать</TLink></Magnetic>
           </div>
+        </div>
+        <div className="hero__photo hero__fade" aria-hidden="true">
+          <span className="hero__ring" />
+          <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="" />
         </div>
         <div className="scroll-hint hero__fade"><span />scroll</div>
       </section>
@@ -82,6 +92,17 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section about">
+        <div className="about__photo" data-reveal>
+          <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="Denys" />
+        </div>
+        <div className="about__text">
+          <p className="kicker" data-reveal>Обо мне</p>
+          <h2 className="display big-title">Привет, я Denys</h2>
+          <p className="lead" data-reveal>Разрабатываю приложения, сайты, демоны и ботов. Люблю, когда всё работает быстро и выглядит достойно. Текст про себя заменим на ваш.</p>
+        </div>
+      </section>
+
       <section className="section flow">
         <p className="kicker" data-reveal>Как это связано</p>
         <h2 className="display big-title">Два инструмента, один результат</h2>
@@ -93,6 +114,22 @@ export default function Home() {
           <g className="flow__node"><rect x="30" y="290" width="220" height="80" rx="40" /><text x="140" y="336" textAnchor="middle">Рассыльщик</text></g>
           <g className="flow__node flow__node--hub"><rect x="690" y="170" width="300" height="100" rx="50" /><text x="840" y="226" textAnchor="middle">Telegram-инструмент</text></g>
         </svg>
+      </section>
+
+      <section className="section how">
+        <p className="kicker" data-reveal>Как я работаю</p>
+        <h2 className="display big-title">От идеи до запуска</h2>
+        <div className="how__wrap">
+          <svg className="how__line" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M2 0 V100" /></svg>
+          {steps.map((st) => (
+            <div className="how__step" key={st.n} data-reveal>
+              <span className="how__dot" />
+              <span className="how__n">{st.n}</span>
+              <h3>{st.title}</h3>
+              <p>{st.text}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="section">

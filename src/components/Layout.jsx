@@ -1,10 +1,12 @@
-import { createContext, useCallback, useContext, useRef } from 'react'
+import { createContext, useCallback, useContext, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap.js'
 import { useLenisInstance } from './SmoothScroll.jsx'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import Cursor from './Cursor.jsx'
+import CursorSwitch from './CursorSwitch.jsx'
+import CircuitBackground from './CircuitBackground.jsx'
 
 const TransitionContext = createContext(() => {})
 export const useTransitionNav = () => useContext(TransitionContext)
@@ -16,6 +18,8 @@ export default function Layout({ children }) {
   const veil = useRef(null)
   const label = useRef(null)
   const busy = useRef(false)
+  const [cursor, setCursorState] = useState(() => localStorage.getItem('cursor') || 'blob')
+  const setCursor = (m) => { localStorage.setItem('cursor', m); setCursorState(m) }
 
   // Первый заход: занавес уезжает вверх.
   useGSAP(() => {
@@ -48,7 +52,9 @@ export default function Layout({ children }) {
 
   return (
     <TransitionContext.Provider value={go}>
-      <Cursor />
+      <CircuitBackground />
+      <Cursor mode={cursor} />
+      <CursorSwitch mode={cursor} setMode={setCursor} />
       <Header />
       <main key={location.pathname}>{children}</main>
       <Footer />
