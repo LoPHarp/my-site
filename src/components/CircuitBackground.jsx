@@ -48,7 +48,11 @@ export default function CircuitBackground() {
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) ctx.fillRect(i * CELL - 1, j * CELL - 1, 3, 3)
     }
 
-    const frame = () => {
+    let last = 0
+    const frame = (t = 0) => {
+      raf = requestAnimationFrame(frame)
+      if (document.hidden || t - last < 33) return
+      last = t
       ctx.clearRect(0, 0, W, H)
       drawGrid()
       ctx.font = '12px monospace'
@@ -77,11 +81,10 @@ export default function CircuitBackground() {
         ctx.strokeStyle = g; ctx.lineWidth = 2
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + tx, y + ty); ctx.stroke()
         ctx.fillStyle = `rgba(198,255,61,${fade})`
-        ctx.shadowColor = '#c6ff3d'; ctx.shadowBlur = 8
         ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill()
-        ctx.shadowBlur = 0
+        ctx.fillStyle = `rgba(198,255,61,${0.18 * fade})`
+        ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill()
       }
-      raf = requestAnimationFrame(frame)
     }
 
     resize()

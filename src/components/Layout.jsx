@@ -4,7 +4,6 @@ import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap.js'
 import { useLenisInstance } from './SmoothScroll.jsx'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
-import Cursor from './Cursor.jsx'
 import CircuitBackground from './CircuitBackground.jsx'
 
 const TransitionContext = createContext(() => {})
@@ -50,7 +49,6 @@ export default function Layout({ children }) {
   return (
     <TransitionContext.Provider value={go}>
       <CircuitBackground />
-      <Cursor />
       <Header />
       <main key={location.pathname}>{children}</main>
       <Footer />

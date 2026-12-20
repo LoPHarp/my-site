@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import TLink from '../components/TLink.jsx'
 import Magnetic from '../components/Magnetic.jsx'
-import HeroTitle, { TITLE_MODES } from '../components/HeroTitle.jsx'
+import HeroTitle from '../components/HeroTitle.jsx'
 import Marquee from '../components/Marquee.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { projects } from '../data/projects.js'
@@ -42,11 +42,6 @@ function makeCodeTexture() {
 
 export default function Home() {
   const root = useRef(null)
-  const [titleMode, setTitleModeState] = useState(() => {
-    const v = localStorage.getItem('titleMode')
-    return TITLE_MODES.some((m) => m.id === v) ? v : 'base'
-  })
-  const setTitleMode = (m) => { localStorage.setItem('titleMode', m); setTitleModeState(m) }
 
   useEffect(() => {
     document.documentElement.style.setProperty('--code-tex', `url(${makeCodeTexture()})`)
@@ -98,7 +93,7 @@ export default function Home() {
         <div className="orb orb--b" />
         <div className="hero__inner">
           <p className="kicker hero__fade">Разработчик · под заказ</p>
-          <HeroTitle key={titleMode} mode={titleMode} />
+          <HeroTitle />
           <svg className="trace hero__fade" viewBox="0 0 600 40" fill="none" aria-hidden="true">
             <path className="trace__base" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
             <path className="trace__pulse" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
@@ -115,13 +110,6 @@ export default function Home() {
         </div>
         <div className="scroll-hint hero__fade"><span />scroll</div>
       </section>
-
-      <div className="title-switch" data-cursor>
-        <span>Заголовок</span>
-        {TITLE_MODES.map((m, i) => (
-          <button key={m.id} className={titleMode === m.id ? 'is-on' : ''} onClick={() => setTitleMode(m.id)} title={m.label}>{i + 1}</button>
-        ))}
-      </div>
 
       <Marquee items={stack} />
 
