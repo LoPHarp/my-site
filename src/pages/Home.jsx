@@ -9,7 +9,10 @@ import { services, process as steps } from '../data/services.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle, revealBlocks, parallax, drawPaths } from '../lib/effects.js'
 
-const stack = ['React', 'Node.js', 'Python', 'Telegram', 'WebSocket', 'ESP32', 'PostgreSQL', 'Docker']
+const stack = [
+  'Python', 'Telegram', 'React', 'Node.js', 'WebSocket', 'ESP32', 'PostgreSQL', 'Docker', 'TypeScript', 'asyncio', 'Telethon',
+  'SQLite', 'Nginx', 'Linux', 'Go', 'C++', 'PlatformIO', 'systemd', 'REST API', 'AES-GCM', 'Argon2', 'GSAP', 'Vite', 'Git',
+]
 
 const CODE = [
   'const app = express()', 'app.post("/order", async (req) => {', '  await db.insert(order)', '  bot.sendMessage(chatId, text)', '})',
@@ -99,7 +102,7 @@ export default function Home() {
             <path className="trace__pulse" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
             <circle cx="140" cy="6" r="3" /><circle cx="280" cy="20" r="3" /><circle cx="420" cy="34" r="3" /><circle cx="540" cy="20" r="3" />
           </svg>
-          <p className="lead hero__fade">Приложения, сайты, демоны, Telegram-боты и автоматизации. От идеи до запуска.</p>
+          <p className="lead hero__fade">Приложения и сайты, бэкенд и демоны, Telegram-боты и парсеры, автоматизации и интеграции, 2D-игры, устройства на ESP32. От идеи до запуска.</p>
           <div className="hero__cta hero__fade">
             <Magnetic><TLink to="/works" className="btn btn--solid" data-cursor="link" data-label="смотреть">Смотреть работы →</TLink></Magnetic>
             <Magnetic><TLink to="/contacts" className="btn" data-cursor="link" data-label="написать">Написать</TLink></Magnetic>
