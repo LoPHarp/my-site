@@ -9,13 +9,14 @@ export default function CircuitBackground() {
     const c = ref.current
     const ctx = c.getContext('2d')
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const CELL = 64
+    let CELL = 64
     let W = 0, H = 0, cols = 0, rows = 0
     let pulses = []
     let digits = []
     let raf
 
     const resize = () => {
+      CELL = 64 * (parseFloat(getComputedStyle(document.documentElement).fontSize) / 16)
       W = window.innerWidth; H = window.innerHeight
       c.width = W * dpr; c.height = H * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)

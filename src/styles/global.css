@@ -236,8 +236,8 @@ ul { list-style: none; padding: 0; }
 .footer__row { display: flex; gap: 2rem; margin-top: 4rem; color: var(--muted); font-size: 0.9rem; }
 .footer__row a:hover { color: var(--accent); }
 
-/* Компактный режим (примерно от 150% масштаба браузера): фото уходит в «Обо мне», текст по центру и крупнее. */
-@media (max-width: 1300px) {
+/* Компактный режим (масштаб браузера выше ~200% или узкий экран): фото уходит в «Обо мне», текст по центру и крупнее. */
+@media (max-width: 959px) {
   .hero { justify-content: center; text-align: center; }
   .hero__photo { display: none; }
   .hero__inner { display: flex; flex-direction: column; align-items: center; }

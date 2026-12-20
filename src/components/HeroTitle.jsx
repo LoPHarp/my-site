@@ -48,7 +48,7 @@ export default function HeroTitle() {
         const tx = r.left - box.left + r.width / 2, ty = r.top - box.top + r.height * 0.53
         mx.fillText(ch.textContent.toUpperCase(), tx, ty); mx.strokeText(ch.textContent.toUpperCase(), tx, ty)
       })
-      const CELL = 6
+      const CELL = 6 * (parseFloat(getComputedStyle(document.documentElement).fontSize) / 16)
       const cols = Math.ceil(box.width / CELL), rows = Math.ceil(box.height / CELL)
       const data = mx.getImageData(0, 0, mask.width, mask.height).data
       const cells = []
@@ -58,11 +58,11 @@ export default function HeroTitle() {
         if (data[(py * mask.width + px) * 4 + 3] > 90) cells.push({ x: i * CELL, y: j * CELL, s: Math.floor(Math.random() * SYMBOLS.length) })
       }
       // Атлас символов в двух цветах: рисуем drawImage вместо fillText (в разы дешевле).
-      const GS = Math.ceil((CELL + 6) * dpr)
+      const GS = Math.ceil(CELL * 2 * dpr)
       const atlas = document.createElement('canvas')
       atlas.width = GS * SYMBOLS.length; atlas.height = GS * 2
       const ax = atlas.getContext('2d')
-      ax.font = `800 ${(CELL + 4) * dpr}px ui-monospace, Menlo, Consolas, monospace`
+      ax.font = `800 ${CELL * 1.67 * dpr}px ui-monospace, Menlo, Consolas, monospace`
       ax.textBaseline = 'top'
       for (let k = 0; k < SYMBOLS.length; k++) {
         ax.fillStyle = 'rgb(246,244,238)'; ax.fillText(SYMBOLS[k], k * GS, 0)
