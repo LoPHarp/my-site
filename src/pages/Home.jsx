@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import TLink from '../components/TLink.jsx'
 import Magnetic from '../components/Magnetic.jsx'
 import Marquee from '../components/Marquee.jsx'
@@ -10,8 +10,41 @@ import { revealTitle, revealBlocks, parallax, drawPaths, flickerLamp } from '../
 
 const stack = ['React', 'Node.js', 'Python', 'Telegram', 'WebSocket', 'ESP32', 'PostgreSQL', 'Docker']
 
+const CODE = [
+  'const app = express()', 'app.post("/order", async (req) => {', '  await db.insert(order)', '  bot.sendMessage(chatId, text)', '})',
+  'socket.on("message", (data) => {', '  queue.push(parse(data))', '})', 'SELECT * FROM orders WHERE paid', 'git push origin main', 'def parse(chat):', '  return [m for m in chat if m.new]',
+  'while (true) { await tick() }', 'import { gsap } from "gsap"', 'systemctl restart daemon', 'return res.json({ ok: true })',
+]
+
+// Текстура для крупных букв: строки кода, светлые на белом.
+function makeCodeTexture() {
+  const c = document.createElement('canvas')
+  c.width = 960; c.height = 480
+  const x = c.getContext('2d')
+  x.fillStyle = '#f4f2ec'; x.fillRect(0, 0, c.width, c.height)
+  x.font = '600 15px "JetBrains Mono", ui-monospace, Menlo, monospace'
+  x.textBaseline = 'top'
+  const kw = /\b(const|await|async|return|import|from|while|true|def|SELECT|FROM|WHERE|git|push)\b/g
+  for (let row = 0; row < 23; row++) {
+    const line = CODE[(row * 5) % CODE.length]
+    let px = ((row * 97) % 200) - 100
+    for (let rep = 0; rep < 3; rep++) {
+      let last = 0, m
+      kw.lastIndex = 0
+      const seg = (txt, col) => { x.fillStyle = col; x.fillText(txt, px, row * 21 + 2); px += x.measureText(txt).width }
+      while ((m = kw.exec(line))) { seg(line.slice(last, m.index), 'rgba(40,44,52,0.17)'); seg(m[0], 'rgba(30,140,60,0.3)'); last = m.index + m[0].length }
+      seg(line.slice(last) + '   ', 'rgba(40,44,52,0.17)')
+    }
+  }
+  return c.toDataURL('image/png')
+}
+
 export default function Home() {
   const root = useRef(null)
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--code-tex', `url(${makeCodeTexture()})`)
+  }, [])
 
   useGSAP(() => {
     const el = root.current

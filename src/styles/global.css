@@ -61,6 +61,7 @@ ul { list-style: none; padding: 0; }
 }
 .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 40ch; margin-top: 2rem; }
 .line { overflow: hidden; }
+.is-revealed .line, .is-revealed .line-mask { overflow: visible !important; clip-path: none !important; }
 .display [class*="word"], .display .word { display: inline-block; white-space: nowrap; }
 
 /* Шапка */
@@ -92,11 +93,11 @@ ul { list-style: none; padding: 0; }
 .cur-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cursor-layer { display: none; }
 .has-cursor .cursor-layer { display: block; }
-.cursor-switch { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: none; align-items: center; gap: 0.35rem; padding: 0.35rem 0.5rem 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(7,7,10,0.7); backdrop-filter: blur(8px); font-size: 0.75rem; color: var(--muted); }
-.has-cursor .cursor-switch { display: flex; }
-.cursor-switch button { width: 26px; height: 26px; border-radius: 50%; font-size: 0.8rem; transition: background 0.2s, color 0.2s; }
-.cursor-switch button:hover { background: var(--line); }
-.cursor-switch button.is-on { background: var(--accent); color: #000; }
+.cur-chip { position: absolute; top: 0; left: 0; padding: 0.2rem 0.6rem; border-radius: 6px; background: rgba(7,7,10,0.85); border: 1px solid rgba(198,255,61,0.5); font: 600 0.8rem/1.2 ui-monospace, Menlo, Consolas, monospace; color: var(--accent); opacity: 0; transition: opacity 0.08s; white-space: nowrap; }
+.cur-chip.is-on { opacity: 1; }
+.cur-chip span::before { content: '> '; opacity: 0.6; }
+.cur-chip b { display: inline-block; width: 0.5em; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: blink 0.7s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
 /* Занавес перехода */
 .veil {
@@ -109,24 +110,34 @@ ul { list-style: none; padding: 0; }
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 8rem var(--pad) 5rem; overflow: hidden; }
 .hero__inner { position: relative; z-index: 2; }
 .hero__title { max-width: 12ch; }
-/* Крупные буквы заголовка: текстура платы с пробегающим бликом. */
+/* Крупные буквы заголовка: белые, внутри строки кода, по ним пробегает блик. */
 .hero__title .char {
   color: transparent;
   -webkit-background-clip: text; background-clip: text;
   background-attachment: fixed;
   background-image:
-    linear-gradient(105deg, transparent 42%, rgba(198,255,61,0.95) 50%, transparent 58%),
-    radial-gradient(circle at 7px 7px, rgba(7,7,10,0.55) 1.6px, transparent 2.2px),
-    repeating-linear-gradient(90deg, rgba(7,7,10,0.2) 0 2px, transparent 2px 14px),
-    repeating-linear-gradient(0deg, rgba(7,7,10,0.2) 0 2px, transparent 2px 14px),
-    linear-gradient(180deg, #f6f4ee, #cfd8c0);
-  background-size: 260% 100%, 28px 28px, auto, auto, auto;
-  background-repeat: no-repeat, repeat, repeat, repeat, no-repeat;
-  animation: sheen 7s ease-in-out infinite;
+    linear-gradient(105deg, transparent 42%, rgba(198,255,61,0.9) 50%, transparent 58%),
+    var(--code-tex, linear-gradient(#f6f4ee, #f6f4ee));
+  background-size: 260% 100%, 960px 480px;
+  background-repeat: no-repeat, repeat;
+  animation: sheen 7s ease-in-out infinite, codescroll 40s linear infinite;
 }
-@keyframes sheen { 0%, 55% { background-position: 130% 0, 0 0, 0 0, 0 0, 0 0; } 100% { background-position: -80% 0, 0 0, 0 0, 0 0, 0 0; } }
-.hero__title .grad .char { background: none; -webkit-background-clip: border-box; background-clip: border-box; animation: none; color: var(--accent); }
-.hero__title .grad { color: var(--accent); text-shadow: 0 0 40px rgba(198,255,61,0.45); }
+@keyframes sheen { 0%, 55% { background-position-x: 130%, 0; } 100% { background-position-x: -80%, 0; } }
+@keyframes codescroll { to { background-position-y: 0, 480px; } }
+.hero__title .grad .char {
+  --lamp: 1;
+  background: linear-gradient(180deg, #fbffe9 0%, #e3ff8a 28%, #c6ff3d 55%, #8fd400 100%);
+  -webkit-background-clip: text; background-clip: text;
+  background-attachment: scroll; background-size: 100% 100%; background-repeat: no-repeat; background-position: 0 0;
+  animation: none; color: transparent;
+  opacity: calc(0.28 + 0.72 * var(--lamp));
+  filter:
+    drop-shadow(0 0 2px rgba(240,255,190, calc(0.9 * var(--lamp))))
+    drop-shadow(0 0 14px rgba(198,255,61, calc(0.8 * var(--lamp))))
+    drop-shadow(0 0 40px rgba(198,255,61, calc(0.55 * var(--lamp))))
+    drop-shadow(0 6px 10px rgba(0,0,0,0.6));
+}
+.hero__title .grad { color: var(--accent); }
 .trace { display: block; width: min(560px, 80%); margin-top: 1.5rem; overflow: visible; }
 .trace path { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .trace__base { stroke: rgba(242,240,234,0.2); }
