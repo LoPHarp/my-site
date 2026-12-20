@@ -12,15 +12,20 @@ export default function HeroTitle() {
 
   useGSAP(() => {
     const h1 = root.current.querySelector('h1')
-    const lamp = () => !reduceMotion && flickerLamp(h1.querySelectorAll('.grad .char'))
 
     if (reduceMotion) { h1.classList.add('is-revealed'); return }
 
     if (mode === 'code') {
       let dead = false
       let stop = () => {}
-      document.fonts.ready.then(() => { if (!dead) stop = initCode() })
-      const initCode = () => {
+      const stopLamp = flickerLamp(() => h1.querySelectorAll('.grad .char'))
+      let timer = null
+      const onResize = () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => { if (dead) return; stop(); stop = initCode(true) }, 250)
+      }
+      document.fonts.ready.then(() => { if (!dead) { stop = initCode(false); window.addEventListener('resize', onResize) } })
+      const initCode = (skipIntro) => {
       const c = canvas.current
       const ctx = c.getContext('2d')
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -65,8 +70,8 @@ export default function HeroTitle() {
       }
       white.forEach((ch) => { ch.style.visibility = 'hidden' })
       h1.classList.add('is-revealed')
-      const prog = { p: 0 }
-      gsap.to(prog, { p: 1, duration: 1.6, delay: 0.95, ease: 'power2.inOut' })
+      const prog = { p: skipIntro ? 1 : 0 }
+      if (!skipIntro) gsap.to(prog, { p: 1, duration: 1.6, delay: 0.95, ease: 'power2.inOut' })
       let visible = true
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
       io.observe(h1)
@@ -88,10 +93,9 @@ export default function HeroTitle() {
         }
       }
       gsap.ticker.add(draw)
-      lamp()
-      return () => { gsap.ticker.remove(draw); io.disconnect() }
+      return () => { gsap.ticker.remove(draw); io.disconnect(); ctx.clearRect(0, 0, c.width, c.height); split.revert() }
       }
-      return () => { dead = true; stop() }
+      return () => { dead = true; stopLamp(); clearTimeout(timer); window.removeEventListener('resize', onResize); stop() }
     }
   }, { scope: root })
 

@@ -61,17 +61,22 @@ export function drawPaths(scope, trigger, { scrub = 1, start = 'top 70%', end = 
 export { ScrollTrigger }
 
 // Эффект неисправной лампы: несколько букв гаснут рывками, с «дрожащей» яркостью. Паузы между сериями 2,1-6,6 с.
-export function flickerLamp(chars) {
-  const list = Array.from(chars)
-  if (!list.length) return
+export function flickerLamp(getChars) {
+  let call = null
+  let dead = false
   const run = () => {
-    const picked = [...list].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2))
-    picked.forEach((ch, i) => {
-      const tl = gsap.timeline({ delay: i * 0.1 })
-      const steps = [[0.1, 0.1], [1, 0.07], [0.25, 0.05], [0.9, 0.12], [0.05, 0.06], [0.6, 0.03], [0.05, 0.22], [1, 0.1]]
-      steps.forEach(([v, d]) => tl.set(ch, { '--lamp': v }, `+=${d}`))
-    })
-    gsap.delayedCall(2.1 + Math.random() * 4.5, run)
+    if (dead) return
+    const list = Array.from(getChars())
+    if (list.length) {
+      const picked = [...list].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2))
+      picked.forEach((ch, i) => {
+        const tl = gsap.timeline({ delay: i * 0.1 })
+        const steps = [[0.1, 0.1], [1, 0.07], [0.25, 0.05], [0.9, 0.12], [0.05, 0.06], [0.6, 0.03], [0.05, 0.22], [1, 0.1]]
+        steps.forEach(([v, d]) => tl.set(ch, { '--lamp': v }, `+=${d}`))
+      })
+    }
+    call = gsap.delayedCall(2.1 + Math.random() * 4.5, run)
   }
-  gsap.delayedCall(2.6, run)
+  call = gsap.delayedCall(2.6, run)
+  return () => { dead = true; call?.kill() }
 }
