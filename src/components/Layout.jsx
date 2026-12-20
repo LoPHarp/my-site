@@ -18,7 +18,7 @@ export default function Layout({ children }) {
   const veil = useRef(null)
   const label = useRef(null)
   const busy = useRef(false)
-  const [cursor, setCursorState] = useState(() => localStorage.getItem('cursor') || 'blob')
+  const [cursor, setCursorState] = useState(() => (['trail', 'dot', 'label', 'sparks'].includes(localStorage.getItem('cursor')) ? localStorage.getItem('cursor') : 'trail'))
   const setCursor = (m) => { localStorage.setItem('cursor', m); setCursorState(m) }
 
   // Первый заход: занавес уезжает вверх.

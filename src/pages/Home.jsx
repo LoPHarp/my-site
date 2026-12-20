@@ -6,7 +6,7 @@ import ProjectCard from '../components/ProjectCard.jsx'
 import { projects } from '../data/projects.js'
 import { services, process as steps } from '../data/services.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
-import { revealTitle, revealBlocks, parallax, drawPaths } from '../lib/effects.js'
+import { revealTitle, revealBlocks, parallax, drawPaths, flickerLamp } from '../lib/effects.js'
 
 const stack = ['React', 'Node.js', 'Python', 'Telegram', 'WebSocket', 'ESP32', 'PostgreSQL', 'Docker']
 
@@ -17,6 +17,7 @@ export default function Home() {
     const el = root.current
     // Hero: заголовок по буквам, затем остальное.
     revealTitle(el.querySelector('.hero__title'), { delay: 0.95 })
+    if (!reduceMotion) flickerLamp(el.querySelectorAll('.hero__title .grad .char'))
     if (!reduceMotion) {
       gsap.from(el.querySelectorAll('.hero__fade'), { opacity: 0, y: 30, duration: 1, delay: 1.5, stagger: 0.12, ease: 'power3.out' })
       gsap.to(el.querySelectorAll('.orb'), {
@@ -68,12 +69,11 @@ export default function Home() {
           </svg>
           <p className="lead hero__fade">Приложения, сайты, демоны, Telegram-боты и автоматизации. От идеи до запуска.</p>
           <div className="hero__cta hero__fade">
-            <Magnetic><TLink to="/works" className="btn btn--solid" data-cursor="link">Смотреть работы →</TLink></Magnetic>
-            <Magnetic><TLink to="/contacts" className="btn" data-cursor="link">Написать</TLink></Magnetic>
+            <Magnetic><TLink to="/works" className="btn btn--solid" data-cursor="link" data-label="смотреть">Смотреть работы →</TLink></Magnetic>
+            <Magnetic><TLink to="/contacts" className="btn" data-cursor="link" data-label="написать">Написать</TLink></Magnetic>
           </div>
         </div>
         <div className="hero__photo hero__fade" aria-hidden="true">
-          <span className="hero__ring" />
           <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="" />
         </div>
         <div className="scroll-hint hero__fade"><span />scroll</div>

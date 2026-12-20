@@ -83,11 +83,12 @@ ul { list-style: none; padding: 0; }
 .bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 #root { position: relative; z-index: 1; }
 .cursor-layer { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
-.cur-blob { position: absolute; top: 0; left: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 30px 6px rgba(198,255,61,0.45); mix-blend-mode: screen; will-change: transform; }
-.cur-line { position: absolute; background: rgba(198,255,61,0.28); }
-.cur-line--h { left: 0; right: 0; top: 0; height: 1px; }
-.cur-line--v { top: 0; bottom: 0; left: 0; width: 1px; }
-.cur-box { position: absolute; top: 0; left: 0; width: 14px; height: 14px; border: 1.5px solid var(--accent); border-radius: 3px; box-shadow: 0 0 14px rgba(198,255,61,0.35); }
+.cur-dot, .cur-label { position: absolute; top: 0; left: 0; will-change: transform; }
+.cur-dot i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width 0.15s, height 0.15s, margin 0.15s, background 0.15s; }
+.cur-dot.is-hover i { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: transparent; border: 2px solid var(--accent); }
+.cur-label i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.cur-label span { position: absolute; left: 14px; top: 10px; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--accent); color: #000; font-size: 0.75rem; font-weight: 600; white-space: nowrap; opacity: 0; transform: scale(0.7); transform-origin: left top; transition: opacity 0.15s, transform 0.15s; }
+.cur-label span.is-on { opacity: 1; transform: scale(1); }
 .cur-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cursor-layer { display: none; }
 .has-cursor .cursor-layer { display: block; }
@@ -108,6 +109,23 @@ ul { list-style: none; padding: 0; }
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 8rem var(--pad) 5rem; overflow: hidden; }
 .hero__inner { position: relative; z-index: 2; }
 .hero__title { max-width: 12ch; }
+/* Крупные буквы заголовка: текстура платы с пробегающим бликом. */
+.hero__title .char {
+  color: transparent;
+  -webkit-background-clip: text; background-clip: text;
+  background-attachment: fixed;
+  background-image:
+    linear-gradient(105deg, transparent 42%, rgba(198,255,61,0.95) 50%, transparent 58%),
+    radial-gradient(circle at 7px 7px, rgba(7,7,10,0.55) 1.6px, transparent 2.2px),
+    repeating-linear-gradient(90deg, rgba(7,7,10,0.2) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(0deg, rgba(7,7,10,0.2) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #f6f4ee, #cfd8c0);
+  background-size: 260% 100%, 28px 28px, auto, auto, auto;
+  background-repeat: no-repeat, repeat, repeat, repeat, no-repeat;
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes sheen { 0%, 55% { background-position: 130% 0, 0 0, 0 0, 0 0, 0 0; } 100% { background-position: -80% 0, 0 0, 0 0, 0 0, 0 0; } }
+.hero__title .grad .char { background: none; -webkit-background-clip: border-box; background-clip: border-box; animation: none; color: var(--accent); }
 .hero__title .grad { color: var(--accent); text-shadow: 0 0 40px rgba(198,255,61,0.45); }
 .trace { display: block; width: min(560px, 80%); margin-top: 1.5rem; overflow: visible; }
 .trace path { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -116,9 +134,7 @@ ul { list-style: none; padding: 0; }
 .trace circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
 @keyframes pulse { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }
 .hero__photo { position: absolute; right: clamp(1rem, 6vw, 7rem); bottom: 0; z-index: 1; width: min(34vw, 520px); }
-.hero__photo img { display: block; width: 100%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); filter: drop-shadow(0 0 40px rgba(124,92,255,0.35)); }
-.hero__ring { position: absolute; inset: 8% -8% 18% -8%; border: 1px dashed rgba(198,255,61,0.35); border-radius: 50%; animation: spin 40s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.hero__photo img { display: block; width: 100%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 .hero__cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
 .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; pointer-events: none; }
 .orb--a { width: 38vw; height: 38vw; right: -6vw; top: 8vh; background: radial-gradient(circle, var(--violet), transparent 70%); }

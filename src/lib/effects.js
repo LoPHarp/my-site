@@ -4,7 +4,7 @@ import { gsap, SplitText, ScrollTrigger, reduceMotion } from './gsap.js'
 export function revealTitle(el, { delay = 0, scroll = false } = {}) {
   if (!el) return
   if (reduceMotion) return
-  const split = SplitText.create(el, { type: 'lines,words,chars', mask: 'lines', linesClass: 'line' })
+  const split = SplitText.create(el, { type: 'lines,words,chars', mask: 'lines', linesClass: 'line', charsClass: 'char' })
   gsap.from(split.chars, {
     yPercent: 110,
     rotate: 6,
@@ -58,3 +58,24 @@ export function drawPaths(scope, trigger, { scrub = 1, start = 'top 70%', end = 
 }
 
 export { ScrollTrigger }
+
+// Эффект «перебоя питания»: две-три случайные буквы моргают, как неисправная неоновая лампа.
+export function flickerLamp(chars) {
+  const list = Array.from(chars)
+  if (!list.length) return
+  let alive = true
+  const run = () => {
+    if (!alive) return
+    const picked = [...list].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2))
+    picked.forEach((ch, i) => {
+      const tl = gsap.timeline({ delay: i * 0.08 })
+      const off = { opacity: 0.12, textShadow: 'none' }
+      const on = { opacity: 1, textShadow: '0 0 40px rgba(198,255,61,0.45)' }
+      tl.set(ch, off).set(ch, on, '+=0.06').set(ch, off, '+=0.05').set(ch, on, '+=0.12')
+        .set(ch, off, '+=0.04').set(ch, on, '+=0.03').set(ch, off, '+=0.2').set(ch, on, '+=0.09')
+    })
+    gsap.delayedCall(1.4 + Math.random() * 3, run)
+  }
+  gsap.delayedCall(2.4, run)
+  return () => { alive = false }
+}

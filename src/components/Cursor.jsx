@@ -2,19 +2,19 @@ import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap.js'
 
 export const CURSOR_MODES = [
-  { id: 'blob', label: 'Пятно' },
-  { id: 'cross', label: 'Прицел' },
   { id: 'trail', label: 'Сигнал' },
+  { id: 'dot', label: 'Точка' },
+  { id: 'label', label: 'Подпись' },
+  { id: 'sparks', label: 'Искры' },
 ]
 
 const hoverTarget = (e) => e.target?.closest?.('[data-cursor]') || null
 
 // Три варианта курсора. Показывается один, выбранный переключателем.
 export default function Cursor({ mode }) {
-  const blob = useRef(null)
-  const lineH = useRef(null)
-  const lineV = useRef(null)
-  const box = useRef(null)
+  const dotEl = useRef(null)
+  const labelEl = useRef(null)
+  const chipEl = useRef(null)
   const canvas = useRef(null)
 
   useEffect(() => {
@@ -25,46 +25,60 @@ export default function Cursor({ mode }) {
     window.addEventListener('mousemove', onMove)
     let cleanup = () => {}
 
-    if (mode === 'blob') {
-      const el = blob.current
-      const p = { x: m.x, y: m.y }
-      let hover = 1
-      const over = (e) => { hover = hoverTarget(e) ? 2.4 : 1 }
-      window.addEventListener('mouseover', over)
-      const tick = () => {
-        const dx = m.x - p.x, dy = m.y - p.y
-        p.x += dx * 0.2; p.y += dy * 0.2
-        const speed = Math.hypot(dx, dy)
-        const stretch = 1 + Math.min(speed / 45, 1.1)
-        const squash = 1 / Math.sqrt(stretch)
-        const ang = (Math.atan2(dy, dx) * 180) / Math.PI
-        gsap.set(el, { x: p.x, y: p.y, rotate: ang, scaleX: stretch * hover, scaleY: squash * hover })
+    // Точка и подпись следуют за курсором без задержки: попадать по кнопкам легко.
+    if (mode === 'dot' || mode === 'label') {
+      const el = mode === 'dot' ? dotEl.current : labelEl.current
+      const chip = chipEl.current
+      const over = (e) => {
+        const t = hoverTarget(e)
+        if (mode === 'dot') {
+          el.classList.toggle('is-hover', !!t)
+        } else if (t) {
+          chip.textContent = t.dataset.label || (t.tagName === 'A' || t.tagName === 'BUTTON' ? 'открыть' : '')
+          chip.classList.toggle('is-on', !!chip.textContent)
+        } else chip.classList.remove('is-on')
       }
+      window.addEventListener('mouseover', over)
+      const tick = () => { gsap.set(el, { x: m.x, y: m.y }) }
       gsap.ticker.add(tick)
       cleanup = () => { gsap.ticker.remove(tick); window.removeEventListener('mouseover', over) }
     }
 
-    if (mode === 'cross') {
-      const h = lineH.current, v = lineV.current, b = box.current
-      const bx = gsap.quickTo(b, 'x', { duration: 0.35, ease: 'power3' })
-      const by = gsap.quickTo(b, 'y', { duration: 0.35, ease: 'power3' })
-      const bw = gsap.quickTo(b, 'width', { duration: 0.35, ease: 'power3' })
-      const bh = gsap.quickTo(b, 'height', { duration: 0.35, ease: 'power3' })
-      let snap = null
-      const over = (e) => { snap = hoverTarget(e) }
-      window.addEventListener('mouseover', over)
+    if (mode === 'sparks') {
+      const c = canvas.current
+      const ctx = c.getContext('2d')
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const resize = () => {
+        c.width = window.innerWidth * dpr; c.height = window.innerHeight * dpr
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      }
+      resize()
+      window.addEventListener('resize', resize)
+      const parts = []
+      let last = { x: m.x, y: m.y }
       const tick = () => {
-        gsap.set(h, { y: m.y })
-        gsap.set(v, { x: m.x })
-        if (snap && snap.isConnected) {
-          const r = snap.getBoundingClientRect()
-          bx(r.left - 6); by(r.top - 6); bw(r.width + 12); bh(r.height + 12)
-        } else {
-          bx(m.x - 7); by(m.y - 7); bw(14); bh(14)
+        const d = Math.hypot(m.x - last.x, m.y - last.y)
+        if (d > 3) {
+          for (let i = 0; i < Math.min(4, 1 + d / 12); i++)
+            parts.push({ x: m.x, y: m.y, vx: (Math.random() - 0.5) * 2.2, vy: (Math.random() - 0.5) * 2.2 + 0.4, life: 0, max: 30 + Math.random() * 30 })
+          last = { x: m.x, y: m.y }
         }
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i]
+          p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life++
+          if (p.life > p.max) { parts.splice(i, 1); continue }
+          const k = 1 - p.life / p.max
+          ctx.fillStyle = `rgba(198,255,61,${k})`
+          ctx.shadowColor = '#c6ff3d'; ctx.shadowBlur = 8 * k
+          ctx.fillRect(p.x, p.y, 2.5 * k + 0.5, 2.5 * k + 0.5)
+        }
+        ctx.shadowBlur = 0
+        ctx.fillStyle = '#c6ff3d'
+        ctx.beginPath(); ctx.arc(m.x, m.y, 3.5, 0, Math.PI * 2); ctx.fill()
       }
       gsap.ticker.add(tick)
-      cleanup = () => { gsap.ticker.remove(tick); window.removeEventListener('mouseover', over) }
+      cleanup = () => { gsap.ticker.remove(tick); window.removeEventListener('resize', resize) }
     }
 
     if (mode === 'trail') {
@@ -115,15 +129,14 @@ export default function Cursor({ mode }) {
 
   return (
     <div className="cursor-layer" aria-hidden="true">
-      {mode === 'blob' && <div className="cur-blob" ref={blob} />}
-      {mode === 'cross' && (
-        <>
-          <div className="cur-line cur-line--h" ref={lineH} />
-          <div className="cur-line cur-line--v" ref={lineV} />
-          <div className="cur-box" ref={box} />
-        </>
+      {mode === 'dot' && <div className="cur-dot" ref={dotEl}><i /></div>}
+      {mode === 'label' && (
+        <div className="cur-label" ref={labelEl}>
+          <i />
+          <span ref={chipEl} />
+        </div>
       )}
-      {mode === 'trail' && <canvas className="cur-canvas" ref={canvas} />}
+      {(mode === 'trail' || mode === 'sparks') && <canvas className="cur-canvas" ref={canvas} />}
     </div>
   )
 }
