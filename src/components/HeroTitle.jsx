@@ -28,6 +28,8 @@ function ConsoleTitle() {
       tl.set(l, { '--lamp': 1 }, `>+${i === 0 ? 0.2 : 0.12}`)
       tl.set(l, { '--lamp': 0.3 }, '>+0.05').set(l, { '--lamp': 1 }, '>+0.07')
     })
+    // Когда всё загорелось — одно общее моргание.
+    tl.set(letters, { '--lamp': 0.15 }, '>+0.3').set(letters, { '--lamp': 1 }, '>+0.09')
     tl.add(() => { stop = flickerLamp(() => letters) })
     let stop = () => {}
     return () => stop()
