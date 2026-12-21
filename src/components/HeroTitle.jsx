@@ -12,12 +12,15 @@ const SECOND = 'красиво'
 function ConsoleTitle() {
   const root = useRef(null)
   const a = useRef(null)
+  const caret = useRef(null)
+  const grad = useRef(null)
   useGSAP(() => {
     const letters = Array.from(root.current.querySelectorAll('.lamp-letter'))
-    if (reduceMotion) { a.current.textContent = FIRST; letters.forEach((l) => l.style.setProperty('--lamp', 1)); return }
+    if (reduceMotion) { caret.current.style.display = 'none'; grad.current.style.visibility = 'visible'; a.current.textContent = FIRST; letters.forEach((l) => l.style.setProperty('--lamp', 1)); return }
     const o = { n: 0 }
     const tl = gsap.timeline({ delay: 0.6 })
     tl.to(o, { n: FIRST.length, duration: 1.5, ease: 'none', onUpdate: () => { a.current.textContent = FIRST.slice(0, Math.round(o.n)) } })
+    tl.add(() => { caret.current.style.display = 'none'; grad.current.style.visibility = 'visible' })
     // Буквы загораются в случайном порядке с «дрожью» яркости.
     const order = [...letters].sort(() => Math.random() - 0.5)
     order.forEach((l, i) => {
@@ -32,8 +35,8 @@ function ConsoleTitle() {
   return (
     <div className="title-wrap" ref={root}>
       <h1 className="display hero__title hero__title--console" aria-label="Делаю то, что работает красиво">
-        <span ref={a} aria-hidden="true" /><i className="console-caret" aria-hidden="true">_</i>
-        <span className="grad grad--console" aria-hidden="true">
+        <span ref={a} aria-hidden="true" /><i ref={caret} className="console-caret" aria-hidden="true">_</i>
+        <span ref={grad} className="grad grad--console" style={{ visibility: 'hidden' }} aria-hidden="true">
           {SECOND.split('').map((ch, i) => <span className="lamp-letter" key={i}>{ch}</span>)}
         </span>
       </h1>
