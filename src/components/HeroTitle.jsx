@@ -5,7 +5,40 @@ import { flickerLamp } from '../lib/effects.js'
 const SYMBOLS = '{}[]()<>/\\;:=+-*&|!?#01$%'
 const rnd = () => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]
 
+const FIRST = 'Делаю то, что работает '
+const SECOND = 'красиво'
+
+// Лёгкая версия для телефонов: текст печатается как в консоли, с мигающим подчёркиванием.
+function ConsoleTitle() {
+  const a = useRef(null)
+  const b = useRef(null)
+  useGSAP(() => {
+    if (reduceMotion) { a.current.textContent = FIRST; b.current.textContent = SECOND; return }
+    const o = { n: 0 }
+    gsap.to(o, {
+      n: FIRST.length + SECOND.length, duration: 1.8, delay: 0.6, ease: 'none',
+      onUpdate: () => {
+        const n = Math.round(o.n)
+        a.current.textContent = FIRST.slice(0, n)
+        b.current.textContent = SECOND.slice(0, Math.max(0, n - FIRST.length))
+      },
+    })
+  })
+  return (
+    <div className="title-wrap">
+      <h1 className="display hero__title hero__title--console" aria-label="Делаю то, что работает красиво">
+        <span ref={a} aria-hidden="true" /><span className="grad" ref={b} aria-hidden="true" /><i className="console-caret" aria-hidden="true">_</i>
+      </h1>
+    </div>
+  )
+}
+
 export default function HeroTitle() {
+  const lite = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+  return lite ? <ConsoleTitle /> : <CodeTitle />
+}
+
+function CodeTitle() {
   const mode = 'code'
   const root = useRef(null)
   const canvas = useRef(null)

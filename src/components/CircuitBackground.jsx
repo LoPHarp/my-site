@@ -88,10 +88,12 @@ export default function CircuitBackground() {
       }
     }
 
+    const staticMode = reduceMotion || window.matchMedia('(pointer: coarse)').matches
+    const onResize = () => { resize(); if (staticMode) drawGrid() }
     resize()
-    window.addEventListener('resize', resize)
-    if (reduceMotion) { drawGrid() } else { frame() }
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize) }
+    window.addEventListener('resize', onResize)
+    if (staticMode) drawGrid(); else frame()
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize) }
   }, [])
 
   return <canvas className="bg-canvas" ref={ref} aria-hidden="true" />

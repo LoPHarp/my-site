@@ -269,3 +269,15 @@ ul { list-style: none; padding: 0; }
 .title-switch button { width: 26px; height: 26px; border-radius: 50%; font-size: 0.8rem; transition: background 0.2s, color 0.2s; }
 .title-switch button:hover { background: var(--line); }
 .title-switch button.is-on { background: var(--accent); color: #000; }
+
+/* Лёгкий заголовок для телефонов */
+.hero__title--console { text-transform: uppercase; min-height: 3em; }
+.hero__title--console .grad { color: var(--accent); text-shadow: 0 0 18px rgba(198,255,61,0.55); }
+.console-caret { font-style: normal; color: var(--accent); animation: blink 0.8s steps(1) infinite; margin-left: 0.04em; }
+
+/* Тяжёлые эффекты выключены на сенсорных устройствах */
+@media (pointer: coarse) {
+  .orb { filter: none; }
+  .card__glow { filter: none; }
+  .marquee__track { animation-duration: 200s; }
+}
