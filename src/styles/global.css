@@ -272,7 +272,8 @@ ul { list-style: none; padding: 0; }
 
 /* Лёгкий заголовок для телефонов */
 .hero__title--console { text-transform: uppercase; min-height: 3em; }
-.hero__title--console .grad { color: var(--accent); text-shadow: 0 0 18px rgba(198,255,61,0.55); }
+.hero__title--console .grad { display: block; }
+.lamp-letter { --lamp: 0; display: inline-block; color: var(--accent); opacity: calc(0.14 + 0.86 * var(--lamp)); text-shadow: 0 0 calc(20px * var(--lamp)) rgba(198,255,61, calc(0.6 * var(--lamp))); }
 .console-caret { font-style: normal; color: var(--accent); animation: blink 0.8s steps(1) infinite; margin-left: 0.04em; }
 
 /* Тяжёлые эффекты выключены на сенсорных устройствах */

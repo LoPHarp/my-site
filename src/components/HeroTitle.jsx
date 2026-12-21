@@ -5,29 +5,37 @@ import { flickerLamp } from '../lib/effects.js'
 const SYMBOLS = '{}[]()<>/\\;:=+-*&|!?#01$%'
 const rnd = () => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]
 
-const FIRST = 'Делаю то, что работает '
+const FIRST = 'Делаю то, что работает'
 const SECOND = 'красиво'
 
-// Лёгкая версия для телефонов: текст печатается как в консоли, с мигающим подчёркиванием.
+// Лёгкая версия для телефонов: белая часть печатается как в консоли, зелёные буквы загораются вразнобой, потом мерцают.
 function ConsoleTitle() {
+  const root = useRef(null)
   const a = useRef(null)
-  const b = useRef(null)
   useGSAP(() => {
-    if (reduceMotion) { a.current.textContent = FIRST; b.current.textContent = SECOND; return }
+    const letters = Array.from(root.current.querySelectorAll('.lamp-letter'))
+    if (reduceMotion) { a.current.textContent = FIRST; letters.forEach((l) => l.style.setProperty('--lamp', 1)); return }
     const o = { n: 0 }
-    gsap.to(o, {
-      n: FIRST.length + SECOND.length, duration: 1.8, delay: 0.6, ease: 'none',
-      onUpdate: () => {
-        const n = Math.round(o.n)
-        a.current.textContent = FIRST.slice(0, n)
-        b.current.textContent = SECOND.slice(0, Math.max(0, n - FIRST.length))
-      },
+    const tl = gsap.timeline({ delay: 0.6 })
+    tl.to(o, { n: FIRST.length, duration: 1.5, ease: 'none', onUpdate: () => { a.current.textContent = FIRST.slice(0, Math.round(o.n)) } })
+    // Буквы загораются в случайном порядке с «дрожью» яркости.
+    const order = [...letters].sort(() => Math.random() - 0.5)
+    order.forEach((l, i) => {
+      const t = 0.15 * i
+      tl.set(l, { '--lamp': 1 }, `>+${i === 0 ? 0.2 : 0.12}`)
+      tl.set(l, { '--lamp': 0.3 }, '>+0.05').set(l, { '--lamp': 1 }, '>+0.07')
     })
-  })
+    tl.add(() => { stop = flickerLamp(() => letters) })
+    let stop = () => {}
+    return () => stop()
+  }, { scope: root })
   return (
-    <div className="title-wrap">
+    <div className="title-wrap" ref={root}>
       <h1 className="display hero__title hero__title--console" aria-label="Делаю то, что работает красиво">
-        <span ref={a} aria-hidden="true" /><span className="grad" ref={b} aria-hidden="true" /><i className="console-caret" aria-hidden="true">_</i>
+        <span ref={a} aria-hidden="true" /><i className="console-caret" aria-hidden="true">_</i>
+        <span className="grad grad--console" aria-hidden="true">
+          {SECOND.split('').map((ch, i) => <span className="lamp-letter" key={i}>{ch}</span>)}
+        </span>
       </h1>
     </div>
   )
