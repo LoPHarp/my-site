@@ -59,7 +59,7 @@ export const projects = [
     title: 'WebSocket-демон',
     category: 'backend',
     year: '2026',
-    short: 'Работает на сервере и сразу показывает новую заявку нужным людям.',
+    short: 'Связывает операторов: кто в сети, кто печатает и какая заявка пришла. Всё сразу.',
     // У проекта своя страница: src/pages/WebSocketDaemon.jsx
     stack: ['C++17', 'Qt 6', 'WebSocket', 'TLS', 'JSON', 'PHP', 'systemd'],
     accent: '#5b8cff',

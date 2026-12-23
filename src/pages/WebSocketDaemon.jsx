@@ -25,16 +25,16 @@ export default function WebSocketDaemon() {
 
   return (
     <div ref={root} className="parser daemon" style={{ '--accent': project.accent }}>
-      <PageHead kicker="Программа для сервера" title={<>WebSocket<br />демон</>} lead="Диспетчер записал заявку, и она сразу появилась у нужного мастера. Страницу обновлять не надо. Окон у программы нет, поэтому показываю её работу на схемах." />
+      <PageHead kicker="Программа для сервера" title={<>WebSocket<br />демон</>} lead="Связывает операторов между собой: кто в сети, кто печатает, какая заявка пришла. Всё появляется сразу, без обновления страницы. Окон у программы нет, поэтому показываю её работу на схемах." />
       <div className="parser__cta">
         <Magnetic><a className="btn btn--solid" href={REPO} target="_blank" rel="noreferrer">Код на GitHub</a></Magnetic>
         <Magnetic><TLink to="/contacts" className="btn">Заказать похожее</TLink></Magnetic>
       </div>
       <div className="parser__film">
-        <Film base={`${dir}demo`} poster={`${dir}poster.webp`} label="Ролик: заявка проходит через базу и приходит только мастеру своего ЖЭКа" />
+        <Film base={`${dir}operators`} poster={`${dir}operators.webp`} label="Ролик: операторы видят, кто в сети и кто печатает, а заявка приходит только своему ЖЭКу" />
       </div>
 
-      <Relay src={`${dir}gates`} steps={steps} title="Сначала пять проверок" label="Показать, как демон проверяет сообщения" />
+      <Relay src={`${dir}checks`} steps={steps} title="Сначала пять проверок" label="Показать, как демон проверяет сообщения" />
 
       <section className="section">
         <h2 className="display big-title">Как он думает</h2>
