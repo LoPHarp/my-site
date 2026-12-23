@@ -7,7 +7,7 @@ export default function Chain() {
     <section className="section chain">
       <div>
         <h2 className="display big-title">Цепочку собираете вы</h2>
-        <p className="lead">Блоков может быть сколько нужно. У каждого своя модель, свой вопрос и своё условие. Вот пример из четырёх.</p>
+        <p className="lead">Блоков может быть сколько нужно, и у каждого своя модель. На выбор модели шести компаний, среди них OpenAI, Gemini, DeepSeek и Grok. Дешёвая отсеет болтовню, умная посмотрит остаток.</p>
       </div>
       <ol>
         {chain.map((b, i) => (
