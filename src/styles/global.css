@@ -474,3 +474,14 @@ ul { list-style: none; padding: 0; }
   .forms { grid-template-columns: minmax(0, 1fr); gap: 2.8rem; }
   .forms p { font-size: 1rem; }
 }
+
+/* Telegram-рассыльщик */
+.sender .viewer__stage { aspect-ratio: 1600 / 1000; }
+.sender__looks { padding-top: 0; }
+.sender__looks .big-title { margin-bottom: 1.5rem; }
+.sender__looks .lead { margin: 0 0 3.5rem; }
+.sender__looks .forms { align-items: start; row-gap: 4rem; }
+@media (max-width: 959px) {
+  .sender__looks .lead { margin-bottom: 2.2rem; }
+  .sender__looks .forms { row-gap: 2.8rem; }
+}

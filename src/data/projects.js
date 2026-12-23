@@ -12,6 +12,15 @@ export const projects = [
     cover: 'parser/card', // живая обложка карточки, см. CardCover.jsx
   },
   {
+    slug: 'telegram-sender',
+    category: 'telegram',
+    year: '2026',
+    // У проекта своя страница: src/pages/TelegramSender.jsx
+    stack: ['Python', 'Telethon', 'PySide6', 'Qt Quick', 'SQLite', 'asyncio'],
+    accent: '#9b87ff',
+    cover: 'sender/card',
+  },
+  {
     slug: 'novostroy',
     category: 'web',
     year: '2026',
@@ -46,13 +55,6 @@ export const projects = [
     stack: ['C++17', 'Qt 6', 'WebSocket', 'TLS', 'JSON', 'PHP', 'systemd'],
     accent: '#5b8cff',
     cover: 'daemon/card',
-  },
-  {
-    slug: 'telegram-sender',
-    category: 'telegram',
-    year: '2025',
-    stack: ['Python', 'Telethon', 'asyncio'],
-    accent: '#7c5cff',
   },
   {
     slug: 'telegram-toolkit',

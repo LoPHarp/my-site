@@ -1,6 +1,121 @@
 {
   "card": {
-    "title": "Telegram sender",
-    "short": "Bulk messaging from accounts, with a queue, limits and reports."
+    "title": "Telegram broadcaster",
+    "short": "Posts your ads to your chats on a schedule, a little different every time."
+  },
+  "kicker": "Windows and Linux",
+  "title": [
+    "Telegram",
+    "broadcaster"
+  ],
+  "lead": "Posts announcements to Telegram chats from your own account. You write the text and choose the days once. The program changes the words and pictures, spreads the posts over the month and sends them by the timer.",
+  "film": "Video: a month in the calendar, random texts, posts going out by the timer, statistics",
+  "note": "The chats, announcements and figures on this page are invented.",
+  "relay": {
+    "title": "The path of one post",
+    "label": "Show the path of a post",
+    "steps": [
+      {
+        "title": "A new text every time",
+        "text": "Variants take turns, words inside the text change, pictures are drawn at random."
+      },
+      {
+        "title": "Posts all over the month",
+        "text": "All the chats landed on the same days? The program proposes a new layout and applies it when you agree."
+      },
+      {
+        "title": "Sent by the timer",
+        "text": "The time comes and the post goes by itself. Between chats there is a random pause, 4 to 10 minutes to begin with."
+      },
+      {
+        "title": "Everything is counted",
+        "text": "What went out, what did not and why, on which days and hours, how many views in channels."
+      }
+    ]
+  },
+  "inside": {
+    "title": "What is inside",
+    "alt": "A screen of the program",
+    "screens": {
+      "classic": {
+        "title": "All at once",
+        "text": "The Classic layout: chats, the schedule, the calendar and the journal on one screen. Handy when you have many chats."
+      },
+      "calendar": {
+        "title": "Calendar",
+        "text": "Every post of every chat for a month. The colour shows what went out, what is waiting and where an error is."
+      },
+      "ad": {
+        "title": "Announcement",
+        "text": "Text variants, pictures and words to swap. On the right you see how the post will look in Telegram."
+      },
+      "spread": {
+        "title": "Auto-spread",
+        "text": "Arrows show what moves where. Nothing changes until you press Apply."
+      },
+      "journal": {
+        "title": "Journal",
+        "text": "The queue for weeks ahead. Change the time right in the row, send a post now or skip it."
+      },
+      "stats": {
+        "title": "Statistics",
+        "text": "Posts per day, best hours, views, errors and a comparison with the previous period."
+      },
+      "settings": {
+        "title": "Settings",
+        "text": "Pauses, active hours, days off, a daily limit, a daily summary, backups and the look of the window."
+      }
+    }
+  },
+  "looks": {
+    "title": "Four layouts",
+    "lead": "The features are the same, the arrangement changes. They switch in the settings without a restart.",
+    "list": {
+      "pult": {
+        "title": "Console",
+        "text": "An overview first: what goes out next and what needs attention."
+      },
+      "planner": {
+        "title": "Planner",
+        "text": "The week as a table. Drag a post to another day with the mouse."
+      },
+      "messenger": {
+        "title": "Messenger",
+        "text": "Like Telegram: every chat shows what has gone out and what is still waiting."
+      },
+      "light": {
+        "title": "Classic",
+        "text": "Everything on one screen. Here it wears the light theme, which every layout has."
+      }
+    }
+  },
+  "details": {
+    "title": "Careful with your account",
+    "list": [
+      {
+        "title": "Takes its time",
+        "text": "Chats go one by one, with pauses. You can set a daily limit and days off."
+      },
+      {
+        "title": "Quiet at night",
+        "text": "A time the program picks itself is always inside active hours. An exact time you set is not changed."
+      },
+      {
+        "title": "Listens to Telegram",
+        "text": "When Telegram asks to wait, the whole queue waits. If the account is limited for spam, posting stops, and only a person can turn it back on."
+      },
+      {
+        "title": "No repeats",
+        "text": "Did the connection break in the middle of an album? Only the missing part is sent, without a second post."
+      },
+      {
+        "title": "Tested under load",
+        "text": "More than 300 automated tests and a simulation of 300 chats over two weeks, with lost connections, crashes and Telegram limits."
+      },
+      {
+        "title": "Two languages",
+        "text": "The window is in English and Russian and switches at once."
+      }
+    ]
   }
 }
