@@ -1,0 +1,126 @@
+{
+  "card": {
+    "title": "Telegram parser",
+    "short": "Reads chats, finds leads in them and sends each one to a bot as a card. With a video and open source code."
+  },
+  "kicker": "Windows and Linux",
+  "title": [
+    "Telegram ",
+    "parser"
+  ],
+  "lead": "It reads your chats, finds leads in them and sends each one to your bot as a card within a couple of seconds. You decide what gets through: the chain of checks is built from blocks.",
+  "film": "Video: a Telegram chat on the left, the app sorting the same messages on the right",
+  "note": "The chats, names and leads on this page are made up.",
+  "sieve": {
+    "title": [
+      "502 messages,",
+      "17 leads"
+    ],
+    "lead": "This is an example: a two-block chain for a building crew that takes on renovation, restoration and turnkey projects. You put together your own.",
+    "label": "Show how the app picks out leads",
+    "stages": [
+      {
+        "title": "Messages in a day",
+        "text": "The app reads your chats for you."
+      },
+      {
+        "title": "After the filters",
+        "text": "Adverts, repeats and empty messages are dropped for free."
+      },
+      {
+        "title": "Looking for a contractor",
+        "text": "The first block runs on a low-cost model and removes ordinary talk."
+      },
+      {
+        "title": "Leads in your bot",
+        "text": "The second block runs on a smarter model and checks whether the lead suits you."
+      }
+    ]
+  },
+  "chain": {
+    "title": "You build the chain",
+    "lead": "Use as many blocks as you need, each with its own model. Choose from six companies, including OpenAI, Gemini, DeepSeek and Grok. A cheap model drops the small talk, a smart one looks at the rest.",
+    "next": "Goes on if:",
+    "blocks": [
+      {
+        "name": "Looking for a contractor?",
+        "if": "they are looking for a contractor"
+      },
+      {
+        "name": "Our area?",
+        "if": "centre, north or not stated"
+      },
+      {
+        "name": "Does the lead suit us?",
+        "if": "the lead suits us, confidence 0.6 or more"
+      },
+      {
+        "name": "Big job?",
+        "if": "the job is big, confidence 0.8 or more"
+      }
+    ]
+  },
+  "inside": {
+    "title": "What’s inside",
+    "alt": "App screen",
+    "screens": {
+      "home": {
+        "title": "Flows",
+        "text": "As many sets of chats, rules and a bot as you like. They run at the same time and stay out of each other’s way."
+      },
+      "filters": {
+        "title": "Filters",
+        "text": "Free checks before any AI is used. Each one can be turned off."
+      },
+      "blocks": {
+        "title": "Chain",
+        "text": "Four blocks here, with models from three companies. Blocks can be added, removed and reordered."
+      },
+      "models": {
+        "title": "Choosing a model",
+        "text": "Models from six companies in one list, each with an approximate price per 1,000 messages."
+      },
+      "try": {
+        "title": "Trying a model",
+        "text": "One button, and the model answers an example. You see the answer, the time and the price."
+      },
+      "card": {
+        "title": "Card",
+        "text": "You decide how a lead looks in Telegram. The preview next to it changes right away."
+      },
+      "journal": {
+        "title": "Journal",
+        "text": "Every message, and the reason it got through or didn’t."
+      },
+      "stats": {
+        "title": "Statistics",
+        "text": "Spending by hour and by model, and the price of one lead found."
+      }
+    }
+  },
+  "details": {
+    "title": "Every detail thought through",
+    "list": [
+      {
+        "title": "The card stays live",
+        "text": "If the author adds to a message or edits it, the card updates. If they delete it, the card gets a mark."
+      },
+      {
+        "title": "It learns from mistakes",
+        "text": "The card has “Not a lead” and “Advert” buttons, and the journal has “This was a lead”."
+      },
+      {
+        "title": "Nothing gets lost",
+        "text": "Was the computer off? The app goes through the messages that arrived in the meantime."
+      },
+      {
+        "title": "It only reads",
+        "text": "Nothing is ever written from the account that reads the chats. Keys are kept in the system’s password store."
+      },
+      {
+        "title": "Four languages",
+        "text": "English, Russian, Ukrainian and Greek. Switch without restarting."
+      }
+    ]
+  }
+}
