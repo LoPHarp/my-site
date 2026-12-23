@@ -402,4 +402,33 @@ ul { list-style: none; padding: 0; }
 .vault__cipher .sieve__clip { background: #050d0f; }
 @media (max-width: 959px) {
   .vault__cipher .sieve__steps li { grid-template-columns: 3rem 1fr; }
+/* Страница Nexus Grid: основа та же, что у парсера */
+.nexus__hint { max-width: 62ch; padding: 1.4rem var(--pad) 0; box-sizing: content-box; color: var(--muted); font-size: var(--fs-small); }
+.nexus .viewer__stage { aspect-ratio: 1600 / 953; }
+.relay { --bad: #ff6b70; --warn: #ffb547; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: calc(var(--gap) * 3); align-items: center; }
+.relay .big-title { margin-bottom: 2.5rem; font-size: clamp(2rem, 3.9vw, 4.6rem); }
+.relay__clip { justify-self: center; width: min(100%, 38rem, calc((100svh - 7rem) * 0.8)); border-radius: 1.8rem; background: #070b16; box-shadow: 0 0 0 1px var(--line), 0 2rem 7rem -2rem color-mix(in srgb, var(--accent) 45%, transparent); }
+.relay__clip video { aspect-ratio: 4 / 5; }
+.relay__steps { list-style: none; padding: 0; }
+.relay__steps li { --c: var(--accent); position: relative; padding: 0 0 2.2rem 3rem; transition: opacity 0.4s; }
+.relay__steps li:last-child { padding-bottom: 0; }
+.relay__steps li::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0.35rem; width: 1.1rem; height: 1.1rem; border-radius: 0.3rem; background: var(--bg); box-shadow: inset 0 0 0 2px var(--c); transition: background 0.3s, box-shadow 0.3s; }
+.relay__steps li:not(:last-child)::after { content: ''; position: absolute; left: calc(0.55rem - 1px); top: 1.45rem; bottom: -0.35rem; width: 2px; background: var(--line); }
+.relay__steps .is-bad { --c: var(--bad); }
+.relay__steps .is-warn { --c: var(--warn); }
+.relay__steps.is-running li:not(.is-on) { opacity: 0.5; }
+.relay__steps li:is(.is-on, .is-past)::before { background: var(--c); }
+.relay__steps li.is-on::before { box-shadow: 0 0 1.4rem var(--c); }
+.relay__steps li.is-on h3 { color: var(--c); }
+.relay__steps h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; transition: color 0.3s; }
+.relay__steps p { margin-top: 0.5rem; max-width: 44ch; color: var(--muted); font-size: 1.1rem; }
+@media (max-width: 959px) {
+  .relay { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .relay__text { display: contents; }
+  .relay .big-title { margin-bottom: 1.8rem; font-size: clamp(1.6rem, 7.4vw, 3.4rem); }
+  .relay__clip { order: 1; align-self: center; width: min(100%, 30rem); border-radius: 1.2rem; }
+  .relay__steps { order: 2; margin-top: 1.8rem; }
+  .relay__steps li { padding: 0 0 1.4rem 2.2rem; }
+  .relay__steps li::before { top: 0.15rem; }
+  .relay__steps p { font-size: 0.95rem; }
 }

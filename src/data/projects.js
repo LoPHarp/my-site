@@ -44,6 +44,17 @@ export const projects = [
     cover: 'vault/card',
   },
   {
+    slug: 'nexus-grid',
+    title: 'Nexus Grid',
+    category: 'backend',
+    year: '2026',
+    short: 'Сервер раздаёт тяжёлую задачу нескольким компьютерам. Один выключился, его часть доделывает другой.',
+    // У проекта своя страница: src/pages/NexusGrid.jsx
+    stack: ['Python', 'FastAPI', 'WebSocket', 'SQLite', 'asyncio', 'Docker', 'pywebview'],
+    accent: '#22d3ee',
+    cover: 'nexus/card',
+  },
+  {
     slug: 'telegram-sender',
     title: 'Telegram-рассыльщик',
     category: 'telegram',
@@ -78,18 +89,6 @@ export const projects = [
     result: 'Заглушка: что получилось в итоге.',
     stack: ['ESP32', 'C++', 'PlatformIO'],
     accent: '#c6ff3d',
-  },
-  {
-    slug: 'server-architecture',
-    title: 'Серверная архитектура',
-    category: 'backend',
-    year: '2026',
-    short: 'Продуманная архитектура серверной части: сервисы, очереди, деплой.',
-    task: 'Заглушка: какую задачу решал проект.',
-    solution: 'Заглушка: как устроено решение.',
-    result: 'Заглушка: что получилось в итоге.',
-    stack: ['Node.js', 'Docker', 'Nginx'],
-    accent: '#ff6b4a',
   },
   {
     slug: 'websocket-daemon',

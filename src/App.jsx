@@ -7,6 +7,7 @@ import Project from './pages/Project.jsx'
 import TelegramParser from './pages/TelegramParser.jsx'
 import Novostroy from './pages/Novostroy.jsx'
 import PasswordVault from './pages/PasswordVault.jsx'
+import NexusGrid from './pages/NexusGrid.jsx'
 import Services from './pages/Services.jsx'
 import Contacts from './pages/Contacts.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/works/telegram-parser" element={<TelegramParser />} />
           <Route path="/works/novostroy" element={<Novostroy />} />
           <Route path="/works/password-vault" element={<PasswordVault />} />
+          <Route path="/works/nexus-grid" element={<NexusGrid />} />
           <Route path="/works/:slug" element={<Project />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contacts" element={<Contacts />} />
