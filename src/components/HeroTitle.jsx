@@ -1,15 +1,14 @@
 import { useRef } from 'react'
 import { gsap, SplitText, useGSAP, reduceMotion } from '../lib/gsap.js'
-import { flickerLamp } from '../lib/effects.js'
+import { flickerLamp, upperText } from '../lib/effects.js'
+import { useText } from '../lib/i18n.js'
 
 const SYMBOLS = '{}[]()<>/\\;:=+-*&|!?#01$%'
 const rnd = () => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]
 
-const FIRST = 'Делаю то, что работает'
-const SECOND = 'красиво'
-
 // Лёгкая версия для телефонов: белая часть печатается как в консоли, зелёные буквы загораются вразнобой, потом мерцают.
 function ConsoleTitle() {
+  const { title: FIRST, titleAccent: SECOND } = useText('site').home
   const root = useRef(null)
   const a = useRef(null)
   const caret = useRef(null)
@@ -36,7 +35,7 @@ function ConsoleTitle() {
   }, { scope: root })
   return (
     <div className="title-wrap" ref={root}>
-      <h1 className="display hero__title hero__title--console" aria-label="Делаю то, что работает красиво">
+      <h1 className="display hero__title hero__title--console" aria-label={`${FIRST} ${SECOND}`}>
         <span ref={a} aria-hidden="true" /><i ref={caret} className="console-caret" aria-hidden="true">_</i>
         <span ref={grad} className="grad grad--console" style={{ visibility: 'hidden' }} aria-hidden="true">
           {SECOND.split('').map((ch, i) => <span className="lamp-letter" key={i}>{ch}</span>)}
@@ -53,6 +52,7 @@ export default function HeroTitle() {
 
 function CodeTitle() {
   const mode = 'code'
+  const { title, titleAccent } = useText('site').home
   const root = useRef(null)
   const canvas = useRef(null)
 
@@ -70,11 +70,13 @@ function CodeTitle() {
         clearTimeout(timer)
         timer = setTimeout(() => { if (dead) return; stop(); stop = initCode(true) }, 250)
       }
-      document.fonts.ready.then(() => { if (!dead) { stop = initCode(false); window.addEventListener('resize', onResize) } })
+      const { fontWeight, fontFamily } = getComputedStyle(h1)
+      document.fonts.load(`${fontWeight} 16px ${fontFamily}`, title).then(() => document.fonts.ready).then(() => { if (!dead) { stop = initCode(false); window.addEventListener('resize', onResize) } })
       const initCode = (skipIntro) => {
       const c = canvas.current
       const ctx = c.getContext('2d')
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      upperText(h1)
       const split = SplitText.create(h1, { type: 'lines,words,chars', mask: 'lines', linesClass: 'line', charsClass: 'char' })
       const white = split.chars.filter((ch) => !ch.closest('.grad'))
       const box = h1.getBoundingClientRect()
@@ -147,8 +149,8 @@ function CodeTitle() {
 
   return (
     <div className={`title-wrap t--${mode}`} ref={root}>
-      <h1 className="display hero__title" aria-label="Делаю то, что работает красиво">
-        Делаю то, что работает <span className="grad">красиво</span>
+      <h1 className="display hero__title" aria-label={`${title} ${titleAccent}`}>
+        {title} <span className="grad">{titleAccent}</span>
       </h1>
       <canvas className="title-canvas" ref={canvas} aria-hidden="true" />
     </div>

@@ -5,8 +5,10 @@ import Magnetic from '../components/Magnetic.jsx'
 import Film from '../components/Film.jsx'
 import Clip from '../components/Clip.jsx'
 import Viewer from '../components/Viewer.jsx'
-import { getProject, projects } from '../data/projects.js'
+import NextProject from '../components/NextProject.jsx'
+import { getProject } from '../data/projects.js'
 import { steps, screens, details } from '../data/vault.js'
+import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
@@ -43,8 +45,8 @@ function Cipher() {
 
 export default function PasswordVault() {
   const root = useRef(null)
+  const ui = useText('site').project
   const project = getProject('password-vault')
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
 
   useGSAP(() => {
     root.current.querySelectorAll('.big-title').forEach((t) => revealTitle(t, { scroll: true }))
@@ -56,7 +58,7 @@ export default function PasswordVault() {
     <div ref={root} className="parser vault" style={{ '--accent': project.accent }}>
       <PageHead kicker="Программа для компьютера" title={<>Хранилище<br />паролей</>} lead="Все пароли, логины и документы лежат в одном зашифрованном файле у вас на компьютере. Разложены по папкам, открываются двумя секретами, в интернет не уходят." />
       <div className="parser__cta">
-        <Magnetic><TLink to="/contacts" className="btn btn--solid">Заказать похожее</TLink></Magnetic>
+        <Magnetic><TLink to="/contacts" className="btn btn--solid">{ui.order}</TLink></Magnetic>
       </div>
       <div className="parser__film">
         <Film base={`${dir}demo`} poster={`${dir}poster.webp`} label="Ролик: вход, раскладка записей по папкам, поиск, генератор паролей" />
@@ -78,12 +80,7 @@ export default function PasswordVault() {
         <ul className="tags">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>
       </section>
 
-      <section className="section next">
-        <TLink to={`/works/${next.slug}`} className="next__link">
-          <span className="kicker">Следующий проект</span>
-          <span className="display next__title">{next.title} →</span>
-        </TLink>
-      </section>
+      <NextProject slug="password-vault" />
     </div>
   )
 }

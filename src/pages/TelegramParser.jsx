@@ -6,8 +6,10 @@ import Film from '../components/Film.jsx'
 import Sieve from '../components/Sieve.jsx'
 import Chain from '../components/Chain.jsx'
 import Viewer from '../components/Viewer.jsx'
-import { getProject, projects } from '../data/projects.js'
+import NextProject from '../components/NextProject.jsx'
+import { getProject } from '../data/projects.js'
 import { REPO, details, screens } from '../data/parser.js'
+import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
@@ -15,8 +17,8 @@ const dir = `${import.meta.env.BASE_URL}parser/`
 
 export default function TelegramParser() {
   const root = useRef(null)
+  const ui = useText('site').project
   const project = getProject('telegram-parser')
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
 
   useGSAP(() => {
     root.current.querySelectorAll('.big-title').forEach((t) => revealTitle(t, { scroll: true }))
@@ -28,8 +30,8 @@ export default function TelegramParser() {
     <div ref={root} className="parser" style={{ '--accent': project.accent }}>
       <PageHead kicker="Windows и Linux" title={<>Telegram-<br className="phone-br" />парсер</>} lead="Читает ваши чаты, находит в них заказы и через пару секунд присылает их карточкой в бот. Как отбирать, решаете вы: цепочка проверок собирается из блоков." />
       <div className="parser__cta">
-        <Magnetic><a className="btn btn--solid" href={REPO} target="_blank" rel="noreferrer">Код на GitHub</a></Magnetic>
-        <Magnetic><TLink to="/contacts" className="btn">Заказать похожее</TLink></Magnetic>
+        <Magnetic><a className="btn btn--solid" href={REPO} target="_blank" rel="noreferrer">{ui.code}</a></Magnetic>
+        <Magnetic><TLink to="/contacts" className="btn">{ui.order}</TLink></Magnetic>
       </div>
       <div className="parser__film">
         <Film base={`${dir}demo`} poster={`${dir}poster.webp`} label="Ролик: слева чат в Telegram, справа программа разбирает те же сообщения" />
@@ -52,12 +54,7 @@ export default function TelegramParser() {
         <ul className="tags">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>
       </section>
 
-      <section className="section next">
-        <TLink to={`/works/${next.slug}`} className="next__link">
-          <span className="kicker">Следующий проект</span>
-          <span className="display next__title">{next.title} →</span>
-        </TLink>
-      </section>
+      <NextProject slug="telegram-parser" />
     </div>
   )
 }

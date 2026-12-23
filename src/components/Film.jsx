@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { reduceMotion } from '../lib/gsap.js'
+import { media, useText } from '../lib/i18n.js'
 
 // Ролик не качается вместе со страницей. На компьютере включается, когда виден, и ставится на паузу за экраном.
 // На телефоне запускается только по нажатию и берёт лёгкую версию.
 export default function Film({ base, poster, label }) {
+  const t = useText('site').project
   const ref = useRef(null)
   const [on, setOn] = useState(false)
 
   const start = () => {
     const v = ref.current
     if (!v) return // страницу уже закрыли
-    if (!v.src) v.src = `${base}-${window.matchMedia('(pointer: fine) and (min-width: 960px)').matches ? 1080 : 720}.mp4`
+    if (!v.src) v.src = media(`${base}-${window.matchMedia('(pointer: fine) and (min-width: 960px)').matches ? 1080 : 720}.mp4`)
     v.play().then(() => setOn(true)).catch(() => {})
   }
 
@@ -38,9 +40,9 @@ export default function Film({ base, poster, label }) {
 
   return (
     <div className="film">
-      <video ref={ref} poster={poster} width="1280" height="720" muted loop playsInline preload="none" controls={on} aria-label={label} />
+      <video ref={ref} poster={media(poster)} width="1280" height="720" muted loop playsInline preload="none" controls={on} aria-label={label} />
       {!on && (
-        <button className="film__play" onClick={start} aria-label="Смотреть ролик">
+        <button className="film__play" onClick={start} aria-label={t.playFilm}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
         </button>
       )}

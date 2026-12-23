@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { reduceMotion } from '../lib/gsap.js'
+import { media } from '../lib/i18n.js'
 
 const AUTO = 5000 // вкладки листаются сами
 const HOLD = 25000 // столько ждём после выбора человека
@@ -44,8 +45,8 @@ export default function Viewer({ dir, screens, alt }) {
           <img
             key={s.id}
             className={i === cur.i ? 'is-on' : ''}
-            src={`${dir}${s.id}-900.webp`}
-            srcSet={`${dir}${s.id}-900.webp 900w, ${dir}${s.id}-1600.webp 1600w`}
+            src={media(`${dir}${s.id}-900.webp`)}
+            srcSet={`${media(`${dir}${s.id}-900.webp`)} 900w, ${media(`${dir}${s.id}-1600.webp`)} 1600w`}
             sizes="(max-width: 959px) 92vw, 62vw"
             width="1600" height={s.h} loading="lazy" decoding="async"
             alt={i === cur.i ? `${alt}: ${s.title}` : ''} aria-hidden={i !== cur.i}

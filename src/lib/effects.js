@@ -1,19 +1,59 @@
 import { gsap, SplitText, ScrollTrigger, reduceMotion } from './gsap.js'
 
+// Заглавные по правилам языка. CSS ошибается, когда слово разрезано на буквы: в греческом остаются лишние ударения.
+export function upperText(el) {
+  const { lang } = document.documentElement
+  if (lang !== 'el' || getComputedStyle(el).textTransform !== 'uppercase') return
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  while (walk.nextNode()) walk.currentNode.data = walk.currentNode.data.toLocaleUpperCase(lang)
+}
+
+// Слова через дефис можно переносить после дефиса: «Telegram-» и «инструмент» становятся отдельными кусками.
+function splitHyphens(el) {
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  while (walk.nextNode()) {
+    const at = walk.currentNode.data.search(/-\S/)
+    if (at >= 0) walk.currentNode.splitText(at + 1).before(document.createElement('wbr'))
+  }
+}
+
+// Если самое длинное слово шире экрана, уменьшаем весь заголовок, а не рвём слово.
+function fitTitle(el) {
+  if (el.scrollWidth > el.clientWidth) el.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(el).fontSize) * (el.clientWidth / el.scrollWidth) * 10) / 10}px`
+}
+
+// Шрифт нужен до разбивки: иначе строки считаются по запасному шрифту и рвутся не там.
+function fontReady(el) {
+  const { fontWeight, fontFamily } = getComputedStyle(el)
+  const font = document.fonts.load(`${fontWeight} 16px ${fontFamily}`, el.textContent).catch(() => {})
+  return Promise.race([font, new Promise((done) => setTimeout(done, 2000))])
+}
+
 // Построчное появление крупного заголовка. Вызывать внутри useGSAP.
 export function revealTitle(el, { delay = 0, scroll = false } = {}) {
   if (!el) return
-  if (reduceMotion) return
-  const split = SplitText.create(el, { type: 'lines,words,chars', mask: 'lines', linesClass: 'line', charsClass: 'char' })
-  gsap.from(split.chars, {
-    yPercent: 110,
-    rotate: 6,
-    duration: 1,
-    ease: 'expo.out',
-    stagger: 0.02,
-    delay,
-    onComplete: () => el.classList.add('is-revealed'),
-    scrollTrigger: scroll ? { trigger: el, start: 'top 85%' } : undefined,
+  if (reduceMotion) { fontReady(el).then(() => fitTitle(el)); return }
+  const ctx = gsap.context(() => {}) // вложен в контекст страницы и убирается вместе с ней
+  gsap.set(el, { visibility: 'hidden' })
+  fontReady(el).then(() => {
+    if (!el.isConnected) return
+    ctx.add(() => {
+      upperText(el)
+      splitHyphens(el)
+      fitTitle(el)
+      const split = SplitText.create(el, { type: 'lines,words,chars', mask: 'lines', linesClass: 'line', wordsClass: 'word', charsClass: 'char' })
+      gsap.set(el, { visibility: 'visible' })
+      gsap.from(split.chars, {
+        yPercent: 110,
+        rotate: 6,
+        duration: 1,
+        ease: 'expo.out',
+        stagger: 0.02,
+        delay,
+        onComplete: () => el.classList.add('is-revealed'),
+        scrollTrigger: scroll ? { trigger: el, start: 'top 85%' } : undefined,
+      })
+    })
   })
 }
 

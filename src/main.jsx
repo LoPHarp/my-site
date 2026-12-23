@@ -5,6 +5,7 @@ import '@fontsource-variable/unbounded'
 import '@fontsource-variable/inter'
 import './styles/global.css'
 import App from './App.jsx'
+import { initLang } from './lib/i18n.js'
 
 // Масштаб интерфейса по ширине окна (база 1920): при масштабе браузера от 60% до 200% сайт выглядит
 // одинаково по размеру. Ниже 200% включается компактная раскладка, выше 3200px (меньше 60%) сайт уменьшается.
@@ -19,8 +20,10 @@ setScale()
 window.addEventListener('resize', setScale)
 
 // HashRouter: ссылки вида /my-site/#/works переживают обновление страницы на GitHub Pages.
-createRoot(document.getElementById('root')).render(
-  <HashRouter>
-    <App />
-  </HashRouter>,
-)
+initLang().then(() => {
+  createRoot(document.getElementById('root')).render(
+    <HashRouter>
+      <App />
+    </HashRouter>,
+  )
+})

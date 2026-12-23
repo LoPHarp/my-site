@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { reduceMotion } from '../lib/gsap.js'
+import { media, useText } from '../lib/i18n.js'
 
 // Короткий ролик без звука. Играет, пока виден на экране; нажатие ставит на паузу.
 // src: адрес файла или функция, которая выберет его перед загрузкой.
 export default function Clip({ src, poster, width, height, className, label, onTime }) {
+  const t = useText('site').project
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
 
@@ -11,7 +13,7 @@ export default function Clip({ src, poster, width, height, className, label, onT
     const v = ref.current
     if (v && !v.src) {
       v.preload = 'auto'
-      v.src = typeof src === 'function' ? src() : src
+      v.src = media(typeof src === 'function' ? src() : src)
     }
     return v
   }
@@ -37,9 +39,9 @@ export default function Clip({ src, poster, width, height, className, label, onT
   }, [])
 
   return (
-    <button className={`clip ${className}`} onClick={toggle} aria-label={playing ? 'Остановить ролик' : label}>
+    <button className={`clip ${className}`} onClick={toggle} aria-label={playing ? t.stopClip : label}>
       <video
-        ref={ref} poster={poster} width={width} height={height} muted loop playsInline preload="none"
+        ref={ref} poster={media(poster)} width={width} height={height} muted loop playsInline preload="none"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={onTime}
       />
       {!playing && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>}

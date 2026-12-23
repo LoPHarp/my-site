@@ -2,12 +2,14 @@ import { useRef, useState } from 'react'
 import PageHead from '../components/PageHead.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { categories, projects } from '../data/projects.js'
+import { useText } from '../lib/i18n.js'
 import { useGSAP, gsap, reduceMotion } from '../lib/gsap.js'
 import { revealBlocks } from '../lib/effects.js'
 
 export default function Works() {
   const [cat, setCat] = useState('all')
   const root = useRef(null)
+  const { works: t, categories: names } = useText('site')
   const list = cat === 'all' ? projects : projects.filter((p) => p.category === cat)
 
   useGSAP(() => { revealBlocks(root.current) }, { scope: root })
@@ -18,12 +20,12 @@ export default function Works() {
 
   return (
     <div ref={root}>
-      <PageHead kicker="Работы" title="Что я уже сделал" lead="Приложения, сайты, железо и бэкенд. Тексты пока заглушки, позже заменим на реальные кейсы." />
+      <PageHead kicker={t.kicker} title={t.title} lead={t.lead} />
       <section className="section">
         <div className="filters">
           {categories.map((c) => (
-            <button key={c.id} className={`chip${cat === c.id ? ' is-on' : ''}`} onClick={() => setCat(c.id)} data-cursor="link">
-              {c.label}
+            <button key={c} className={`chip${cat === c ? ' is-on' : ''}`} onClick={() => setCat(c)} data-cursor="link">
+              {names[c]}
             </button>
           ))}
         </div>

@@ -1,12 +1,13 @@
 import { useRef } from 'react'
 import TLink from './TLink.jsx'
 import CardCover from './CardCover.jsx'
-import { categories } from '../data/projects.js'
+import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 
 export default function ProjectCard({ project, index }) {
   const ref = useRef(null)
-  const cat = categories.find((c) => c.id === project.category)?.label
+  const texts = useText()
+  const { card } = texts[project.slug]
 
   // 3D-наклон карточки за курсором.
   useGSAP(() => {
@@ -32,9 +33,9 @@ export default function ProjectCard({ project, index }) {
         <span className="card__num">{String(index + 1).padStart(2, '0')}</span>
         {!project.cover && <span className="card__glow" />}
         <span className="card__body">
-          <span className="card__meta">{cat} · {project.year}</span>
-          <span className="card__title">{project.title}</span>
-          <span className="card__text">{project.short}</span>
+          <span className="card__meta">{texts.site.categories[project.category]} · {project.year}</span>
+          <span className="card__title">{card.title}</span>
+          <span className="card__text">{card.short}</span>
         </span>
         <span className="card__arrow">↗</span>
       </TLink>

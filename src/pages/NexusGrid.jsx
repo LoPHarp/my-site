@@ -5,8 +5,10 @@ import Magnetic from '../components/Magnetic.jsx'
 import Film from '../components/Film.jsx'
 import Relay from '../components/Relay.jsx'
 import Viewer from '../components/Viewer.jsx'
-import { getProject, projects } from '../data/projects.js'
+import NextProject from '../components/NextProject.jsx'
+import { getProject } from '../data/projects.js'
 import { REPO, LIVE, steps, screens, details } from '../data/nexus.js'
+import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
@@ -14,8 +16,8 @@ const dir = `${import.meta.env.BASE_URL}nexus/`
 
 export default function NexusGrid() {
   const root = useRef(null)
+  const ui = useText('site').project
   const project = getProject('nexus-grid')
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
 
   useGSAP(() => {
     root.current.querySelectorAll('.big-title').forEach((t) => revealTitle(t, { scroll: true }))
@@ -29,8 +31,8 @@ export default function NexusGrid() {
       <PageHead kicker="Серверная архитектура" title={<>Nexus<br className="phone-br" /> Grid</>} lead="Сервер делит тяжёлую задачу на куски и раздаёт их нескольким компьютерам. Если один выключится, его часть сразу доделает другой." />
       <div className="parser__cta">
         <Magnetic><a className="btn btn--solid" href={LIVE} target="_blank" rel="noreferrer">Попробовать вживую</a></Magnetic>
-        <Magnetic><a className="btn" href={REPO} target="_blank" rel="noreferrer">Код на GitHub</a></Magnetic>
-        <Magnetic><TLink to="/contacts" className="btn">Заказать похожее</TLink></Magnetic>
+        <Magnetic><a className="btn" href={REPO} target="_blank" rel="noreferrer">{ui.code}</a></Magnetic>
+        <Magnetic><TLink to="/contacts" className="btn">{ui.order}</TLink></Magnetic>
       </div>
       <p className="nexus__hint">Демо живёт на бесплатном сервере. Если он спит, первый запуск займёт около минуты. Дальше нажмите «Demo Mode» и выключите любой компьютер на схеме.</p>
       <div className="parser__film">
@@ -71,12 +73,7 @@ export default function NexusGrid() {
         <ul className="tags">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>
       </section>
 
-      <section className="section next">
-        <TLink to={`/works/${next.slug}`} className="next__link">
-          <span className="kicker">Следующий проект</span>
-          <span className="display next__title">{next.title} →</span>
-        </TLink>
-      </section>
+      <NextProject slug="nexus-grid" />
     </div>
   )
 }

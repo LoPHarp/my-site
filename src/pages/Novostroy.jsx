@@ -5,7 +5,8 @@ import Magnetic from '../components/Magnetic.jsx'
 import Film from '../components/Film.jsx'
 import Clip from '../components/Clip.jsx'
 import Viewer from '../components/Viewer.jsx'
-import { getProject, projects } from '../data/projects.js'
+import NextProject from '../components/NextProject.jsx'
+import { getProject } from '../data/projects.js'
 import { SITE, screens, langs, details } from '../data/novostroy.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
@@ -15,7 +16,6 @@ const dir = `${import.meta.env.BASE_URL}novostroy/`
 export default function Novostroy() {
   const root = useRef(null)
   const project = getProject('novostroy')
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
 
   useGSAP(() => {
     root.current.querySelectorAll('.big-title').forEach((t) => revealTitle(t, { scroll: true }))
@@ -70,12 +70,7 @@ export default function Novostroy() {
         <ul className="tags">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>
       </section>
 
-      <section className="section next">
-        <TLink to={`/works/${next.slug}`} className="next__link">
-          <span className="kicker">Следующий проект</span>
-          <span className="display next__title">{next.title} →</span>
-        </TLink>
-      </section>
+      <NextProject slug="novostroy" />
     </div>
   )
 }

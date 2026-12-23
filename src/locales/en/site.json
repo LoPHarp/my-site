@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Denys — custom software development",
+    "description": "Custom development: apps, websites, backends and daemons, Telegram bots, automation, 2D games."
+  },
+  "nav": {
+    "home": "Home",
+    "works": "Works",
+    "services": "Services",
+    "contacts": "Contact",
+    "language": "Language"
+  },
+  "footer": {
+    "question": "Have a project?",
+    "action": "Write to me"
+  },
+  "home": {
+    "kicker": "Developer · for hire",
+    "title": "I build things that work",
+    "titleAccent": "beautifully",
+    "lead": "Apps and websites, backends and daemons, Telegram bots and parsers, automation and integrations, 2D games, microcontroller devices. From idea to launch.",
+    "seeWorks": "See my work",
+    "write": "Get in touch",
+    "scroll": "scroll",
+    "worksKicker": "Selected",
+    "worksTitle": "Works",
+    "allWorks": "All works",
+    "aboutKicker": "About me",
+    "aboutTitle": "Hi, I’m Denys",
+    "aboutText": "I develop apps, websites, daemons and bots. I like it when everything runs fast and looks good.",
+    "flowKicker": "How it connects",
+    "flowTitle": "Two tools, one result",
+    "flowLabel": "Diagram: the parser and the sender merge into one universal tool",
+    "flowParser": "Parser",
+    "flowSender": "Sender",
+    "flowTool": "Telegram tool",
+    "howKicker": "How I work",
+    "howTitle": "From idea to launch",
+    "servicesKicker": "Services",
+    "servicesTitle": "I take it all on",
+    "moreServices": "More about services"
+  },
+  "works": {
+    "kicker": "Works",
+    "title": "What I’ve built so far",
+    "lead": "Apps, websites, hardware and backend."
+  },
+  "categories": {
+    "all": "All",
+    "telegram": "Telegram",
+    "web": "Websites",
+    "hardware": "Hardware",
+    "backend": "Backend",
+    "security": "Security",
+    "automation": "Automation"
+  },
+  "project": {
+    "case": "Case study",
+    "soon": "The full story of this project is coming soon",
+    "next": "Next project",
+    "order": "Order something similar",
+    "code": "Code on GitHub",
+    "playFilm": "Watch the video",
+    "stopClip": "Pause the video"
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "If it can be built, I’ll build it",
+    "lead": "Turnkey development, from idea to launch. If your project seems unusual, write to me anyway.",
+    "list": {
+      "apps": {
+        "title": "Custom apps",
+        "text": "Desktop and web apps built around your task, from idea to working product."
+      },
+      "sites": {
+        "title": "Websites",
+        "text": "Landing pages, company websites and catalogues with animation and clean layout."
+      },
+      "backend": {
+        "title": "Backend and daemons",
+        "text": "APIs, background services, WebSocket servers and well-planned server architecture."
+      },
+      "bots": {
+        "title": "Telegram bots",
+        "text": "Bots, parsers and senders: from simple replies to complex scenarios."
+      },
+      "automation": {
+        "title": "Automation",
+        "text": "I take routine off your hands: integrations, scripts, pipelines, scheduled reports."
+      },
+      "games": {
+        "title": "2D games",
+        "text": "Small 2D games for web and desktop, with animation and sound."
+      }
+    },
+    "processKicker": "How the work goes",
+    "process": [
+      {
+        "title": "Discussion",
+        "text": "We go through the task and agree on the result."
+      },
+      {
+        "title": "Plan and estimate",
+        "text": "Stages, deadlines and price before the work starts."
+      },
+      {
+        "title": "Development",
+        "text": "I show you interim versions and make changes along the way."
+      },
+      {
+        "title": "Launch and support",
+        "text": "I put it live, explain how it works and stay in touch."
+      }
+    ]
+  },
+  "contacts": {
+    "kicker": "Contact",
+    "title": "Let’s talk about your project",
+    "lead": "Tell me briefly what you need. I’ll reply and suggest a plan.",
+    "email": "Email"
+  },
+  "notFound": {
+    "title": "No such page",
+    "back": "Back to home"
+  }
+}

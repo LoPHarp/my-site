@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { reduceMotion } from '../lib/gsap.js'
+import { media } from '../lib/i18n.js'
 
 // Живая обложка карточки проекта: `${base}-poster.webp`, `${base}-idle.mp4` (спокойный фон) и `${base}-play.mp4` (при наведении).
 // На телефоне наведения нет, поэтому там сразу играет второй ролик, и только пока карточка на экране.
@@ -16,7 +17,7 @@ export default function CardCover({ base }) {
     let visible = false
     let active = false
 
-    const load = (v, name) => { if (!v.src) v.src = `${base}-${name}.mp4` }
+    const load = (v, name) => { if (!v.src) v.src = media(`${base}-${name}.mp4`) }
     const run = (v) => v.play().catch(() => {})
     const shown = () => main.classList.add('is-on')
     main.addEventListener('playing', shown, { once: true })
@@ -62,7 +63,7 @@ export default function CardCover({ base }) {
 
   return (
     <span ref={ref} className="card__cover" aria-hidden="true">
-      <img src={`${base}-poster.webp`} alt="" width="880" height="680" loading="lazy" decoding="async" />
+      <img src={media(`${base}-poster.webp`)} alt="" width="880" height="680" loading="lazy" decoding="async" />
       <video muted loop playsInline preload="none" tabIndex={-1} />
       <video muted loop playsInline preload="none" tabIndex={-1} />
     </span>

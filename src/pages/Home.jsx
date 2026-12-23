@@ -5,7 +5,8 @@ import HeroTitle from '../components/HeroTitle.jsx'
 import Marquee from '../components/Marquee.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { projects } from '../data/projects.js'
-import { services, process as steps } from '../data/services.js'
+import { services } from '../data/services.js'
+import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle, revealBlocks, parallax, drawPaths } from '../lib/effects.js'
 
@@ -45,6 +46,7 @@ function makeCodeTexture() {
 
 export default function Home() {
   const root = useRef(null)
+  const { home: t, services: s } = useText('site')
 
   useEffect(() => {
     document.documentElement.style.setProperty('--code-tex', `url(${makeCodeTexture()})`)
@@ -95,35 +97,35 @@ export default function Home() {
         <div className="orb orb--a" />
         <div className="orb orb--b" />
         <div className="hero__inner">
-          <p className="kicker hero__fade">Разработчик · под заказ</p>
+          <p className="kicker hero__fade">{t.kicker}</p>
           <HeroTitle />
           <svg className="trace hero__fade" viewBox="0 0 600 40" fill="none" aria-hidden="true">
             <path className="trace__base" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
             <path className="trace__pulse" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
             <circle cx="140" cy="6" r="3" /><circle cx="280" cy="20" r="3" /><circle cx="420" cy="34" r="3" /><circle cx="540" cy="20" r="3" />
           </svg>
-          <p className="lead hero__fade">Приложения и сайты, бэкенд и демоны, Telegram-боты и парсеры, автоматизации и интеграции, 2D-игры, устройства на микроконтроллерах. От идеи до запуска.</p>
+          <p className="lead hero__fade">{t.lead}</p>
           <div className="hero__cta hero__fade">
-            <Magnetic><TLink to="/works" className="btn btn--solid" data-cursor="link" data-label="смотреть">Смотреть работы →</TLink></Magnetic>
-            <Magnetic><TLink to="/contacts" className="btn" data-cursor="link" data-label="написать">Написать</TLink></Magnetic>
+            <Magnetic><TLink to="/works" className="btn btn--solid" data-cursor="link">{t.seeWorks} →</TLink></Magnetic>
+            <Magnetic><TLink to="/contacts" className="btn" data-cursor="link">{t.write}</TLink></Magnetic>
           </div>
         </div>
         <div className="hero__photo hero__fade" aria-hidden="true">
           <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="" />
         </div>
-        <div className="scroll-hint hero__fade"><span />scroll</div>
+        <div className="scroll-hint hero__fade"><span />{t.scroll}</div>
       </section>
 
       <Marquee items={stack} />
 
       <section className="section">
-        <p className="kicker" data-reveal>Избранное</p>
-        <h2 className="display big-title">Работы</h2>
+        <p className="kicker" data-reveal>{t.worksKicker}</p>
+        <h2 className="display big-title">{t.worksTitle}</h2>
         <div className="grid">
           {projects.slice(0, 4).map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
         </div>
         <div className="center" data-reveal>
-          <Magnetic><TLink to="/works" className="btn" data-cursor="link">Все работы →</TLink></Magnetic>
+          <Magnetic><TLink to="/works" className="btn" data-cursor="link">{t.allWorks} →</TLink></Magnetic>
         </div>
       </section>
 
@@ -132,34 +134,34 @@ export default function Home() {
           <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="Denys" />
         </div>
         <div className="about__text">
-          <p className="kicker" data-reveal>Обо мне</p>
-          <h2 className="display big-title">Привет, я Denys</h2>
-          <p className="lead" data-reveal>Разрабатываю приложения, сайты, демоны и ботов. Люблю, когда всё работает быстро и выглядит достойно. Текст про себя заменим на ваш.</p>
+          <p className="kicker" data-reveal>{t.aboutKicker}</p>
+          <h2 className="display big-title">{t.aboutTitle}</h2>
+          <p className="lead" data-reveal>{t.aboutText}</p>
         </div>
       </section>
 
       <section className="section flow">
-        <p className="kicker" data-reveal>Как это связано</p>
-        <h2 className="display big-title">Два инструмента, один результат</h2>
-        <svg className="flow__svg" viewBox="0 0 1000 440" fill="none" role="img" aria-label="Схема: парсер и рассыльщик сходятся в универсальный инструмент">
+        <p className="kicker" data-reveal>{t.flowKicker}</p>
+        <h2 className="display big-title">{t.flowTitle}</h2>
+        <svg className="flow__svg" viewBox="0 0 1000 440" fill="none" role="img" aria-label={t.flowLabel}>
           <path data-draw d="M250 110 C 450 110, 480 220, 680 220" />
           <path data-draw d="M250 330 C 450 330, 480 220, 680 220" />
           <path data-draw d="M664 206 L 684 220 L 664 234" />
-          <g className="flow__node"><rect x="30" y="70" width="220" height="80" rx="40" /><text x="140" y="116" textAnchor="middle">Парсер</text></g>
-          <g className="flow__node"><rect x="30" y="290" width="220" height="80" rx="40" /><text x="140" y="336" textAnchor="middle">Рассыльщик</text></g>
-          <g className="flow__node flow__node--hub"><rect x="690" y="170" width="300" height="100" rx="50" /><text x="840" y="226" textAnchor="middle">Telegram-инструмент</text></g>
+          <g className="flow__node"><rect x="30" y="70" width="220" height="80" rx="40" /><text x="140" y="116" textAnchor="middle">{t.flowParser}</text></g>
+          <g className="flow__node"><rect x="30" y="290" width="220" height="80" rx="40" /><text x="140" y="336" textAnchor="middle">{t.flowSender}</text></g>
+          <g className="flow__node flow__node--hub"><rect x="690" y="170" width="300" height="100" rx="50" /><text x="840" y="226" textAnchor="middle">{t.flowTool}</text></g>
         </svg>
       </section>
 
       <section className="section how">
-        <p className="kicker" data-reveal>Как я работаю</p>
-        <h2 className="display big-title">От идеи до запуска</h2>
+        <p className="kicker" data-reveal>{t.howKicker}</p>
+        <h2 className="display big-title">{t.howTitle}</h2>
         <div className="how__wrap">
           <svg className="how__line" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M2 0 V100" /></svg>
-          {steps.map((st) => (
-            <div className="how__step" key={st.n} data-reveal>
+          {s.process.map((st, i) => (
+            <div className="how__step" key={i} data-reveal>
               <span className="how__dot" />
-              <span className="how__n">{st.n}</span>
+              <span className="how__n">{`0${i + 1}`}</span>
               <h3>{st.title}</h3>
               <p>{st.text}</p>
             </div>
@@ -168,13 +170,13 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <p className="kicker" data-reveal>Услуги</p>
-        <h2 className="display big-title">Беру всё</h2>
+        <p className="kicker" data-reveal>{t.servicesKicker}</p>
+        <h2 className="display big-title">{t.servicesTitle}</h2>
         <ul className="tags tags--big">
-          {services.map((s) => <li key={s.id} data-reveal>{s.title}</li>)}
+          {services.map((id) => <li key={id} data-reveal>{s.list[id].title}</li>)}
         </ul>
         <div className="center" data-reveal>
-          <Magnetic><TLink to="/services" className="btn" data-cursor="link">Подробнее об услугах →</TLink></Magnetic>
+          <Magnetic><TLink to="/services" className="btn" data-cursor="link">{t.moreServices} →</TLink></Magnetic>
         </div>
       </section>
     </div>
