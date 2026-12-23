@@ -33,6 +33,17 @@ export const projects = [
     cover: 'novostroy/card',
   },
   {
+    slug: 'password-vault',
+    title: 'Хранилище паролей',
+    category: 'security',
+    year: '2026',
+    short: 'Пароли, логины и документы в одном зашифрованном файле, разложены по папкам.',
+    // У проекта своя страница: src/pages/PasswordVault.jsx
+    stack: ['C++17', 'Qt 6', 'QML', 'libsodium', 'Argon2id', 'XChaCha20-Poly1305'],
+    accent: '#4dff8a',
+    cover: 'vault/card',
+  },
+  {
     slug: 'telegram-sender',
     title: 'Telegram-рассыльщик',
     category: 'telegram',
@@ -67,18 +78,6 @@ export const projects = [
     result: 'Заглушка: что получилось в итоге.',
     stack: ['ESP32', 'C++', 'PlatformIO'],
     accent: '#c6ff3d',
-  },
-  {
-    slug: 'password-vault',
-    title: 'Хранилище паролей',
-    category: 'security',
-    year: '2026',
-    short: 'Зашифрованное хранилище паролей с локальным ключом.',
-    task: 'Заглушка: какую задачу решал проект.',
-    solution: 'Заглушка: как устроено решение.',
-    result: 'Заглушка: что получилось в итоге.',
-    stack: ['AES-GCM', 'Argon2', 'TypeScript'],
-    accent: '#7c5cff',
   },
   {
     slug: 'server-architecture',

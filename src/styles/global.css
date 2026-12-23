@@ -395,3 +395,11 @@ ul { list-style: none; padding: 0; }
   .langs .phone { box-shadow: 0 0 0 0.3rem #0c0c0e, 0 0 0 calc(0.3rem + 1px) color-mix(in srgb, var(--accent) 55%, transparent); }
   .langs span { margin-top: 1rem; font-size: 1rem; }
 }
+
+/* Страница «Хранилище паролей»: основа та же, что у парсера */
+.vault .viewer__stage { aspect-ratio: 1600 / 1000; }
+.vault__cipher .sieve__steps li { grid-template-columns: 4.5rem 1fr; }
+.vault__cipher .sieve__clip { background: #050d0f; }
+@media (max-width: 959px) {
+  .vault__cipher .sieve__steps li { grid-template-columns: 3rem 1fr; }
+}
