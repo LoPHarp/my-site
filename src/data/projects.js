@@ -22,6 +22,17 @@ export const projects = [
     cover: 'parser/card', // живая обложка карточки, см. CardCover.jsx
   },
   {
+    slug: 'novostroy',
+    title: 'Сайт NOVOSTROY',
+    category: 'web',
+    year: '2026',
+    short: 'Портфолио для компании NOVOSTROY CONSTRUCTIONS LTD.',
+    // У проекта своя страница: src/pages/Novostroy.jsx
+    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+    accent: '#e8cfa9',
+    cover: 'novostroy/card',
+  },
+  {
     slug: 'telegram-sender',
     title: 'Telegram-рассыльщик',
     category: 'telegram',
@@ -44,18 +55,6 @@ export const projects = [
     result: 'Заглушка: что получилось в итоге.',
     stack: ['Python', 'Telethon', 'Desktop UI'],
     accent: '#ff6b4a',
-  },
-  {
-    slug: 'new-buildings-site',
-    title: 'Сайт новостроек',
-    category: 'web',
-    year: '2025',
-    short: 'Каталог новостроек для компании: фильтры, карточки, слайд-шоу.',
-    task: 'Заглушка: какую задачу решал проект.',
-    solution: 'Заглушка: как устроено решение.',
-    result: 'Заглушка: что получилось в итоге.',
-    stack: ['React', 'Node.js', 'PostgreSQL'],
-    accent: '#3dd6ff',
   },
   {
     slug: 'esp32-wifi-audit',

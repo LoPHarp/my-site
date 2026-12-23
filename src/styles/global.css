@@ -312,9 +312,11 @@ ul { list-style: none; padding: 0; }
 .sieve__steps li.is-on b { color: var(--accent); }
 .sieve__steps h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; }
 .sieve__steps p { margin-top: 0.4rem; max-width: 44ch; color: var(--muted); font-size: 1.1rem; }
-.sieve__clip { position: relative; display: block; justify-self: center; width: min(100%, 34rem, calc((100svh - 7rem) * 0.8)); padding: 0; border-radius: 1.8rem; overflow: hidden; background: #0e1621; box-shadow: 0 0 0 1px var(--line); }
-.sieve__clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
-.sieve__clip svg { position: absolute; inset: 0; margin: auto; width: 4.5rem; padding: 1.2rem; border-radius: 50%; background: var(--accent); fill: #000; }
+.clip { position: relative; display: block; padding: 0; overflow: hidden; }
+.clip video { display: block; width: 100%; height: auto; }
+.clip svg { position: absolute; inset: 0; margin: auto; width: 4.5rem; padding: 1.2rem; border-radius: 50%; background: var(--accent); fill: #000; }
+.sieve__clip { justify-self: center; width: min(100%, 34rem, calc((100svh - 7rem) * 0.8)); border-radius: 1.8rem; background: #0e1621; box-shadow: 0 0 0 1px var(--line); }
+.sieve__clip video { aspect-ratio: 4 / 5; }
 
 .sieve .big-title { margin-bottom: 1.5rem; }
 .sieve__lead { margin: 0 0 2rem; max-width: 40ch; }
@@ -368,4 +370,28 @@ ul { list-style: none; padding: 0; }
   .viewer__text { margin: 0.8rem 0 1.5rem; min-height: 4.8em; font-size: 1rem; }
   .parser__details dl > div { grid-template-columns: 1fr; gap: 0.5rem; }
   .parser__details dd { font-size: 1rem; }
+}
+
+/* Страница «Сайт NOVOSTROY»: основа та же, что у парсера */
+.phone { border-radius: 2.4rem; background: #1a1b1d; box-shadow: 0 0 0 0.5rem #0c0c0e, 0 0 0 calc(0.5rem + 1px) color-mix(in srgb, var(--accent) 55%, transparent), 0 2rem 6rem -1rem color-mix(in srgb, var(--accent) 30%, transparent); }
+.novo .viewer__stage { aspect-ratio: 1600 / 1000; }
+.novo__phone { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: calc(var(--gap) * 3); align-items: center; }
+.novo__phone .big-title { margin-bottom: 1.5rem; }
+.novo__phone .lead { margin-top: 1.2rem; max-width: 40ch; }
+.novo__phone .phone { justify-self: center; width: min(100%, 24rem, calc((100svh - 7rem) * 0.462)); }
+.novo__phone .phone video { aspect-ratio: 540 / 1168; }
+.novo__lead { margin: -1.5rem 0 4rem; }
+.langs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--gap) * 1.6); padding-inline: 0.5rem; }
+.langs li:nth-child(even) { margin-top: 4rem; }
+.langs img { display: block; width: 100%; height: auto; border-radius: 1.8rem; }
+.langs span { display: block; margin-top: 1.6rem; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); }
+@media (max-width: 959px) {
+  .novo__phone { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .novo__phone .phone { width: min(74vw, 22rem); }
+  .novo__lead { margin: -1.5rem 0 2.5rem; }
+  .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.8rem; }
+  .langs li:nth-child(even) { margin-top: 2rem; }
+  .langs img { border-radius: 1.2rem; }
+  .langs .phone { box-shadow: 0 0 0 0.3rem #0c0c0e, 0 0 0 calc(0.3rem + 1px) color-mix(in srgb, var(--accent) 55%, transparent); }
+  .langs span { margin-top: 1rem; font-size: 1rem; }
 }

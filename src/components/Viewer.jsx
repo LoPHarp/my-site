@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { reduceMotion } from '../lib/gsap.js'
-import { screens } from '../data/parser.js'
 
-const dir = `${import.meta.env.BASE_URL}parser/`
 const AUTO = 5000 // вкладки листаются сами
 const HOLD = 25000 // столько ждём после выбора человека
 
-export default function Viewer() {
+// screens: [{ id, h, title, text }], картинки лежат в dir как <id>-900.webp и <id>-1600.webp.
+export default function Viewer({ dir, screens, alt }) {
   const root = useRef(null)
   const tabs = useRef(null)
   const [cur, setCur] = useState({ i: 0, picked: false })
@@ -23,7 +22,7 @@ export default function Viewer() {
     if (!seen || reduceMotion) return
     const t = setTimeout(() => setCur((c) => ({ i: (c.i + 1) % screens.length, picked: false })), cur.picked ? HOLD : AUTO)
     return () => clearTimeout(t)
-  }, [seen, cur])
+  }, [seen, cur, screens])
 
   // На телефоне вкладки идут лентой: подвигаем её к текущей, страницу не трогаем.
   useEffect(() => {
@@ -49,7 +48,7 @@ export default function Viewer() {
             srcSet={`${dir}${s.id}-900.webp 900w, ${dir}${s.id}-1600.webp 1600w`}
             sizes="(max-width: 959px) 92vw, 62vw"
             width="1600" height={s.h} loading="lazy" decoding="async"
-            alt={i === cur.i ? `Экран программы: ${s.title}` : ''} aria-hidden={i !== cur.i}
+            alt={i === cur.i ? `${alt}: ${s.title}` : ''} aria-hidden={i !== cur.i}
           />
         ))}
       </div>

@@ -7,7 +7,7 @@ import Sieve from '../components/Sieve.jsx'
 import Chain from '../components/Chain.jsx'
 import Viewer from '../components/Viewer.jsx'
 import { getProject, projects } from '../data/projects.js'
-import { REPO, details } from '../data/parser.js'
+import { REPO, details, screens } from '../data/parser.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
@@ -41,7 +41,7 @@ export default function TelegramParser() {
 
       <section className="section">
         <h2 className="display big-title">Что внутри</h2>
-        <Viewer />
+        <Viewer dir={dir} screens={screens} alt="Экран программы" />
       </section>
 
       <section className="section parser__details">
