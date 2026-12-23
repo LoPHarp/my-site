@@ -18,7 +18,7 @@ export default function Contacts() {
           {contacts.map((c) => (
             <li key={c.id} data-reveal>
               <Magnetic strength={0.08} className="magnetic--block">
-                <a className="row row--link" href={c.href} target="_blank" rel="noreferrer" data-cursor="link">
+                <a className="row row--link" href={c.href} {...(c.href.startsWith('https') && { target: '_blank', rel: 'noreferrer' })} data-cursor="link">
                   <span className="row__n">{c.label || t[c.id]}</span>
                   <span className="row__title">{c.value}</span>
                   <span className="row__text">↗</span>

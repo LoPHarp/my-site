@@ -11,7 +11,7 @@ export default function Footer() {
       </TLink>
       <div className="footer__row">
         <span>© {new Date().getFullYear()} Denys</span>
-        {contacts.filter((c) => c.id !== 'email').map((c) => <a key={c.id} href={c.href} target="_blank" rel="noreferrer">{c.label}</a>)}
+        {contacts.filter((c) => c.label).map((c) => <a key={c.id} href={c.href} target="_blank" rel="noreferrer">{c.label}</a>)}
       </div>
     </footer>
   )

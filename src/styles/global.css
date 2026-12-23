@@ -284,6 +284,7 @@ ul { list-style: none; padding: 0; }
   .lang__btn { padding: 0.55rem 0.65rem; font-size: 0.8rem; gap: 0.3rem; }
   .lang__list a { padding: 0.8rem 0.9rem; }
   .row, .row--link { grid-template-columns: 1fr; gap: 0.4rem; }
+  .row--link .row__title { font-size: min(var(--fs-h3), 4.5vw); }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee__track, .scroll-hint span { animation: none; }

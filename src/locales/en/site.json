@@ -117,7 +117,8 @@
     "kicker": "Contact",
     "title": "Let’s talk about your project",
     "lead": "Tell me briefly what you need. I’ll reply and suggest a plan.",
-    "email": "Email"
+    "email": "Email",
+    "phone": "Phone"
   },
   "notFound": {
     "title": "No such page",
