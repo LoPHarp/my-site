@@ -14,13 +14,11 @@ export const projects = [
     slug: 'telegram-parser',
     title: 'Telegram-парсер',
     category: 'telegram',
-    year: '2025',
-    short: 'Собирает данные из каналов и чатов Telegram по заданным правилам.',
-    task: 'Заглушка: какую задачу решал проект.',
-    solution: 'Заглушка: как устроено решение.',
-    result: 'Заглушка: что получилось в итоге.',
-    stack: ['Python', 'Telethon', 'SQLite'],
-    accent: '#c6ff3d',
+    year: '2026',
+    short: 'Читает чаты, находит в них заказы и присылает карточкой в бот. Есть ролик и открытый код.',
+    // У проекта своя страница: src/pages/TelegramParser.jsx
+    stack: ['Python', 'Telethon', 'PySide6', 'SQLite', 'asyncio', 'Bot API'],
+    accent: '#d9a05f',
   },
   {
     slug: 'telegram-sender',

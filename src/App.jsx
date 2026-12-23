@@ -4,6 +4,7 @@ import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import Works from './pages/Works.jsx'
 import Project from './pages/Project.jsx'
+import TelegramParser from './pages/TelegramParser.jsx'
 import Services from './pages/Services.jsx'
 import Contacts from './pages/Contacts.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -15,6 +16,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/works" element={<Works />} />
+          <Route path="/works/telegram-parser" element={<TelegramParser />} />
           <Route path="/works/:slug" element={<Project />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contacts" element={<Contacts />} />
