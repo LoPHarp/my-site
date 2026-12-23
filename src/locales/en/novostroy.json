@@ -1,0 +1,84 @@
+{
+  "card": {
+    "title": "NOVOSTROY website",
+    "short": "A portfolio for NOVOSTROY CONSTRUCTIONS LTD."
+  },
+  "kicker": "Limassol, Cyprus",
+  "title": [
+    "NOVOSTROY",
+    "website"
+  ],
+  "lead": "A portfolio for NOVOSTROY CONSTRUCTIONS LTD. It shows renovation and construction through real projects: before and after photos, videos and client reviews.",
+  "visit": "Open the website",
+  "film": "Video: a walk through the NOVOSTROY website on a computer",
+  "phone": {
+    "title": "Easy on a phone",
+    "lead": [
+      "The layout is rebuilt for a small screen: large photos follow one another and the menu sits behind a single button.",
+      "The WhatsApp button stays with you as you scroll. If you like a project, you can write straight away."
+    ],
+    "label": "Show the website on a phone"
+  },
+  "screensTitle": "What’s on the site",
+  "screenAlt": "Website screen",
+  "screens": {
+    "home": {
+      "title": "Home",
+      "text": "What the company does and how to reach it is clear at once, without scrolling."
+    },
+    "objects": {
+      "title": "Projects",
+      "text": "A house, a villa and commercial premises. Each has its own page."
+    },
+    "before": {
+      "title": "Before and after",
+      "text": "You can drag the line. The first time it appears, it swings by itself to show that."
+    },
+    "videos": {
+      "title": "Work videos",
+      "text": "Short clips from the sites play silently while they are in view. Tap one to open it full screen with sound."
+    },
+    "review": {
+      "title": "Reviews",
+      "text": "The client’s words sit next to their project, with a link to the original in Telegram."
+    },
+    "house": {
+      "title": "Project page",
+      "text": "Photos, area, timing and a list of everything that was done."
+    },
+    "master": {
+      "title": "Small jobs",
+      "text": "A separate block for one-off tasks: the handyman has separate contacts."
+    }
+  },
+  "langs": {
+    "title": "Four languages",
+    "lead": "The site opens in the visitor’s language. One tap switches it, and the page doesn’t reload.",
+    "alt": "Home page of the website",
+    "names": {
+      "ru": "Russian",
+      "ua": "Ukrainian",
+      "en": "English",
+      "el": "Greek"
+    }
+  },
+  "detailsTitle": "Under the hood",
+  "details": [
+    [
+      "Videos stay smooth",
+      "A clip loads only when you scroll to it and stops once it leaves the screen."
+    ],
+    [
+      "Ready for search",
+      "Every page has its own description, and there is a sitemap and company data in a format Google understands."
+    ],
+    [
+      "Easy to update",
+      "Contacts and texts live in two files. Change the phone number in one place and it updates on every page."
+    ],
+    [
+      "Nothing extra",
+      "No site builders or heavy libraries, so there is no platform subscription to pay for."
+    ]
+  ]
+}
