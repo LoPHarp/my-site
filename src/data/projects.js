@@ -55,6 +55,17 @@ export const projects = [
     cover: 'nexus/card',
   },
   {
+    slug: 'websocket-daemon',
+    title: 'WebSocket-демон',
+    category: 'backend',
+    year: '2026',
+    short: 'Работает на сервере и сразу показывает новую заявку нужным людям.',
+    // У проекта своя страница: src/pages/WebSocketDaemon.jsx
+    stack: ['C++17', 'Qt 6', 'WebSocket', 'TLS', 'JSON', 'PHP', 'systemd'],
+    accent: '#5b8cff',
+    cover: 'daemon/card',
+  },
+  {
     slug: 'telegram-sender',
     title: 'Telegram-рассыльщик',
     category: 'telegram',
@@ -89,18 +100,6 @@ export const projects = [
     result: 'Заглушка: что получилось в итоге.',
     stack: ['ESP32', 'C++', 'PlatformIO'],
     accent: '#c6ff3d',
-  },
-  {
-    slug: 'websocket-daemon',
-    title: 'WebSocket-демон',
-    category: 'backend',
-    year: '2026',
-    short: 'Фоновый демон с WebSocket-соединениями и обменом событиями.',
-    task: 'Заглушка: какую задачу решал проект.',
-    solution: 'Заглушка: как устроено решение.',
-    result: 'Заглушка: что получилось в итоге.',
-    stack: ['WebSocket', 'systemd', 'Go'],
-    accent: '#3dd6ff',
   },
   {
     slug: 'automations',

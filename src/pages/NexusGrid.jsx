@@ -6,7 +6,7 @@ import Film from '../components/Film.jsx'
 import Relay from '../components/Relay.jsx'
 import Viewer from '../components/Viewer.jsx'
 import { getProject, projects } from '../data/projects.js'
-import { REPO, LIVE, screens, details } from '../data/nexus.js'
+import { REPO, LIVE, steps, screens, details } from '../data/nexus.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
@@ -37,7 +37,7 @@ export default function NexusGrid() {
         <Film base={`${dir}demo`} poster={`${dir}poster.webp`} label="Ролик: четыре компьютера собирают картинку, один выключают, остальные доделывают" />
       </div>
 
-      <Relay />
+      <Relay src={`${dir}relay`} steps={steps} title="Один выпал, остальные доделают" label="Показать, как работа переходит к другому компьютеру" />
 
       <section className="section">
         <h2 className="display big-title">Сайт и программа</h2>
