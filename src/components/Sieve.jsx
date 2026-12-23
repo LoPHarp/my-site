@@ -49,7 +49,7 @@ export default function Sieve() {
     <section className="section sieve">
       <div className="sieve__text">
         <h2 className="display big-title">Из 502 сообщений<br />17 заказов</h2>
-        <p className="lead sieve__lead">Это пример: цепочка из двух блоков для ремонтной бригады. Свою вы собираете сами.</p>
+        <p className="lead sieve__lead">Это пример: цепочка из двух блоков для бригады строителей, которая берёт реновацию, реставрацию и объекты под ключ. Свою вы собираете сами.</p>
         <ol className={`sieve__steps${step >= 0 ? ' is-running' : ''}`}>
           {stages.map((s, i) => (
             <li key={s.count} className={i === step ? 'is-on' : ''}>
