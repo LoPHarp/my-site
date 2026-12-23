@@ -402,6 +402,8 @@ ul { list-style: none; padding: 0; }
 .vault__cipher .sieve__clip { background: #050d0f; }
 @media (max-width: 959px) {
   .vault__cipher .sieve__steps li { grid-template-columns: 3rem 1fr; }
+}
+
 /* Страница Nexus Grid: основа та же, что у парсера */
 .nexus__hint { max-width: 62ch; padding: 1.4rem var(--pad) 0; box-sizing: content-box; color: var(--muted); font-size: var(--fs-small); }
 .nexus .viewer__stage { aspect-ratio: 1600 / 953; }
