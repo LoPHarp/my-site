@@ -1,12 +1,13 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import PageHead from '../components/PageHead.jsx'
 import TLink from '../components/TLink.jsx'
 import Magnetic from '../components/Magnetic.jsx'
 import Film from '../components/Film.jsx'
 import Sieve from '../components/Sieve.jsx'
 import Chain from '../components/Chain.jsx'
+import Viewer from '../components/Viewer.jsx'
 import { getProject, projects } from '../data/projects.js'
-import { REPO, details, screens } from '../data/parser.js'
+import { REPO, details } from '../data/parser.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
@@ -14,7 +15,6 @@ const dir = `${import.meta.env.BASE_URL}parser/`
 
 export default function TelegramParser() {
   const root = useRef(null)
-  const [cur, setCur] = useState(0)
   const project = getProject('telegram-parser')
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
 
@@ -41,27 +41,7 @@ export default function TelegramParser() {
 
       <section className="section">
         <h2 className="display big-title">Что внутри</h2>
-        <div className="viewer">
-          <div className="viewer__tabs">
-            {screens.map((s, i) => (
-              <button key={s.id} className={i === cur ? 'is-on' : ''} aria-pressed={i === cur} onClick={() => setCur(i)}>{s.title}</button>
-            ))}
-          </div>
-          <p className="viewer__text" aria-live="polite">{screens[cur].text}</p>
-          <div className="viewer__stage">
-            {screens.map((s, i) => (
-              <img
-                key={s.id}
-                className={i === cur ? 'is-on' : ''}
-                src={`${dir}${s.id}-900.webp`}
-                srcSet={`${dir}${s.id}-900.webp 900w, ${dir}${s.id}-1600.webp 1600w`}
-                sizes="(max-width: 959px) 92vw, 62vw"
-                width="1600" height={s.h} loading="lazy" decoding="async"
-                alt={i === cur ? `Экран программы: ${s.title}` : ''} aria-hidden={i !== cur}
-              />
-            ))}
-          </div>
-        </div>
+        <Viewer />
       </section>
 
       <section className="section parser__details">
