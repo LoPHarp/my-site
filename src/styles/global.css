@@ -165,6 +165,12 @@ ul { list-style: none; padding: 0; }
 .card__glow { position: absolute; width: 70%; aspect-ratio: 1; right: -20%; top: -20%; border-radius: 50%; background: radial-gradient(circle, var(--accent), transparent 70%); opacity: 0.18; filter: blur(30px); transition: opacity 0.4s, transform 0.6s var(--ease); }
 .card:hover .card__glow { opacity: 0.4; transform: scale(1.2); }
 .card__num { position: absolute; top: 1.5rem; left: 1.75rem; font-family: var(--font-display); font-size: var(--fs-small); color: var(--muted); }
+.card__cover { position: absolute; inset: 0 0 auto; aspect-ratio: 440 / 340; -webkit-mask: linear-gradient(#000 48%, transparent 92%); mask: linear-gradient(#000 48%, transparent 92%); }
+.card__cover > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card__cover video { opacity: 0; transition: opacity 0.35s; }
+.card__cover video.is-on { opacity: 1; }
+.card--cover::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--bg-2) 45%); }
+.card--cover .card__body { z-index: 1; }
 .card__body { position: relative; display: grid; gap: 0.6rem; }
 .card__meta { font-size: var(--fs-small); color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; }
 .card__title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; line-height: 1.15; }
@@ -290,7 +296,7 @@ ul { list-style: none; padding: 0; }
 .parser .page-head { padding-bottom: 0; }
 .parser__cta { display: flex; flex-wrap: wrap; gap: 1rem; padding: 2.5rem var(--pad) 0; }
 .parser__film { padding: clamp(2.5rem, 5vw, 5rem) var(--pad) 0; }
-.parser__note { margin-top: 1rem; color: var(--muted); font-size: var(--fs-small); }
+.parser__note { max-width: calc((100svh - 7rem) * 16 / 9); margin: 1rem auto 0; color: var(--muted); font-size: var(--fs-small); }
 .parser :is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .film { position: relative; aspect-ratio: 16 / 9; max-width: calc((100svh - 7rem) * 16 / 9); margin-inline: auto; border-radius: clamp(12px, 1.4vw, 28px); overflow: hidden; background: #0b0b0c; box-shadow: 0 0 0 1px var(--line), 0 2rem 8rem -2rem color-mix(in srgb, var(--accent) 45%, transparent); }
 .film video { display: block; width: 100%; height: 100%; }

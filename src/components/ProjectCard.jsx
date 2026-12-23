@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import TLink from './TLink.jsx'
+import CardCover from './CardCover.jsx'
 import { categories } from '../data/projects.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 
@@ -26,9 +27,10 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <div className="card-wrap" data-reveal>
-      <TLink ref={ref} to={`/works/${project.slug}`} className="card" data-cursor="link" style={{ '--accent': project.accent }}>
+      <TLink ref={ref} to={`/works/${project.slug}`} className={project.cover ? 'card card--cover' : 'card'} data-cursor="link" style={{ '--accent': project.accent }}>
+        {project.cover && <CardCover base={import.meta.env.BASE_URL + project.cover} />}
         <span className="card__num">{String(index + 1).padStart(2, '0')}</span>
-        <span className="card__glow" />
+        {!project.cover && <span className="card__glow" />}
         <span className="card__body">
           <span className="card__meta">{cat} · {project.year}</span>
           <span className="card__title">{project.title}</span>

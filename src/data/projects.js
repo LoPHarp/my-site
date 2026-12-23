@@ -19,6 +19,7 @@ export const projects = [
     // У проекта своя страница: src/pages/TelegramParser.jsx
     stack: ['Python', 'Telethon', 'PySide6', 'SQLite', 'asyncio', 'Bot API'],
     accent: '#d9a05f',
+    cover: 'parser/card', // живая обложка карточки, см. CardCover.jsx
   },
   {
     slug: 'telegram-sender',
