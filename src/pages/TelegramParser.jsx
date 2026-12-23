@@ -4,6 +4,7 @@ import TLink from '../components/TLink.jsx'
 import Magnetic from '../components/Magnetic.jsx'
 import Film from '../components/Film.jsx'
 import Sieve from '../components/Sieve.jsx'
+import Chain from '../components/Chain.jsx'
 import { getProject, projects } from '../data/projects.js'
 import { REPO, details, screens } from '../data/parser.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
@@ -25,7 +26,7 @@ export default function TelegramParser() {
 
   return (
     <div ref={root} className="parser" style={{ '--accent': project.accent }}>
-      <PageHead kicker="Windows и Linux" title={<>Telegram-<br className="phone-br" />парсер</>} lead="Читает ваши чаты, находит в них заказы и через пару секунд присылает их карточкой в бот." />
+      <PageHead kicker="Windows и Linux" title={<>Telegram-<br className="phone-br" />парсер</>} lead="Читает ваши чаты, находит в них заказы и через пару секунд присылает их карточкой в бот. Как отбирать, решаете вы: цепочка проверок собирается из блоков." />
       <div className="parser__cta">
         <Magnetic><a className="btn btn--solid" href={REPO} target="_blank" rel="noreferrer">Код на GitHub</a></Magnetic>
         <Magnetic><TLink to="/contacts" className="btn">Заказать похожее</TLink></Magnetic>
@@ -36,6 +37,7 @@ export default function TelegramParser() {
       </div>
 
       <Sieve />
+      <Chain />
 
       <section className="section">
         <h2 className="display big-title">Что внутри</h2>
