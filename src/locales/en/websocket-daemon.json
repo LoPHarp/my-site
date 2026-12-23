@@ -1,0 +1,90 @@
+{
+  "card": {
+    "title": "WebSocket daemon",
+    "short": "Connects operators: who is online, who is typing and which request has arrived. All in real time."
+  },
+  "kicker": "Server software",
+  "title": [
+    "WebSocket",
+    "daemon"
+  ],
+  "lead": "Connects operators with each other: who is online, who is typing, which request has arrived. Everything shows up at once, with no page refresh. The program has no window, so I show how it works in diagrams.",
+  "film": "Video: operators see who is online and who is typing, and a request reaches only its own office",
+  "checks": {
+    "title": "Five checks first",
+    "label": "Show how the daemon checks messages",
+    "steps": [
+      {
+        "title": "Who is it?",
+        "text": "The website checks the key. With an unknown key the connection closes at once."
+      },
+      {
+        "title": "Not too big?",
+        "text": "Anything over 8 kilobytes is refused and the sender is disconnected."
+      },
+      {
+        "title": "Not too often?",
+        "text": "Five messages a second are fine. The sixth closes the connection."
+      },
+      {
+        "title": "Well formed?",
+        "text": "Broken or garbage text is skipped and noted in the log."
+      },
+      {
+        "title": "Allowed?",
+        "text": "Only an administrator or the website itself can write to everyone."
+      }
+    ]
+  },
+  "schemes": {
+    "title": "How it thinks",
+    "alt": "Diagram",
+    "list": {
+      "recipients": {
+        "title": "Who gets it",
+        "text": "The daemon looks at three things: the office, the department and the role. A message can also go to one person."
+      },
+      "handshake": {
+        "title": "Connecting",
+        "text": "The daemon knows nobody by itself. It asks the website whose key this is, and only then keeps the connection open."
+      },
+      "online": {
+        "title": "Who is online",
+        "text": "Every 30 seconds the daemon checks on everyone. Whoever stays silent until the next check is shown to colleagues as offline."
+      },
+      "journal": {
+        "title": "The log",
+        "text": "The daemon has no window, but the log shows everything. Keys are hidden behind asterisks."
+      }
+    }
+  },
+  "details": {
+    "title": "Under the hood",
+    "list": [
+      {
+        "title": "Colleagues like in a messenger",
+        "text": "You see who is online, who has left and who is typing. Someone with two tabs open stays online until both are closed."
+      },
+      {
+        "title": "Save first",
+        "text": "A request goes out only after the website confirms it is in the database. If saving fails, the author is told and nobody else is disturbed."
+      },
+      {
+        "title": "Encrypted",
+        "text": "The daemon works only over a secure connection, like websites with a padlock in the address bar."
+      },
+      {
+        "title": "Gets back up",
+        "text": "If the server reboots or the program crashes, the system starts it again within five seconds."
+      },
+      {
+        "title": "Settings in one file",
+        "text": "Addresses, limits and field names are changed in config.json. No rebuild needed."
+      },
+      {
+        "title": "Tested automatically",
+        "text": "Twenty-three tests start a real server and connect to it: unknown keys, spam, lost phones, a restart."
+      }
+    ]
+  }
+}
