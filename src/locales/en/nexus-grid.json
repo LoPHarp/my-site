@@ -1,0 +1,89 @@
+{
+  "card": {
+    "title": "Nexus Grid",
+    "short": "A server shares one heavy job between several computers. If one goes down, another finishes its part."
+  },
+  "kicker": "Server architecture",
+  "lead": "The server splits a heavy job into pieces and hands them out to several computers. If one switches off, another picks up its piece right away.",
+  "live": "Try it live",
+  "hint": "The demo runs on a free server. If it is asleep, the first start takes about a minute. Then press “Demo Mode” and switch off any computer in the diagram.",
+  "film": "Video: four computers build a picture, one is switched off, the others finish the job",
+  "relay": {
+    "title": "One drops out, the rest finish",
+    "label": "Show how the work moves to another computer",
+    "steps": [
+      {
+        "title": "The job is cut into pieces",
+        "text": "The server splits the big job into parts and puts them in a queue."
+      },
+      {
+        "title": "One piece each",
+        "text": "A computer takes one piece, computes it, sends it back and gets the next one right away."
+      },
+      {
+        "title": "One goes offline",
+        "text": "The connection drops, or a computer stays silent for more than five seconds. The server notices by itself."
+      },
+      {
+        "title": "Another takes over",
+        "text": "The abandoned piece goes to the front of the queue. Everything already computed is kept."
+      }
+    ]
+  },
+  "forms": {
+    "title": "Website and desktop app",
+    "web": {
+      "title": "In the browser",
+      "text": "Nothing to install. Open the link and see who is working and what is already done. The video above shows the website.",
+      "alt": "Nexus Grid open in a browser"
+    },
+    "app": {
+      "title": "On your computer",
+      "text": "An app for Windows, macOS and Linux. It has the same dashboard, and it also lets your computer join the work.",
+      "alt": "The Nexus Grid app window on a computer"
+    }
+  },
+  "inside": "What’s inside",
+  "screenAlt": "App screen",
+  "screens": {
+    "grid": {
+      "title": "Dashboard",
+      "text": "On the left the picture comes together piece by piece. In the centre you see who is working and how much they have done."
+    },
+    "fail": {
+      "title": "Failure",
+      "text": "A computer went down: it turns red in the diagram, and the event feed shows its piece going to the others."
+    },
+    "worker": {
+      "title": "My computer",
+      "text": "An app for Windows, macOS and Linux. Press “Connect” and your computer helps with the work."
+    },
+    "ask": {
+      "title": "Ask the server",
+      "text": "Ask in plain words who is the slowest or why the queue is growing."
+    }
+  },
+  "hood": "Under the hood",
+  "details": [
+    [
+      "Not just pictures",
+      "It can process photos the same way: resize, compress or convert a whole batch. A new kind of job is added with a single file."
+    ],
+    [
+      "Reconnects by itself",
+      "Lost the internet, or the server restarted? The computers reconnect without anyone’s help."
+    ],
+    [
+      "Never counts twice",
+      "If a disconnected computer suddenly sends an old answer, the server rejects it: that piece already belongs to another one."
+    ],
+    [
+      "Tested for failure",
+      "An automated test switches off a working computer in the middle of a job, and the job still gets finished."
+    ],
+    [
+      "Open to other programs",
+      "You can start a job with a button or from your own program: the server has a documented API."
+    ]
+  ]
+}

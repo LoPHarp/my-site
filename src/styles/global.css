@@ -436,7 +436,8 @@ ul { list-style: none; padding: 0; }
 .forms__win img { display: block; width: 100%; height: auto; }
 .forms__bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.7rem 1rem; background: #1a2233; }
 .forms__bar i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #45526b; }
-.forms__bar span { margin-left: 0.8rem; padding: 0.25rem 1rem; border-radius: 999px; background: #0d1424; color: #9fb0c8; font-size: 0.85rem; }
+.forms__bar span { margin-left: 0.8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.25rem 1rem; border-radius: 999px; background: #0d1424; color: #9fb0c8; font-size: clamp(0.7rem, 3vw, 0.85rem); }
+.forms__bar i { flex: none; }
 .forms h3 { margin-top: 1.6rem; font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; }
 .forms p { margin-top: 0.5rem; max-width: 46ch; color: var(--muted); font-size: 1.1rem; }
 .nexus .viewer__stage { aspect-ratio: 1600 / 953; }
