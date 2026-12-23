@@ -41,7 +41,7 @@ export const projects = [
     // У проекта своя страница: src/pages/PasswordVault.jsx
     stack: ['C++17', 'Qt 6', 'QML', 'libsodium', 'Argon2id', 'XChaCha20-Poly1305'],
     accent: '#4dff8a',
-    cover: 'vault/card',
+    cover: 'vault/logo',
   },
   {
     slug: 'nexus-grid',
