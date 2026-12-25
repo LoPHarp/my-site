@@ -37,7 +37,7 @@ export default function Layout({ children }) {
   // Заголовок вкладки
   useEffect(() => {
     const path = location.pathname
-    const name = path.startsWith('/works/') ? texts[path.slice(7)]?.card?.title : nav[sectionOf(path)]
+    const name = path === '/city' ? nav.city : path.startsWith('/works/') ? texts[path.slice(7)]?.card?.title : nav[sectionOf(path)]
     document.title = path === '/' ? meta.title : `${name || notFound.title} · Denys`
     document.querySelector('meta[name="description"]').content = meta.description
   }, [location.pathname, texts, nav, meta, notFound])
@@ -100,12 +100,12 @@ export default function Layout({ children }) {
 
   return (
     <TransitionContext.Provider value={go}>
-      <CircuitBackground />
+      {location.pathname !== '/city' && <CircuitBackground />}
       <SwitchLangContext.Provider value={switchLang}>
         <Header />
       </SwitchLangContext.Provider>
       <main key={lang + location.pathname}>{children}</main>
-      <Footer />
+      {location.pathname !== '/city' && <Footer />}
       <div className="veil" ref={veil} aria-hidden="true">
         <span className="veil__label" ref={label} />
       </div>

@@ -10,6 +10,7 @@ import Novostroy from './pages/Novostroy.jsx'
 import PasswordVault from './pages/PasswordVault.jsx'
 import NexusGrid from './pages/NexusGrid.jsx'
 import WebSocketDaemon from './pages/WebSocketDaemon.jsx'
+import City from './pages/City.jsx'
 import Services from './pages/Services.jsx'
 import Contacts from './pages/Contacts.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -20,6 +21,7 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/city" element={<City />} />
           <Route path="/works" element={<Works />} />
           <Route path="/works/telegram-parser" element={<TelegramParser />} />
           <Route path="/works/telegram-sender" element={<TelegramSender />} />

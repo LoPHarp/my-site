@@ -107,6 +107,7 @@ export default function Home() {
           <p className="lead hero__fade">{t.lead}</p>
           <div className="hero__cta hero__fade">
             <Magnetic><TLink to="/works" className="btn btn--solid" data-cursor="link">{t.seeWorks} →</TLink></Magnetic>
+            <Magnetic><TLink to="/city" className="btn" data-cursor="link">{t.city}</TLink></Magnetic>
             <Magnetic><TLink to="/contacts" className="btn" data-cursor="link">{t.write}</TLink></Magnetic>
           </div>
         </div>
@@ -124,8 +125,9 @@ export default function Home() {
         <div className="grid">
           {projects.slice(0, 4).map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
         </div>
-        <div className="center" data-reveal>
+        <div className="center center--pair" data-reveal>
           <Magnetic><TLink to="/works" className="btn" data-cursor="link">{t.allWorks} →</TLink></Magnetic>
+          <Magnetic><TLink to="/city" className="btn btn--solid" data-cursor="link">{t.city} →</TLink></Magnetic>
         </div>
       </section>
 

@@ -1,0 +1,77 @@
+/* Витрина «плата». Цвета и шрифты берутся из переменных сайта. Все имена начинаются с bd-, чтобы не задеть остальные страницы. */
+.bd { --glow: 1; position: relative; z-index: 1; color: var(--fg); background: var(--bg); }
+.bd-stage { position: fixed; inset: 0; z-index: 0; height: 100lvh; overflow: hidden; background: var(--bg); }
+.bd-stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.bd.is-ready .bd-stage canvas { opacity: 1; }
+.bd-stage.is-hot { cursor: pointer; }
+/* Тёмная подложка под текстом: слева на широком экране, снизу на телефоне. */
+.bd-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,7,10,0.7), transparent 14%), linear-gradient(90deg, rgba(7,7,10,0.9) 0%, rgba(7,7,10,0.8) 24%, rgba(7,7,10,0.3) 42%, transparent 56%); }
+.bd-stage picture { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s; }
+.bd-stage picture.is-on { opacity: 1; }
+.bd-stage img { width: 100%; height: 100%; object-fit: cover; }
+
+.bd-stop { position: relative; z-index: 2; height: 190svh; pointer-events: none; }
+.bd-stop--hero { height: 150svh; }
+.bd-stop--slot { height: 130svh; }
+.bd-panel { position: sticky; top: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.6rem; width: min(40rem, 44vw); height: 100svh; padding-inline: var(--pad) 0; visibility: hidden; opacity: 0; transition: opacity 0.35s, visibility 0s 0.35s; }
+.bd-panel.is-on { visibility: visible; opacity: 1; transition: opacity 0.35s; }
+.bd-panel p { max-width: 34ch; margin: 0; font-size: 1.3rem; line-height: 1.5; color: #c9c7c2; text-wrap: pretty; }
+.bd-panel a { pointer-events: auto; }
+
+.bd-h1, .bd-title { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+.bd-h1 { font-size: clamp(2.2rem, 4.5vw, 5.4rem); line-height: 1.04; }
+.bd-title { font-size: clamp(1.9rem, 3.4vw, 4rem); line-height: 1.1; color: color-mix(in srgb, var(--c) 42%, #fff); }
+.bd-word { display: inline-block; white-space: nowrap; }
+.bd-ch { opacity: 0.12; text-shadow: none; }
+.is-on .bd-ch { opacity: 1; text-shadow: 0 0 0.09em color-mix(in srgb, var(--c) 75%, transparent), 0 0 calc(0.55em * var(--glow)) color-mix(in srgb, var(--c) 62%, transparent); animation: bd-lamp 0.55s calc(var(--d) * 0.6s) linear backwards; }
+@keyframes bd-lamp { 0% { opacity: 0.12; text-shadow: none; } 12% { opacity: 1; } 22% { opacity: 0.2; text-shadow: none; } 38% { opacity: 0.95; } 48% { opacity: 0.35; } 62%, 100% { opacity: 1; } }
+
+.bd-btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.8rem 1.6rem; border-radius: 999px; font-weight: 600; color: var(--fg); background: rgba(7,7,10,0.55); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); transition: background 0.25s, color 0.25s; }
+.bd-btn:hover { background: var(--c); color: #07070a; }
+.bd-btn--solid { background: var(--c); color: #07070a; }
+.bd-btn--solid:hover { background: var(--fg); }
+.bd-row { display: flex; flex-wrap: wrap; gap: 0.8rem; pointer-events: auto; }
+.bd :is(a, button):focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+/* Загрузка: по дорожке бежит ток. */
+.bd-load { display: flex; align-items: center; gap: 1rem; color: var(--muted); font-size: 1rem; }
+.bd-load i { position: relative; width: 11rem; height: 2px; background: rgba(242,240,234,0.16); }
+.bd-load i::after { content: ''; position: absolute; inset: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); transform: scaleX(var(--p)); transform-origin: left; transition: transform 0.3s; }
+.bd:not(.is-ready) .bd-hero { visibility: visible; opacity: 1; }
+
+/* Подписи над районами на общем виде. */
+.bd-tags { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.bd-tags button { position: absolute; left: 0; top: 0; padding: 0; pointer-events: auto; opacity: 0; visibility: hidden; will-change: transform; }
+.bd-tags span { position: absolute; left: 0; bottom: 1.5rem; padding: 0.35rem 0.75rem; transform: translateX(-50%); white-space: nowrap; border-radius: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--fg); background: rgba(7,7,10,0.78); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent); transition: background 0.2s, color 0.2s; }
+.bd-tags button::after { content: ''; position: absolute; left: -0.5px; bottom: 0; width: 1px; height: 1.5rem; background: var(--c); }
+.bd-tags button:is(:hover, .is-hot) span { background: var(--c); color: #07070a; }
+
+/* Маршрут справа: дорожка с площадками. */
+.bd-rail { position: fixed; right: calc(var(--pad) * 0.55); top: 50%; z-index: 3; display: grid; transform: translateY(-50%); transition: opacity 0.4s; }
+.bd-rail > i { position: absolute; right: calc(0.95rem - 1px); top: 1rem; bottom: 1rem; width: 2px; background: linear-gradient(var(--accent), var(--accent)) top / 100% calc(var(--at, 0) * 100%) no-repeat rgba(242,240,234,0.16); }
+.bd-rail button { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 1.9rem; height: 2.1rem; padding: 0; }
+.bd-rail button::after { content: ''; width: 0.62rem; height: 0.62rem; margin-right: 0.64rem; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 80%, #000); transition: transform 0.25s, background 0.25s, box-shadow 0.25s; }
+.bd-rail button.is-on::after { background: var(--c); transform: scale(1.35); box-shadow: 0 0 0 2px var(--c), 0 0 14px var(--c); }
+.bd-rail span { position: absolute; right: 2.2rem; padding: 0.35rem 0.75rem; white-space: nowrap; border-radius: 0.5rem; font-size: 0.9rem; font-weight: 600; background: rgba(7,7,10,0.88); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.bd-rail button:is(:hover, :focus-visible) span { opacity: 1; }
+
+@media (max-aspect-ratio: 85/100) {
+  .bd-stage::after { background: linear-gradient(180deg, rgba(7,7,10,0.7), transparent 14%), linear-gradient(0deg, rgba(7,7,10,0.94) 0%, rgba(7,7,10,0.86) 26%, rgba(7,7,10,0.35) 44%, transparent 56%); }
+  .bd-stop { height: 170svh; }
+  .bd-stop--hero { height: 135svh; } .bd-stop--slot { height: 120svh; }
+  .bd-panel { justify-content: flex-end; gap: 0.9rem; width: 100%; padding: 0 var(--pad) max(2.2rem, env(safe-area-inset-bottom)); }
+  .bd-panel p { max-width: 40ch; font-size: 1.05rem; line-height: 1.45; }
+  .bd-h1 { font-size: clamp(1.9rem, 8.6vw, 4rem); }
+  .bd-title { font-size: clamp(1.6rem, 7.4vw, 3.2rem); }
+  .bd-btn { min-height: 3rem; padding: 0.7rem 1.3rem; }
+  .bd-rail { display: none; }
+}
+@media (max-width: 959px) and (min-aspect-ratio: 85/100) {
+  /* Телефон на боку и узкие окна. */
+  .bd-panel { width: 52vw; gap: 0.8rem; } .bd-panel p { font-size: 0.95rem; } .bd-rail { display: none; }
+  .bd-btn { min-height: 2.75rem; padding: 0.5rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-on .bd-ch { animation: none; }
+  .bd-stage picture { transition: none; }
+}

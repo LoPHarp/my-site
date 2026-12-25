@@ -5,7 +5,7 @@
   },
   "nav": {
     "home": "Home",
-    "works": "Works",
+    "works": "Works", "city": "3D city",
     "services": "Services",
     "contacts": "Contact",
     "language": "Language"
@@ -20,6 +20,7 @@
     "titleAccent": "beautifully",
     "lead": "Apps and websites, backends and daemons, Telegram bots and parsers, automation and integrations, 2D games, microcontroller devices. From idea to launch.",
     "seeWorks": "See my work",
+    "city": "Walk through the city",
     "write": "Get in touch",
     "scroll": "scroll",
     "worksKicker": "Selected",

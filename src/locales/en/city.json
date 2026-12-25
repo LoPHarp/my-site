@@ -1,0 +1,46 @@
+{
+  "title": "Seven projects on one board",
+  "lead": "This is a map of my work. Each district shows what a real program does. Scroll down and the camera takes off.",
+  "open": "Open project",
+  "route": "Board districts",
+  "overview": "Whole board",
+  "loading": "Powering up",
+  "stations": {
+    "parser": {
+      "name": "Telegram parser",
+      "text": "Reads chats and keeps only the job requests. The rest burns up in the gates: in this example 17 messages out of 502 make it through."
+    },
+    "sender": {
+      "name": "Telegram broadcaster",
+      "text": "Posts your ads to your chats on a schedule. Every paper plane here delivers one message to its chat."
+    },
+    "novostroy": {
+      "name": "NOVOSTROY website",
+      "text": "A construction company portfolio in four languages. Here the house grows right out of the web page."
+    },
+    "vault": {
+      "name": "Password vault",
+      "text": "Passwords and documents sit in one encrypted file. The cipher rings line up and the safe opens for its owner."
+    },
+    "nexus": {
+      "name": "Nexus Grid",
+      "text": "A server splits a heavy job between several computers. One drops out and the others finish its share."
+    },
+    "daemon": {
+      "name": "WebSocket daemon",
+      "text": "Keeps operators connected at all times. They see at once who is online, who is typing and which request came in."
+    },
+    "esp": {
+      "name": "ESP32 Wi-Fi audit",
+      "text": "A pocket device for checking your own wireless networks. The antenna listens to the air and marks everything it finds nearby."
+    }
+  },
+  "slot": {
+    "name": "Free spot",
+    "title": "This spot is free",
+    "text": "Your project could stand here. Tell me what you need and I will reply with how to build it.",
+    "write": "Write to me",
+    "works": "All works",
+    "label": "Your project goes here"
+  }
+}
