@@ -479,7 +479,7 @@ export class Vehicles {
     } else {
       const g = v.kind === 'plane' ? VGUN.pgun : VGUN.hgun
       if (i.fire && v.fireT <= 0) { this.shot(v, a, g, m, dir); v.fireT = 60 / g.rpm }
-      if (i.ads && v.altT <= 0 && v.salvo > 0) { this.shot(v, a, VGUN.hrocket, m, dir); v.altT = 60 / VGUN.hrocket.rpm; if (--v.salvo === 0) v.salvoT = 5 }
+      if ((i.alt || (a.bot && i.ads)) && v.altT <= 0 && v.salvo > 0) { this.shot(v, a, VGUN.hrocket, m, dir); v.altT = 60 / VGUN.hrocket.rpm; if (--v.salvo === 0) v.salvoT = 5 }
     }
   }
   nose(v) { const c = Math.cos(v.pitch); return { x: -Math.sin(v.yaw) * c, y: Math.sin(v.pitch), z: -Math.cos(v.yaw) * c } }

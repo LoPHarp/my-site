@@ -263,6 +263,13 @@ export class View {
         if (back) { const h = W.raycast(ax, ay, az, -fx, -fy, -fz, back + 0.35); if (h) boom = Math.max(0.12, h.t - 0.3) }
         this.boom = this.first ? boom : boom < (this.boom || 0) ? damp(this.boom, boom, 30, dt) : damp(this.boom || 0, boom, 7, dt)
         c.x = ax - fx * this.boom; c.y = ay - fy * this.boom; c.z = az - fz * this.boom; const gh = W.height(c.x, c.z) + 0.25; if (c.y < gh) c.y = gh
+        // вертолёт, правая кнопка: камера плавно уезжает под нос, оттуда целиться
+        const inHeli = p.mode === 'veh' && p.veh.kind === 'heli'
+        this.nose = inHeli ? damp(this.nose || 0, p.in.ads ? 1 : 0, 11, dt) : 0
+        if (this.nose > 0.002) {
+          const v = p.veh, hx = -Math.sin(v.yaw), hz = -Math.cos(v.yaw), L2 = v.d.hz + 0.9
+          c.x = lerp(c.x, v.x + hx * L2, this.nose); c.y = lerp(c.y, Math.max(v.y + 0.35, W.height(v.x + hx * L2, v.z + hz * L2) + 0.3), this.nose); c.z = lerp(c.z, v.z + hz * L2, this.nose); fov = lerp(fov, 58 + this.opt.fovAdj, this.nose)
+        }
         c.yaw = yaw; c.pitch = pitch; this.first = false
       }
     } else { this.menu = true; return this.camera(dt) }
@@ -275,7 +282,7 @@ export class View {
   // Что под перекрестием
   aim() {
     const S = this.sim, p = S.player, L = this.look; if (!p || !p.alive || this.menu) { L.foe = null; return }
-    const c = this.cam.position, d = this.dir, skip = p.mode === 'veh' ? (p.veh.kind === 'tank' && p.in.ads ? 3.6 : RIDECAM[p.veh.kind][1] + 1.3) : this.isFp ? 0 : (this.boom || 0) * 0.9 + 0.2
+    const c = this.cam.position, d = this.dir, skip = p.mode === 'veh' ? (this.nose > 0.5 ? 0.3 : p.veh.kind === 'tank' && p.in.ads ? 3.6 : RIDECAM[p.veh.kind][1] + 1.3) : this.isFp ? 0 : (this.boom || 0) * 0.9 + 0.2
     const x = c.x + d.x * skip, y = c.y + d.y * skip, z = c.z + d.z * skip; let t = 320
     const h = S.world.raycast(x, y, z, d.x, d.y, d.z, t); if (h) t = h.t
     const v = S.veh.ray(x, y, z, d.x, d.y, d.z, t, p.veh); if (v) t = v.t; const vv = v && v.v

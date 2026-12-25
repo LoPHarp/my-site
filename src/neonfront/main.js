@@ -22,7 +22,7 @@ import { CLASSES } from './sim/classes.js'
 import './ui/style.css'
 
 const KEY = 'neon-front', TICKETS = 250
-const SET = { quality: -1, difficulty: 1, unlockAll: 0, weather: 'auto', daytime: 'auto', sens: 1, sensAds: 1, adsToggle: 0, tankAim: 'wheel', compass: 1, volume: 0.8, music: 1, autofire: 1, invert: 0, res: 1, autoRes: 1, fov: 70, grass: 2, shadows: 1, bloom: 1, shake: 1, fps: 0, xh: 0, binds: {} }
+const SET = { quality: -1, difficulty: 1, unlockAll: 0, weather: 'auto', daytime: 'auto', sens: 1, sensAds: 1, adsToggle: 0, tankAim: 'wheel', compass: 1, full: 1, volume: 0.8, music: 1, autofire: 1, invert: 0, res: 1, autoRes: 1, fov: 70, grass: 2, shadows: 1, bloom: 1, shake: 1, fps: 0, xh: 0, binds: {} }
 const DEF = { ...SET, mode: 'assault', skin: 0, wskin: {}, xp: 0, load: { cls: 'assault', p: 'lynx', p2: 'wasp', s: 'spark', m: 'blade', g: ['frag', 'smoke'] } }
 const nap = () => new Promise((r) => { let d = 0; const f = () => { if (!d) { d = 1; r() } }; requestAnimationFrame(() => setTimeout(f, 0)); setTimeout(f, 120) })
 
@@ -68,7 +68,7 @@ class App {
   async boot(then = 'menu', mode = this.cfg.mode) {
     const id = (this.bootId = (this.bootId || 0) + 1); cancelAnimationFrame(this.raf); this.raf = 0; this.state = 'load'; this.hud.show(false); this.tp?.show(false); this.ui.screen('load'); this.ui.progress(0.04); await nap(); if (this.dead || id !== this.bootId) return
     const lv = this.level(), q = { ...LEVELS[lv] }
-    if (!this.view || this.view.q.level !== lv) { if (this.view) { this.view.destroy(); this.canvas.remove() } this.canvas = document.createElement('canvas'); this.stage.appendChild(this.canvas); this.view = new View(this.canvas, q); this.gov = new Governor(1, lv ? 0.55 : 0.6) }
+    if (!this.view || this.view.q.level !== lv) { if (this.view) { this.view.destroy(); this.canvas.remove() } this.canvas = document.createElement('canvas'); this.stage.appendChild(this.canvas); this.view = new View(this.canvas, q); this.gov = new Governor(1, lv ? 0.7 : 0.65) }
     this.ui.progress(0.2); await nap(); if (this.dead || id !== this.bootId) return
     const sky = Math.random(); this.rolled = sky < 0.6 ? 'clear' : sky < 0.8 ? 'rain' : 'fog'
     this.sim = new Sim({ perTeam: q.perTeam, density: q.density, difficulty: this.cfg.difficulty, tickets: TICKETS, mode, runSeed: (Math.random() * 1e9) | 0 }); this.sim.fill()
@@ -86,6 +86,12 @@ class App {
   fit() { const q = this.view.q, d = Math.min(q.dpr, devicePixelRatio || 1) * this.cfg.res * (this.gov && this.cfg.autoRes ? this.gov.scale : 1); if (this.w !== this.view.w || this.h !== this.view.h || d !== this.view.pipe.dpr) this.view.resize(this.w, this.h, d) }
 
   // ---------- ход игры ----------
+  // бой на весь экран: только там браузер отдаёт игре Ctrl+W, а не закрывает вкладку (Chrome, Edge, Opera)
+  goFull() {
+    if (this.touch || !this.cfg.full) return
+    const keys = () => navigator.keyboard?.lock?.(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyT', 'KeyN']).catch(() => {})
+    if (document.fullscreenElement) keys(); else document.documentElement.requestFullscreen?.().then(keys).catch(() => {})
+  }
   play() { this.audio.start(); if (this.touch) { const r = document.documentElement; try { r.requestFullscreen?.({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {}) } catch { /* не поддерживается */ } } if (performance.now() - this.born > 150000 || this.sim.over >= 0 || this.stale()) { this.boot('play'); this.input.capture(); return } this.join(); this.input.capture() }
   // игрок высаживается в бой, который уже идёт
   // меню крутит бой само: если он ушёл далеко, игроку нужен новый
@@ -129,7 +135,7 @@ class App {
     if (p.mode === 'veh' && p.veh.flip) return { text: t('flip'), go: () => S.veh.flip(p.veh) }
     if (p.mode === 'veh') return { text: t('leave'), go: () => S.veh.leave(p), quiet: S.time - (this.vehT || 0) > 5 }
     const v = S.veh.near(p); if (v?.flip) return { text: t('flip'), go: () => S.veh.flip(v) }
-    if (v) return { text: t('enter', t(v.kind)), go: () => { this.vehT = S.time; S.veh.enter(p, v); p.pitch = -0.08; p.yaw = v.yaw; if (v.kind === 'tank' && !this.touch) this.hud.say(t(this.cfg.tankAim === 'rmb' ? 'tankKeysR' : 'tankKeys'), '', '#c8ff3d', 4) } }
+    if (v) return { text: t('enter', t(v.kind)), go: () => { this.vehT = S.time; S.veh.enter(p, v); p.pitch = -0.08; p.yaw = v.yaw; if (v.kind === 'tank' && !this.touch) this.hud.say(t(this.cfg.tankAim === 'rmb' ? 'tankKeysR' : 'tankKeys'), '', '#c8ff3d', 4); if (v.kind === 'heli' && !this.touch) this.hud.say(t('heliKeys'), '', '#c8ff3d', 4) } }
     if (S.mode === 'range') return { text: t('nextGun'), go: () => { nextGun(S, p, this.cfg.load.mods); this.hud.say(t.w(p.w[p.cur].id), '', '#c8ff3d', 1.4) } }
     const d = S.pickup(p); if (d) return { text: t('pick', t.w(d.id)), icon: this.icons[d.id], go: () => S.takeDrop(p, d) }
     return null
@@ -165,7 +171,8 @@ class App {
   loop(now) {
     this.raf = requestAnimationFrame((n) => this.loop(n)); if (document.hidden) return
     const real = this.last ? Math.min(0.1, (now - this.last) / 1000) : 1 / 60, raw = this.last ? (now - this.last) / 1000 : 0; this.last = now
-    this.frame(real); if (raw && this.gov.tick(raw) && this.cfg.autoRes) this.fit(); if (this.gov.slow > 3 && this.cfg.autoRes) this.eco(); this.fpsTick(raw)
+    // разрешение меняем до отрисовки: смена размера очищает холст, и после кадра это было бы чёрное мигание
+    if (raw && this.gov.tick(raw) && this.cfg.autoRes) this.fit(); this.frame(real); if (this.gov.slow > 3 && this.cfg.autoRes) this.eco(); this.fpsTick(raw)
   }
   fpsTick(dt) { if (!this.cfg.fps || !dt || dt > 0.5) return; this.fa = (this.fa || 0) + dt; this.fn = (this.fn || 0) + 1; if (this.fa >= 0.5) { this.fpsEl.textContent = Math.round(this.fn / this.fa) + ' FPS'; this.fa = this.fn = 0 } }
   // совсем слабое устройство: убираем траву, а следующий бой запускаем на уровень ниже

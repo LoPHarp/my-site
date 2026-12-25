@@ -118,7 +118,7 @@ export class Ui {
       row('sens', sl('sens', 0.2, 3, 0.05)), row('sensAds', sl('sensAds', 0.2, 3, 0.05)),
       this.app.touch ? row('autofire', this.seg('autofire', bo)) : row('adsToggle', this.seg('adsToggle', [[0, t('hold')], [1, t('toggle')]])),
       this.app.touch ? '' : row('tankAim', this.seg('tankAim', [['wheel', t('aimWheel')], ['rmb', t('aimRmb')]])),
-      row('invert', this.seg('invert', bo)), row('compass', this.seg('compass', bo)),
+      this.app.touch ? '' : row('full', this.seg('full', bo)), row('invert', this.seg('invert', bo)), row('compass', this.seg('compass', bo)),
     ] : tab === 'gfx' ? [
       row('quality', this.seg('quality', [[-1, t('qAuto')], ...[0, 1, 2, 3].map((i) => [i, t('q' + i)])])),
       row('res', sl('res', 0.5, 1, 0.05)), row('autoRes', this.seg('autoRes', bo)), row('fov', sl('fov', 60, 95, 1)),

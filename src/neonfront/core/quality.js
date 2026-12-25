@@ -29,7 +29,7 @@ export function detect() {
 }
 // Следит за частотой кадров и подстраивает разрешение
 export class Governor {
-  constructor(max, min = 0.5) { this.max = max; this.scale = 1; this.min = min; this.acc = 0; this.n = 0; this.slow = 0; this.cool = 2.5; this.fps = 60 }
+  constructor(max, min = 0.5) { this.max = max; this.top = max; this.up = false; this.scale = 1; this.min = min; this.acc = 0; this.n = 0; this.slow = 0; this.cool = 2.5; this.fps = 60 }
   tick(dt) {
     if (dt > 0.25) return false
     this.acc += dt; this.n++
@@ -37,9 +37,10 @@ export class Governor {
     const fps = this.fps = this.n / this.acc; this.acc = this.n = 0
     this.cool -= 0.8
     if (this.cool > 0) return false
-    if (fps < 42 && this.scale > this.min) { this.scale = Math.max(this.min, this.scale * (fps < 26 ? 0.75 : 0.88)); this.cool = 1.6; return true }
+    if (fps < 42 && this.scale > this.min) { this.scale = Math.max(this.min, this.scale * (fps < 26 ? 0.75 : 0.88)); if (this.up) this.top = this.scale; this.up = false; this.cool = 1.6; return true }
     if (fps < 24 && this.scale <= this.min) this.slow++
-    if (fps > 57 && this.scale < 1) { this.scale = Math.min(1, this.scale * 1.07); this.cool = 4; return true }
+    // подняли и сразу стало медленно: выше этого больше не лезем, иначе картинка скачет туда-сюда
+    if (fps > 57 && this.scale < this.top) { this.scale = Math.min(this.top, this.scale * 1.07); this.up = true; this.cool = 6; return true }
     return false
   }
 }

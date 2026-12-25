@@ -32,7 +32,7 @@ export class Input {
   tank() { const p = this.app.sim?.player; return !!(p && p.mode === 'veh' && p.veh && p.veh.kind === 'tank') }
   aimBtn() { return this.tankAim === 'rmb' ? 2 : 1 }
   // захват мыши; если браузер не даёт, управляем обычным курсором
-  capture() { if (this.touch || this.lock) return; const c = this.app.stage; if (!c.requestPointerLock) { this.free = true; return } try { const p = c.requestPointerLock({ unadjustedMovement: false }); if (p && p.catch) p.catch((e) => { if (e && e.name !== 'SecurityError' && e.name !== 'NotSupportedError' && e.name !== 'WrongDocumentError') return; this.free = true }) } catch { this.free = true } }
+  capture() { if (this.touch || this.lock) return; const c = this.app.stage; if (!c.requestPointerLock) { this.free = true; return } this.app.goFull(); try { const p = c.requestPointerLock({ unadjustedMovement: false }); if (p && p.catch) p.catch((e) => { if (e && e.name !== 'SecurityError' && e.name !== 'NotSupportedError' && e.name !== 'WrongDocumentError') return; this.free = true }) } catch { this.free = true } }
   release() { if (document.pointerLockElement) { this.lock = false; document.exitPointerLock() } }
   clear() { this.k = {}; this.mb = {}; this.adsOn = this.tankOn = false; Object.assign(this.t, { mx: 0, mz: 0, fire: false, jump: false, nade: false, up: 0 }) }
   turn(x, y) {
@@ -50,6 +50,7 @@ export class Input {
     if (e.metaKey) return // Ctrl не отсекаем: им ложатся, и вместе с ним всё равно надо ходить
     if (/^(Space|Arrow|Key[A-Z]|Digit|Tab|Slash|Quote)/.test(e.code)) e.preventDefault()
     if (e.repeat) return
+    if (e.code === 'KeyR') this.k.rockets = d
     if (e.code === 'Escape' || e.code === 'KeyP') { if (d) a.pause(); return }
     const act = this.map[e.code]; if (!act) return
     if (HELD.has(act)) { this.k[act] = d; if (d && (act === 'leanL' || act === 'leanR') && a.view) a.view.shoulder = act === 'leanL' ? -1 : 1; return }
@@ -79,7 +80,11 @@ export class Input {
     if (this.tank()) {
       const b = this.aimBtn(), held = this.tankAim === 'rmb' && !this.adsToggle
       i.ads = !wheel && !!((held ? this.mb[b] : this.tankOn) || T.ads); i.alt = !wheel && !!this.mb[b === 2 ? 1 : 2]
-    } else this.tankOn = false; i.throwHold = !!(k.nade || T.nade)
+    } else {
+      this.tankOn = false
+      // вертолёт: правая кнопка переносит камеру в нос, ракеты на колесе мыши или R
+      if (veh && heli) i.alt = !wheel && !!(this.mb[1] || k.rockets || T.ads)
+    } i.throwHold = !!(k.nade || T.nade)
     i.reload = this.once.delete('reload'); i.melee = this.once.delete('melee'); i.ability = this.once.delete('ability')
     const sw = (n) => { this.prevW = p.cur; S.switchTo(p, n) }
     if (!veh) { const N = p.w.length; for (let n = 0; n < 3; n++) if (this.once.delete('w' + n)) sw(n); if (this.once.delete('next')) sw((p.cur + 1) % N); if (this.once.delete('prev')) sw((p.cur + N - 1) % N); if (this.once.delete('last')) sw(this.prevW ?? 1) }

@@ -93,15 +93,27 @@ export class Pipeline {
         p += d * fract(sin(dot(vUv, vec2(12.9898, 78.233))) * 43758.5453);
         for (int i = 0; i < 20; i++) { c += min(texture2D(t, clamp(p, .001, .999)).rgb, vec3(3.)) * w; w *= .93; p += d; }
         gl_FragColor = vec4(c / 20. * k, 1.); }`, { t: { value: null }, sun: { value: new THREE.Vector2() }, k: { value: 0 } })
-    this.mOut = pass(`uniform sampler2D t, b, g; uniform float expo, time, hurt, stun, flash, low, desat; uniform vec2 px; uniform vec3 tint;
+    this.mOut = pass(`uniform sampler2D t, b, g; uniform float expo, time, hurt, stun, flash, low, desat, aa; uniform vec2 px; uniform vec3 tint;
       vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14), 0., 1.); }
       float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + time) * 43758.5453); }
+      vec3 T(vec2 p){ return texture2D(t, p).rgb; }
+      float lu(vec3 x){ float l = dot(x, vec3(.299, .587, .114)); return sqrt(l / (1. + l)); }
+      // сглаживание краёв там, где у видеокарты нет своего: без него трава и листва рябят
+      vec3 smoothed(vec2 uv){
+        vec3 m = T(uv); float e = lu(m), a = lu(T(uv - px)), b = lu(T(uv + vec2(px.x, -px.y))), c = lu(T(uv + vec2(-px.x, px.y))), d = lu(T(uv + px));
+        float mn = min(e, min(min(a, b), min(c, d))), mx = max(e, max(max(a, b), max(c, d)));
+        if (mx - mn < max(.04, mx * .125)) return m;
+        vec2 v = vec2((c + d) - (a + b), (a + c) - (b + d));
+        v = clamp(v / (min(abs(v.x), abs(v.y)) + max((a + b + c + d) * .03125, .0078)), -8., 8.) * px;
+        vec3 A = .5 * (T(uv - v / 6.) + T(uv + v / 6.)), B = A * .5 + .25 * (T(uv - v * .5) + T(uv + v * .5));
+        float lb = lu(B); return (lb < mn || lb > mx) ? A : B;
+      }
       void main(){
         vec2 q = vUv - .5; float r2 = dot(q, q);
         vec2 uv = vUv;
         if (stun > .01) uv += vec2(sin(vUv.y * 40. + time * 30.), 0.) * .006 * stun;
         float ca = (.0009 + hurt * .006 + stun * .012) * (.4 + r2 * 4.);
-        vec3 c = vec3(texture2D(t, uv + q * ca).r, texture2D(t, uv).g, texture2D(t, uv - q * ca).b);
+        vec3 c = aa > .5 ? smoothed(uv) : vec3(texture2D(t, uv + q * ca).r, texture2D(t, uv).g, texture2D(t, uv - q * ca).b);
         c += texture2D(b, uv).rgb * .62 + texture2D(g, uv).rgb;
         c *= expo * (1. - r2 * .72);
         c = aces(c);
@@ -111,8 +123,8 @@ export class Pipeline {
         c += vec3(.75, .02, .03) * hurt * smoothstep(.08, .5, r2);
         c = mix(c, vec3(.86, .9, 1.), flash);
         c = pow(c, vec3(1. / 2.2));
-        c += (h(vUv * 917.) - .5) * .022;
-        gl_FragColor = vec4(c, 1.); }`, { t: { value: null }, b: { value: null }, g: { value: null }, expo: U.uExpo, time: { value: 0 }, hurt: { value: 0 }, stun: { value: 0 }, flash: { value: 0 }, low: { value: 0 }, desat: { value: 0 }, px: { value: new THREE.Vector2() }, tint: { value: new THREE.Vector3(1, 1, 1) } })
+        c += (h(vUv * 917.) - .5) * .006;
+        gl_FragColor = vec4(c, 1.); }`, { t: { value: null }, b: { value: null }, g: { value: null }, expo: U.uExpo, time: { value: 0 }, hurt: { value: 0 }, stun: { value: 0 }, flash: { value: 0 }, low: { value: 0 }, desat: { value: 0 }, px: { value: new THREE.Vector2() }, aa: { value: q.msaa ? 0 : 1 }, tint: { value: new THREE.Vector3(1, 1, 1) } })
   }
   resize(w, h, dpr) {
     this.w = w; this.h = h; this.dpr = dpr
@@ -120,6 +132,7 @@ export class Pipeline {
     if (this.q.post) {
       let W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr))
       this.hdr.setSize(W, H)
+      this.mOut.uniforms.px.value.set(1 / W, 1 / H)
       for (const m of this.mips) { W = Math.max(2, W >> 1); H = Math.max(2, H >> 1); m.setSize(W, H) }
       this.rays.setSize(this.mips[1].width, this.mips[1].height)
     }

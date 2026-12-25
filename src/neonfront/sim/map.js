@@ -360,7 +360,7 @@ export function buildMap(world, opt = {}) {
     D('crate', wx - 9, wz + 9, 0.2); D('crate', wx - 7.7, wz + 9.3, 0.5); D('crate', wx + 26, wz - 1, 0.1); D('crate', wx + 21, wz - 8, 0.7); D('crate', wx + 22.2, wz - 8.2, 0.2)
     D('lamp', wx + 9, wz - 12, 0.6); D('lamp', wx - 10, wz + 1, 2); D('lamp', wx + 2, wz + 15, 3); D('wreckTank', wx - 3, wz - 24, 0.9)
     // Центр: шпиль на холме
-    Hs(-17, 12, 0.7, { w: 2, d: 2, floors: 1, style: 4, roof: 'flat', ruin: 0.6 })
+    Hs(-23, 7, 0.7, { w: 2, d: 2, floors: 1, style: 4, roof: 'flat', ruin: 0.6 })
     Hs(20, 15, -0.75, { w: 2, d: 2, floors: 2, style: 4, roof: 'flat', ruin: 0.55, low: 1 })
     for (const [x, z, y] of [[8, 7, 0.8], [-1, 10.5, 0.05], [-9.5, 5, -1.1], [12, 1, 1.5]]) D('barrier', x, z, y)
     for (const [x, z, y] of [[4, 17, 0.2], [14, 9, 0.9], [-13, 2.4, 1.4]]) D('sandbag', x, z, y)
