@@ -1,0 +1,59 @@
+{
+  "card": {
+    "title": "CipherSort",
+    "short": "Puts your lists in order and locks files with a password."
+  },
+  "kicker": "Desktop app",
+  "title": "CipherSort",
+  "lead": "A list of links, games or codes grows until you can't find anything in it, and some of it shouldn't be read by whoever opens the file. CipherSort sorts the lines, showing you the result first, and locks files with a password.",
+  "download": "Download the app",
+  "film": "Video: how the app grew from version 1.0 to 3.0",
+  "note": "The lists and passwords in the video and screenshots are made up.",
+  "inside": {
+    "title": "What's inside",
+    "alt": "App screen",
+    "screens": {
+      "sorting": {
+        "title": "Sorting",
+        "text": "You see where every line will go, then the lines fly into place. Any step can be undone."
+      },
+      "protection": {
+        "title": "Protection",
+        "text": "Encrypts a whole file of any kind, or only the lines you pick. A key file can be a second secret."
+      },
+      "links": {
+        "title": "Links",
+        "text": "Counts links by site, strips tracking tags and opens the chosen ones one by one."
+      }
+    }
+  },
+  "details": {
+    "title": "Under the hood",
+    "list": [
+      {
+        "title": "Strong encryption",
+        "text": "Argon2id and XChaCha20-Poly1305 from libsodium. A damaged or swapped file is detected."
+      },
+      {
+        "title": "Old files still open",
+        "text": "Files from versions 1.0 and 2.0 are read, and saved in the new format."
+      },
+      {
+        "title": "Big lists",
+        "text": "200,000 lines sort in about half a second."
+      },
+      {
+        "title": "Locks itself",
+        "text": "Leave it alone for a few minutes and open encrypted files close."
+      },
+      {
+        "title": "Three systems",
+        "text": "Linux, Windows and macOS, plus a terminal version."
+      },
+      {
+        "title": "Four languages",
+        "text": "Russian, Ukrainian, English and Greek."
+      }
+    ]
+  }
+}

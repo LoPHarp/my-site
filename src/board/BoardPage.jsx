@@ -155,7 +155,7 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
         labels.current.forEach((l, k) => {
           if (!l) return
           if (tag <= 0) { if (l.style.opacity !== '0') { l.style.opacity = '0'; l.style.visibility = 'hidden' } return }
-          p.y0 = [11, 16.5, 19, 13, 12.5, 11, 14.5, 9.5][k]; b.project(k, p)
+          p.y0 = [11, 16.5, 19, 13, 12.5, 14, 11, 14.5, 9.5][k]; b.project(k, p)
           // Подпись не лезет на заголовок и на маршрут справа.
           const half = (wide.current[k] ||= l.firstChild.offsetWidth / 2), y0 = p.y - 60, W = window.innerWidth
           const clash = p.x + half > W - 76 || p.x - half < 12 || y0 < 84 || hero.current.some((b) => p.x - half < b[0] + 18 && p.y > b[1] - 8 && y0 < b[2] + 8)

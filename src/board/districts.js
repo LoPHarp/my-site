@@ -2,9 +2,10 @@ import { AdditiveBlending, Color, DataTexture, Group, LinearFilter, LinearMipmap
 import { DISTRICTS, rad, toWorld } from './layout.js'
 import { Kit, M, shapes } from './kit.js'
 import { hullMaterial } from './materials.js'
-import { BEZ, bezier, cardFlow, chatScreen, contact, domes, fxMaterial, glowLines, hullSwarm, radar, scanPlane } from './fx.js'
+import { BEZ, bezier, cardFlow, chatScreen, contact, domes, fxMaterial, glowLines, hullSwarm, instanced, radar, scanPlane } from './fx.js'
 import { solid } from './core.js'
 import vaultLogo from './vault-logo.webp?url'
+import cipherIcon from './cipher-icon.webp?url'
 
 const X = [1, 0, 0], Y = [0, 1, 0], NZ = [0, 0, -1]
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
@@ -483,6 +484,111 @@ function vault(ctx, d) {
   return B
 }
 
+// ---------------------------------------------------------------- CipherSort: строки встают по местам, шифруются и уходят под замок
+function cipher(ctx, d) {
+  const B = base(ctx, d), { labels, quality, trash, rnd } = ctx
+  const hull = B.hull(), k = B.kit()
+  platform(k)
+  const SX = 2.9, SY = 7.2, SZ = -2.4 // центр экрана со значком
+  k.box(4.2, 0.5, 2.4, M.gun, { x: SX, y: TOP, z: SZ, bevel: 0.14 })
+  k.box(0.7, SY - 3.3 - TOP, 0.7, M.steel, { x: SX, y: TOP + 0.4, z: SZ - 0.2, bevel: 0.1 })
+  k.box(6.2, 6.2, 0.5, M.dark, { x: SX, y: SY - 3.1, z: SZ, bevel: 0.3 })
+  for (const s of [1, -1]) {
+    k.box(6.0, 0.08, 0.1, M.neon, { x: SX, y: SY + s * 3.0 - 0.04, z: SZ + 0.26, bevel: 0 })
+    k.box(0.08, 6.0, 0.1, M.neon, { x: SX + s * 3.0, y: SY - 3.0, z: SZ + 0.26, bevel: 0 })
+  }
+  // Полка под строками.
+  k.box(6.6, 0.16, 1.2, M.gun, { x: -4.1, y: TOP, z: 2.2, bevel: 0.05 })
+  B.add(solid(k, hull))
+
+  const icon = fxMaterial(ctx.U, {
+    blend: 1, depthWrite: false, uniforms: { tMap: { value: new TextureLoader().load(cipherIcon) }, uPulse: { value: 0 } },
+    vertex: `varying vec2 vQ; varying vec3 vW; void main(){ vQ = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragment: /* glsl */ `varying vec2 vQ; varying vec3 vW; uniform sampler2D tMap; uniform float uPulse;
+      void main(){
+        vec4 t = texture2D(tMap, vQ);
+        vec3 c = -log(1. - min(pow(t.rgb, vec3(2.2)), vec3(.9))) * (.85 + uPulse * 1.1);
+        gl_FragColor = finish(applyFog(c * mix(.3, 1., powerAt(uOrigin.xz)), vW), t.a);
+      }`,
+  })
+  trash.push(icon.uniforms.tMap.value)
+  const badge = new Mesh(new PlaneGeometry(5.5, 5.5), icon); badge.position.set(SX, SY, SZ + 0.3); badge.renderOrder = 5; B.add(badge)
+
+  // Два кольца шифровального диска вокруг экрана.
+  const chars = '0123456789ABCDEF#$%&@?*+=<>{}[]'
+  const rings = [[4.35, 4.95, 30], [5.15, 5.65, 38]].map(([r0, r1, n], ri) => {
+    const rk = B.kit()
+    rk.ring(r0, r1, 0.22, 72, ri ? M.gun : M.brushed, { rx: Math.PI / 2, bevel: 0.05 })
+    rk.ring(r1, r1 + 0.07, 0.26, 72, M.neon, { rx: Math.PI / 2 })
+    const list = []
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, rm = (r0 + r1) / 2
+      list.push({ r: labels.text(chars[(i * 11 + ri * 7) % chars.length], { weight: 700, size: 60 }), h: 0.4, at: [-Math.sin(a) * rm, Math.cos(a) * rm, 0.24], ax: [Math.cos(a), Math.sin(a), 0], ay: [-Math.sin(a), Math.cos(a), 0], a: 0.9, ink: ri ? '#d9c2ff' : '#0b100d' })
+    }
+    const gr = new Group(); gr.position.set(SX, SY, SZ - 0.45 - ri * 0.25)
+    B.add(solid(rk, B.hull()), gr)
+    if (!quality.lite || ri === 0) gr.add(labels.mesh(list))
+    B.g.add(gr)
+    return gr
+  })
+
+  // Строки: восемь карточек, у каждой свои места до и после сортировки.
+  const START = [3, 6, 0, 5, 1, 7, 2, 4], a = []
+  for (let i = 0; i < 8; i++) a.push(START[i], i, i < 3 ? 0 : i < 6 ? 1 : 2, rnd())
+  const uC = { value: 0 }
+  const rows = new Mesh(instanced(new PlaneGeometry(1, 1), { iA: [4, a] }, 8), fxMaterial(ctx.U, {
+    blend: 1, transparent: false, depthWrite: true, uniforms: { uC },
+    vertex: /* glsl */ `
+      attribute vec4 iA; uniform float uC; varying vec2 vQ; varying vec3 vW; varying vec3 vS;
+      float ez(float x){ x = clamp(x, 0., 1.); return x * x * (3. - 2. * x); }
+      void main(){
+        float srt = ez((uC - 1.4 - iA.x * .08) / 1.1);
+        float row0 = iA.x, row1 = iA.y + iA.z * .45;
+        float y = mix(7.9 - row0 * .74, 8.35 - row1 * .70, srt);
+        float x = -4.1 + mix((iA.w - .5) * 1.1, .25, srt) + sin(srt * 3.1416) * (mod(iA.y, 2.) * 2. - 1.) * 1.7;
+        float z = 2.2 + sin(srt * 3.1416) * 1.2;
+        float enc = ez((uC - 4.0 - row1 * .13) / .35);
+        float go = ez((uC - 6.0 - row1 * .07) / .8), back = ez((uC - 8.6 - iA.x * .06) / .8);
+        float W = 5.2 - .9 * fract(iA.w * 7.) * (1. - enc), H = .56;
+        vec3 p = vec3(x, y, z);
+        p = mix(p, vec3(${SX.toFixed(2)}, ${SY.toFixed(2)}, ${(SZ + 0.6).toFixed(2)}), go);
+        float sc = 1. - go * .92;
+        if (back > 0.) { p = vec3(-4.1 + (iA.w - .5) * 1.1, 7.9 - row0 * .74, 2.2); sc = back; }
+        else sc *= 1. - step(.999, go);
+        vec3 lp = p + vec3(position.x * W * sc, position.y * H * sc, 0.);
+        vec4 w = modelMatrix * vec4(lp, 1.);
+        vQ = uv; vW = w.xyz; vS = vec3(back > 0. ? 0. : srt, back > 0. ? 0. : enc, iA.w);
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragment: /* glsl */ `
+      varying vec2 vQ; varying vec3 vW; varying vec3 vS;
+      void main(){
+        vec3 open = vec3(.08, .85, .32), sorted = vec3(.04, .72, .72), locked = vec3(.42, .16, 1.);
+        vec3 ink = mix(mix(open, sorted, vS.x), locked, vS.y);
+        float n = 26., cell = floor(vQ.x * n), fx = fract(vQ.x * n);
+        float tick = floor(uTime * 9.) * vS.y * step(vS.y, .999) + floor(vS.z * 97.);
+        float glyph = step(.2, hash21(vec2(cell, tick + floor(vS.z * 31.)))) * step(.22, fx) * step(fx, .82) * step(.3, vQ.y) * step(vQ.y, .7) * step(.06, vQ.x) * step(vQ.x, .42 + .5 * max(fract(vS.z * 5.), vS.y));
+        float edge = step(vQ.x, .022);
+        vec3 c = vec3(.006, .016, .016) + ink * (edge * 2.2 + glyph * 1.1) + ink * .05 * (1. + vS.y * 2.);
+        gl_FragColor = finish(applyFog(c * mix(.3, 1., powerAt(uOrigin.xz)), vW), 1.);
+      }`,
+  }))
+  rows.frustumCulled = false; B.add(rows)
+
+  nameplate(ctx, B, 'CipherSort')
+  B.lampAt(0, 6, 4)
+  const L = 9.4
+  B.update = (t) => {
+    const c = t % L
+    uC.value = c
+    rings[0].rotation.z = t * 0.22; rings[1].rotation.z = -t * 0.14
+    const hit = c > 6.5 ? Math.exp(-Math.pow(c - 7.1, 2) * 5) : 0
+    icon.uniforms.uPulse.value = hit
+    B.lamp(0.8 + hit * 1.4)
+  }
+  return B
+}
+
 // ---------------------------------------------------------------- Nexus Grid: сервер раздаёт куски, один компьютер выпадает
 function fractal(size) {
   const a = new Uint8Array(size * size * 4)
@@ -757,7 +863,7 @@ function esp(ctx, d) {
   return B
 }
 
-const MAKERS = { parser, sender, novostroy, vault, nexus, daemon, esp }
+const MAKERS = { parser, sender, novostroy, vault, nexus, cipher, daemon, esp }
 
 export function* buildDistricts(ctx) {
   for (const d of DISTRICTS) {

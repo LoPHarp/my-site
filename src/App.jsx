@@ -10,6 +10,7 @@ import Novostroy from './pages/Novostroy.jsx'
 import PasswordVault from './pages/PasswordVault.jsx'
 import NexusGrid from './pages/NexusGrid.jsx'
 import WebSocketDaemon from './pages/WebSocketDaemon.jsx'
+import CipherSort from './pages/CipherSort.jsx'
 import City from './pages/City.jsx'
 import Services from './pages/Services.jsx'
 import Contacts from './pages/Contacts.jsx'
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/works/password-vault" element={<PasswordVault />} />
           <Route path="/works/nexus-grid" element={<NexusGrid />} />
           <Route path="/works/websocket-daemon" element={<WebSocketDaemon />} />
+          <Route path="/works/ciphersort" element={<CipherSort />} />
           <Route path="/works/:slug" element={<Project />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contacts" element={<Contacts />} />

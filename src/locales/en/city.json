@@ -1,5 +1,5 @@
 {
-  "title": "Seven projects on one board",
+  "title": "Eight projects on one board",
   "lead": "This is a map of my work. Each district shows what a real program does. Scroll down and the camera takes off.",
   "open": "Open project",
   "route": "Board districts",
@@ -33,6 +33,10 @@
     "esp": {
       "name": "ESP32 Wi-Fi audit",
       "text": "A pocket device for checking your own wireless networks. The antenna listens to the air and marks everything it finds nearby."
+    },
+    "cipher": {
+      "name": "CipherSort",
+      "text": "Puts lists in order and locks files with a password."
     }
   },
   "slot": {

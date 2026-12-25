@@ -429,6 +429,7 @@ ul { list-style: none; padding: 0; }
 
 /* Страница «Хранилище паролей»: основа та же, что у парсера */
 .vault .viewer__stage { aspect-ratio: 1600 / 1000; }
+.cipher .viewer__stage { aspect-ratio: 1600 / 978; }
 .vault__cipher .sieve__steps li { grid-template-columns: 4.5rem 1fr; }
 .vault__cipher .sieve__clip { background: #050d0f; }
 @media (max-width: 959px) {

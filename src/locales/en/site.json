@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Denys — custom software development",
-    "description": "Custom development: apps, websites, backends and daemons, Telegram bots, automation, 2D games."
+    "description": "Custom development: apps, websites, backends and daemons, Telegram bots, automation, 2D and 3D games."
   },
   "nav": {
     "home": "Home",
@@ -18,7 +18,7 @@
     "kicker": "Developer · for hire",
     "title": "I build things that work",
     "titleAccent": "beautifully",
-    "lead": "Apps and websites, backends and daemons, Telegram bots and parsers, automation and integrations, 2D games, microcontroller devices. From idea to launch.",
+    "lead": "Apps and websites, backends and daemons, Telegram bots and parsers, automation and integrations, 2D and 3D games, microcontroller devices. From idea to launch.",
     "seeWorks": "See my work",
     "city": "Walk through the city",
     "write": "Get in touch",
@@ -90,8 +90,8 @@
         "text": "I take routine off your hands: integrations, scripts, pipelines, scheduled reports."
       },
       "games": {
-        "title": "2D games",
-        "text": "Small 2D games for web and desktop, with animation and sound."
+        "title": "2D and 3D games",
+        "text": "Small 2D and 3D games for web and desktop, with animation and sound."
       }
     },
     "processKicker": "How the work goes",

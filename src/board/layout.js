@@ -9,6 +9,7 @@ export const DISTRICTS = [
   { id: 'novostroy', slug: 'novostroy', color: '#ffcf92', pos: [-36, -27], yaw: -135, half: 8 },
   { id: 'vault', slug: 'password-vault', color: '#37ff80', pos: [0, -37], yaw: 180, half: 8 },
   { id: 'nexus', slug: 'nexus-grid', color: '#1fd6f5', pos: [36, -27], yaw: 135, half: 8 },
+  { id: 'cipher', slug: 'ciphersort', color: '#b77bff', pos: [58, -36], yaw: 122, half: 8 },
   { id: 'daemon', slug: 'websocket-daemon', color: '#4f82ff', pos: [56, 0], yaw: 90, half: 8 },
   { id: 'esp', slug: 'esp32-wifi-audit', color: '#ff4a5e', pos: [36, 27], yaw: 45, half: 8 },
 ]
@@ -22,6 +23,7 @@ export const BUSES = {
   novostroy: [[-8, -5], [-14, -5], [-30.2, -21.2]],
   vault: [[0, -8], [0, -13], [-4, -17], [-4, -22], [0, -26], [0, -28.6]],
   nexus: [[8, -5], [14, -5], [30.2, -21.2]],
+  cipher: [[8, -3], [22, -3], [29, -10], [44, -10], [51, -17], [51, -31]],
   daemon: [[8, 0], [20, 0], [25, 5], [36, 5], [41, 0], [47.6, 0]],
   esp: [[8, 5], [14, 5], [30.2, 21.2]],
   slot: [[0, 8], [0, 27.6]],
@@ -42,6 +44,7 @@ const SHOTS = {
   novostroy: { pos: [13, 8.4, 25.5], tgt: [0.6, 7.6, 0], fov: 39, tall: { pos: [15, 9, 33], tgt: [0.4, 6.6, 0], fov: 46 } },
   vault: { pos: [-8.5, 6.8, 25], tgt: [2.8, 5.6, 0], fov: 38, tall: { pos: [-5, 8.5, 38], tgt: [2, 4.6, 0], fov: 46 } },
   nexus: { pos: [7, 7.8, 21], tgt: [0, 4.6, 0], fov: 38, tall: { pos: [9, 11, 34], tgt: [0.4, 4, 0], fov: 46 } },
+  cipher: { pos: [-6.5, 8.6, 24.5], tgt: [0.2, 5.6, 0], fov: 39, tall: { pos: [-7, 10, 37], tgt: [0, 5.2, 0], fov: 46 } },
   daemon: { pos: [-8.5, 10.5, 22.5], tgt: [0.9, 4, 0], fov: 38, tall: { pos: [-9, 13, 32], tgt: [0, 3.4, 0], fov: 46 } },
   esp: { pos: [7.5, 13, 22.5], tgt: [0.6, 4.9, 0], fov: 39, tall: { pos: [10, 14, 33], tgt: [0.4, 4, 0], fov: 46 } },
 }
@@ -53,12 +56,13 @@ const VIA = [
   { pos: [-62, 5.6, -22], tgt: [-46, 5, -16] },
   { pos: [-22, 5.4, -48], tgt: [-14, 4.5, -34] },
   { pos: [22, 5.4, -48], tgt: [22, 5, -32] },
-  { pos: [62, 5.6, -22], tgt: [48, 5, -14] },
+  { pos: [42, 10, -52], tgt: [52, 4.5, -36] },
+  { pos: [73, 8, -22], tgt: [58, 4.5, -18] },
   { pos: [60, 5.2, 24], tgt: [48, 4, 12] },
   { pos: [22, 12, 52], tgt: [12, 3, 26] },
 ]
 
-const HERO = { pos: [56, 66, 104], tgt: [0, 0, 4], fov: 38, tall: { pos: [-60, 74, 74], tgt: [1, 0, 6], fov: 51 } }
+const HERO = { pos: [60, 76, 118], tgt: [12, 0, -3], fov: 40, tall: { pos: [-60, 78, 78], tgt: [4, 0, 2], fov: 53 } }
 const FINAL = { pos: [-10, 21, 66], tgt: [0.5, 3, 33], fov: 40, tall: { pos: [-5, 26, 74], tgt: [1.6, 2, 24], fov: 46 } }
 export const INTRO = { pos: [9.5, 7.6, 15.5], tgt: [0.4, 2.1, 0], fov: 36 }
 
@@ -71,7 +75,7 @@ export function flight(tall) {
     const s = pick(SHOTS[d.id])
     keys.push({ u: i + 1, pos: toWorld(d, s.pos), tgt: toWorld(d, s.tgt), fov: s.fov })
   })
-  keys.push({ u: DISTRICTS.length + 0.5, ...VIA[7], fov: tall ? 56 : 50, via: true })
+  keys.push({ u: DISTRICTS.length + 0.5, ...VIA[VIA.length - 1], fov: tall ? 56 : 50, via: true })
   keys.push({ u: DISTRICTS.length + 1, ...pick(FINAL) })
   return keys
 }

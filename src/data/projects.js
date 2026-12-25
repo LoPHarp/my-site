@@ -48,6 +48,15 @@ export const projects = [
     cover: 'nexus/card',
   },
   {
+    slug: 'ciphersort',
+    category: 'security',
+    year: '2026',
+    // У проекта своя страница: src/pages/CipherSort.jsx
+    stack: ['C++17', 'Qt 6', 'QML', 'libsodium', 'Argon2id', 'XChaCha20-Poly1305'],
+    accent: '#3ee8a0',
+    cover: 'ciphersort/card',
+  },
+  {
     slug: 'websocket-daemon',
     category: 'backend',
     year: '2026',
