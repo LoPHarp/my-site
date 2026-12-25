@@ -147,7 +147,10 @@ export function pose(a, an, dt, world, cam, near) {
   }
   // --- таз и спина ---
   const bob = Math.abs(S(an.ph * TAU + 0.6)) * lerp(0.03, 0.075, run) * mv
-  let px = S(an.ph * TAU) * 0.02 * mv, py = hgt - 0.045 * mv * (1 - cr) + bob - an.sq + Math.min(0, Math.min(an.foL, an.foR)) * 0.9, pz = 0.03 * cr
+  // выглядывает из-за угла: корпус уходит вбок вместе с глазами, ноги делают полшага
+  const peek = foot ? (a.lx * Math.cos(a.yaw) - a.lz * Math.sin(a.yaw)) * w1 : 0
+  for (const f of feet) f[0] += peek * 0.3
+  let px = S(an.ph * TAU) * 0.02 * mv + peek * 0.68, py = hgt - 0.045 * mv * (1 - cr) + bob - an.sq + Math.min(0, Math.min(an.foL, an.foR)) * 0.9, pz = 0.03 * cr
   let sp = lerp(lerp(0.07, 0.3, sneak), 0.42, cr) + run * lerp(0.1, 0.2, an.sprint) * (lz >= 0 ? 1 : -0.5) + an.sq * 0.9, sr = clamp(-lx * 0.022, -0.16, 0.16) * w1 - (a.mode === 'foot' ? (a.lean || 0) * 0.36 : 0) * w1
   py += an.air * 0.04
   py = lerp(py, 0.33, an.sl); sp = lerp(sp, -0.62, an.sl); pz = lerp(pz, 0.12, an.sl)

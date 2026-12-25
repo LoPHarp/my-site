@@ -253,8 +253,9 @@ export class View {
           fp = this.fp || (g.scope && p.ads > 0.55); scope = g.scope ? smooth(0.55, 0.9, p.ads) : 0
           const base = (fp ? 76 : 70) + this.opt.fovAdj, zm = fp ? g.zoom : Math.min(g.zoom, 1.9); fov = (2 * Math.atan(Math.tan((base * D2R) / 2) / lerp(1, zm, smooth(0, 1, p.ads)))) / D2R + (p.sprint ? 7 : 0) + (p.slide > 0 ? 8 : 0)
           if (p.mode === 'foot') { px += p.lx; pz += p.lz }
-          this.sh = damp(this.sh ?? 1, this.shoulder ?? 1, 11, dt)
-          if (!fp) { side = lerp(0.62, 0.7, p.ads) * this.sh; up = lerp(lerp(0.22, 0.16, p.ads), 0.85, p.pr); back = lerp(p.sprint ? 3.1 : 2.75, 1.95, p.ads); if (p.emote) { back = 3.6; side = 0; up = 0.1; fov = 60 } } else py += -0.05 + 0.02 * p.ads
+          // при наклоне камера встаёт за то плечо, в чью сторону выглядываешь
+          this.sh = damp(this.sh ?? 1, Math.abs(p.lean) > 0.3 ? Math.sign(p.lean) : this.shoulder ?? 1, 11, dt)
+          if (!fp) { side = lerp(0.62, 0.7, p.ads) * this.sh * (1 - 0.3 * Math.abs(p.lean)); up = lerp(lerp(0.22, 0.16, p.ads), 0.85, p.pr); back = lerp(p.sprint ? 3.1 : 2.75, 1.95, p.ads); if (p.emote) { back = 3.6; side = 0; up = 0.1; fov = 60 } } else py += -0.05 + 0.02 * p.ads
         }
         // подъём и плечо с проверкой стен
         const ox = side * cy, oz = -side * sy; let k = 1

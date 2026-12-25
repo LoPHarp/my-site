@@ -196,7 +196,7 @@ const SWAP = {
   pine: { tree: 1 }, birch: { tree: 1 }, poplar: { m: 'willow', tree: 1 }, oak: { tree: 1 }, deadtree: { tree: 1 },
   bush: { box: 1 }, rockS: { box: 1 }, rockL: { box: 1 }, stump: { box: 1 }, log: { box: 1, yaw: PI / 2 },
   hay: { box: 1 }, cart: { box: 1 }, well: {}, stall: { box: 1, yaw: PI / 2 }, tent: { box: 1 }, crate: { box: 1 }, barrel: { box: 1 },
-  container: { box: 1, yaw: PI / 2, tint: 1 }, wreckCar: { box: 1 }, sandbag: { box: 1 }, lamp: { yaw: PI / 2, em: { Light: 1 } }, silo: { m: 'watertank', box: 1 },
+  container: { box: 1, yaw: PI / 2, tint: 1 }, wreckCar: { box: 1 }, sandbag: { box: 1 }, lamp: { yaw: PI / 2, em: { Light: 1 } }, silo: { m: 'watertank', box: 1, h: 10 },
 }
 // мелочь для красоты, без столкновений
 const EXTRA = { berries: ['berries', 1.1], plant: ['plant', 1.2], flowers: ['flowers', 0.6], rocks: ['rocks', 0.25], propane: ['propane', 1.3], campfire: ['fire', 0.7] }
@@ -206,7 +206,7 @@ function swapModels(G) {
   for (const type in SWAP) {
     const o = SWAP[type], old = G[type]; old.computeBoundingBox()
     const b = old.boundingBox, g = new Geo(), h = b.max.y - b.min.y
-    const opt = { h, y: b.min.y, yaw: o.yaw, em: o.em, grad: 0.3, sway: o.tree || type === 'bush' ? sway : null }
+    const opt = { h: o.h || h, y: b.min.y, yaw: o.yaw, em: o.em, grad: 0.3, sway: o.tree || type === 'bush' ? sway : null }
     if (o.box) Object.assign(opt, { w: b.max.x - b.min.x, l: b.max.z - b.min.z, x: (b.max.x + b.min.x) / 2, z: (b.max.z + b.min.z) / 2 })
     // контейнер красится в цвет партии, поэтому сама модель серая
     // кроны не шире старых: сквозь них ещё надо видеть бой

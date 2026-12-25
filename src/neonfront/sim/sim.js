@@ -9,6 +9,9 @@ import { WEAPONS, GRENADES, SECONDARIES, MELEES, moded } from './weapons.js'
 import { Vehicles } from './vehicles.js'
 import { Ai } from './ai.js'
 import { CLASSES, SHIELD_HP, randomClass } from './classes.js'
+
+// на сколько метров глаза уходят вбок при наклоне и сколько места впереди и позади нужно лежачему
+const LEAN = 0.75, PRONE = 0.85
 import { Abilities } from './abilities.js'
 import { initEvents, stepEvents } from './events.js'
 import { initWaves, stepWaves, HOLD } from './waves.js'
@@ -185,11 +188,16 @@ export class Sim {
   // наклон из-за угла: lx, lz говорят, на сколько голова и ствол ушли в сторону
   stepLean(a, want, dt) {
     a.lean = damp(a.lean, want, 12, dt); if (Math.abs(a.lean) < 0.002) { a.lean = a.lx = a.lz = 0; return }
-    const s = Math.sign(a.lean), rx = Math.cos(a.yaw) * s, rz = -Math.sin(a.yaw) * s, h = this.world.raycast(a.x, this.eyeY(a) - 0.1, a.z, rx, 0, rz, 0.65)
-    const k = Math.abs(a.lean) * (h ? Math.min(0.45, Math.max(0, h.t - 0.2)) : 0.45) // в стену не наклониться
+    const s = Math.sign(a.lean), rx = Math.cos(a.yaw) * s, rz = -Math.sin(a.yaw) * s, h = this.world.raycast(a.x, this.eyeY(a) - 0.1, a.z, rx, 0, rz, LEAN + 0.2)
+    const k = Math.abs(a.lean) * (h ? Math.min(LEAN, Math.max(0, h.t - 0.2)) : LEAN) // в стену не наклониться
     a.lx = rx * k; a.lz = rz * k
   }
 
+  // лёжа тело длинное: голова и ноги не должны уходить в стены
+  fitProne(a) {
+    const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw)
+    for (const s of [1, -1]) { const h = this.world.raycast(a.x, a.y + 0.3, a.z, fx * s, 0, fz * s, PRONE); if (h && h.col) { const k = (PRONE - h.t) * s; a.x -= fx * k; a.z -= fz * k } }
+  }
   stepFoot(a, dt) {
     // пока игрок ведёт дрон, боец стоит пригнувшись
     const w = this.world, i = !a.bot && a.drone ? IDLE : a.in, W = this.wep(a).d
@@ -245,6 +253,7 @@ export class Sim {
     a.x += a.vx * dt; a.z += a.vz * dt
     a.wall = null
     w.push(a, a.r, this.heightOf(a))
+    if (a.pr > 0.5) this.fitProne(a)
     a.x = clamp(a.x, -234, 234); a.z = clamp(a.z, -234, 234)
     // слишком крутой склон не пускает
     const gh = w.height(a.x, a.z)
@@ -393,7 +402,7 @@ export class Sim {
     let best = null, bt = max, head = false
     for (const o of this.actors) {
       if (!o.alive || o === skip || o.mode === 'veh' || (team >= 0 && o.team === team)) continue
-      const rx = o.x + o.lx * 0.35 - ox, rz = o.z + o.lz * 0.35 - oz, l2 = dx * dx + dz * dz
+      const rx = o.x + o.lx * 0.7 - ox, rz = o.z + o.lz * 0.7 - oz, l2 = dx * dx + dz * dz
       const tc = l2 > 1e-9 ? (rx * dx + rz * dz) / l2 : 0
       if (tc < -1 || tc > bt + 2) continue
       const px = rx - dx * tc, pz = rz - dz * tc, d2 = px * px + pz * pz
