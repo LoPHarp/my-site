@@ -1,9 +1,9 @@
 // Данные страницы ESP32 Wi-Fi аудит-устройства, тексты лежат в src/locales/<язык>/esp32-wifi-audit.json.
-// Читать прошивку или GUI из репозитория для этой страницы не нужно: описание держим на общем уровне.
-export const REPO = 'https://github.com/LoPHarp/esp-audit-framework'
+// Читать прошивку или программу из репозитория для этой страницы не нужно: описание держим на общем уровне.
+export const REPO = 'https://github.com/LoPHarp/ESP-Audit-Framework'
 
-// Снимки интерфейса. h: высота картинки при ширине 1600 (её прислал Денис).
-export const screens = [
-  { id: 'wifi', h: 659 },
-  { id: 'bluetooth', h: 674 },
-]
+// Шаги под роликом. at: секунда, с которой шаг начинается (ролик 12 с: запрос, проверка, отчёт).
+export const stages = [{ at: 0 }, { at: 2.8 }, { at: 8.2 }]
+
+// Две версии устройства, картинки public/esp/v1-*.webp и v2-*.webp.
+export const versions = ['v1', 'v2']

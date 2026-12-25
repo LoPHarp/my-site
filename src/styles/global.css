@@ -242,6 +242,8 @@ ul { list-style: none; padding: 0; }
 .next__link { display: block; padding: 3rem 0; border-top: 1px solid var(--line); }
 .next__title { font-size: var(--fs-h2); transition: color 0.3s; }
 .next__link:hover .next__title { color: var(--accent); }
+.next__link .kicker { display: block; margin-bottom: 0.8rem; }
+.next__title { display: block; overflow-wrap: anywhere; }
 
 /* Обо мне */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: calc(var(--gap) * 3); align-items: center; }
@@ -292,6 +294,8 @@ ul { list-style: none; padding: 0; }
   .lang__list a { padding: 0.8rem 0.9rem; }
   .row, .row--link { grid-template-columns: 1fr; gap: 0.4rem; }
   .row--link .row__title { font-size: min(var(--fs-h3), 4.5vw); }
+  /* Длинное слово («Автоматизации») не должно раздвигать страницу шире телефона. */
+  .next__title { font-size: min(var(--fs-h2), 6.6vw); }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee__track, .scroll-hint span { animation: none; }
@@ -494,45 +498,35 @@ ul { list-style: none; padding: 0; }
   .sender__looks .forms { row-gap: 2.8rem; }
 }
 
-/* ESP32 Wi-Fi аудит: концептуальная схема телефон/ПК ↔ плата ↔ отчёт */
-.esp .viewer__stage { aspect-ratio: 1600 / 666; }
-.esp-scheme__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.esp-scheme__head .big-title { margin-bottom: 0; }
-.esp-scheme__tabs { display: flex; gap: 0.6rem; margin-bottom: 3rem; }
-.esp-scheme__tabs button { padding: 0.6rem 1.2rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; transition: border-color 0.3s, background 0.3s, color 0.3s; }
-.esp-scheme__tabs button:hover { border-color: var(--accent); }
-.esp-scheme__tabs button.is-on { background: var(--accent); color: #000; border-color: var(--accent); }
-.esp-scheme__svg { width: 100%; max-width: 62.5rem; display: block; margin: 0 auto; overflow: visible; }
-.esp-scheme__svg :is(.esp-scheme__req, .esp-scheme__rep, .esp-scheme__link) { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.esp-scheme__svg .esp-scheme__link { stroke-dasharray: 2 10; opacity: 0.6; }
-.esp-scheme__svg.is-v1 .esp-scheme__link { stroke-dasharray: 2 10; }
-.esp-scheme__svg.is-v2 .esp-scheme__link { stroke-dasharray: none; opacity: 0.9; }
-.esp-scheme__req-arrow, .esp-scheme__rep-arrow { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.esp-scheme__plug { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
-.esp-scheme__svg.is-v1 .esp-scheme__plug { opacity: 0.35; }
-.esp-scheme__node rect { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.5; }
-.esp-scheme__label { fill: var(--fg); font-family: var(--font-display); font-weight: 600; font-size: 24px; }
-.esp-scheme__sub { fill: var(--muted); font-family: var(--font-body); font-size: 15px; }
-.esp-scheme__radar-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: esp-radar 2.6s ease-out infinite; }
-.esp-scheme__radar-ring--2 { animation-delay: 0.87s; }
-.esp-scheme__radar-ring--3 { animation-delay: 1.74s; }
-.esp-scheme__radar-dot { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
-@keyframes esp-radar { 0% { r: 4; stroke-opacity: 0.9; } 100% { r: 46; stroke-opacity: 0; } }
-.esp-scheme__net-ring { fill: var(--bg-2); stroke-width: 2; }
-.esp-scheme__net-ring.is-ok { stroke: var(--ok, #4ade80); }
-.esp-scheme__net-ring.is-warn { stroke: #ffb547; }
-.esp-scheme__net-mark { font-family: var(--font-display); font-weight: 700; font-size: 18px; fill: var(--fg); }
-.esp-scheme__net-label { fill: var(--muted); font-size: 13px; }
-.esp-scheme__note { margin-top: 2.5rem; text-align: center; margin-inline: auto; }
-@media (pointer: coarse) {
-  .esp-scheme__radar-ring { animation-duration: 3.4s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .esp-scheme__radar-ring { animation: none; stroke-opacity: 0.35; }
-}
+/* ESP32 Wi-Fi аудит: ролик «запрос → проверка → отчёт», две версии и ссылка на репозиторий */
+.esp-story { padding: clamp(2.5rem, 5vw, 5rem) var(--pad) 0; }
+.esp-film { width: 100%; max-width: calc((100svh - 7rem) * 16 / 9); margin-inline: auto; display: block; border-radius: clamp(12px, 1.4vw, 28px); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 2rem 8rem -2rem color-mix(in srgb, var(--accent) 45%, transparent); }
+.esp-film video { aspect-ratio: 16 / 9; object-fit: cover; }
+.esp-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: calc((100svh - 7rem) * 16 / 9); margin: 2rem auto 0; padding: 0; }
+.esp-steps li { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: baseline; gap: 0.4rem 1rem; padding-top: 1.2rem; border-top: 2px solid var(--line); transition: border-color 0.4s, opacity 0.4s; }
+.esp-steps.is-running li:not(.is-on) { opacity: 0.55; }
+.esp-steps li.is-on { border-color: var(--accent); }
+.esp-steps b { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; line-height: 1; }
+.esp-steps li.is-on b { color: var(--accent); }
+.esp-steps h2 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; }
+.esp-steps p { grid-column: 2; color: var(--muted); font-size: 1.05rem; }
+.esp-versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.esp-versions figure { margin: 0; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--bg); }
+.esp-versions img { display: block; width: 100%; height: auto; }
+.esp-versions figcaption { padding: 1.5rem 1.75rem 2rem; border-top: 1px solid var(--line); background: var(--bg-2); height: 100%; }
+.esp-versions h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; }
+.esp-versions p { margin-top: 0.7rem; max-width: 48ch; color: var(--muted); font-size: 1.05rem; }
+.esp-repo { padding-top: 0; }
+.esp-repo .big-title { margin-bottom: 0; }
+.esp-repo .lead { margin: 1.2rem 0 2.2rem; }
+.esp-repo__btn { font-size: 1.15rem; padding: 1.3rem 2.6rem; }
+.esp-repo .tags { margin-top: 3.5rem; }
 @media (max-width: 959px) {
-  .esp-scheme__head { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .esp-scheme__tabs { margin-bottom: 2rem; }
-  .esp-scheme__label { font-size: 19px; }
-  .esp-scheme__sub { font-size: 12px; }
+  .esp-film { max-width: 30rem; border-radius: 1.2rem; }
+  .esp-film video { aspect-ratio: 4 / 5; }
+  .esp-steps { grid-template-columns: minmax(0, 1fr); max-width: 30rem; gap: 1.2rem; margin-top: 1.5rem; }
+  .esp-steps b { font-size: 1.5rem; }
+  .esp-steps p { font-size: 0.95rem; }
+  .esp-versions { grid-template-columns: minmax(0, 1fr); }
+  .esp-versions figcaption { padding: 1.2rem 1.2rem 1.5rem; }
 }

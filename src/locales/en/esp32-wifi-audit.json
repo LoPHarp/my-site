@@ -1,63 +1,47 @@
 {
   "card": {
     "title": "ESP32 Wi-Fi audit device",
-    "short": "A pocket device for checking how secure your own Wi-Fi and Bluetooth networks are."
+    "short": "A custom board that checks your wireless networks and reports back."
   },
-  "kicker": "Diploma project · own board",
-  "title": ["ESP32", "network audit"],
-  "lead": "A device built on ESP32 listens to the air around it and checks how well your own wireless networks are protected. A phone or computer sends a request, the board checks the Wi-Fi and Bluetooth nearby and sends back a report.",
-  "scheme": {
-    "title": "How it works",
-    "versionLabel": "Device version",
-    "label": "Scheme: a phone or computer sends a request, the board checks the networks and sends back a report",
-    "v1": "Version 1 · standalone device",
-    "v2": "Version 2 · by cable",
-    "device": "Phone / PC",
-    "esp": "ESP32 audit",
-    "checking": "listening to the air",
-    "v1sub": "connects over Bluetooth",
-    "v2sub": "connects by cable",
-    "v1note": "The first version is a standalone pocket device: it pairs with the phone wirelessly and works on its own.",
-    "v2note": "The second version plugs straight into a computer by cable, which is faster and steadier for a long check.",
-    "nets": ["home network", "office network", "guest network"]
-  },
-  "inside": {
-    "title": "What's on screen",
-    "alt": "Control app screen",
-    "screens": {
-      "wifi": {
-        "title": "Wi-Fi",
-        "text": "The control app for the board: nearby networks, an activity chart, and warnings if something nearby looks off."
-      },
-      "bluetooth": {
-        "title": "Bluetooth",
-        "text": "The same app also listens for nearby Bluetooth devices, on its own tab."
-      }
-    }
-  },
-  "details": {
-    "title": "Under the hood",
-    "list": [
+  "kicker": "Diploma project · custom board",
+  "title": [
+    "ESP32",
+    "network audit"
+  ],
+  "lead": "A device built on the ESP32 microcontroller checks how well your own Wi-Fi and Bluetooth networks are protected. You send a request from a phone or a computer, the board runs the check and sends back a report.",
+  "story": {
+    "label": "Animation: a phone sends a request, the ESP32 board checks the networks around and sends a report",
+    "steps": [
       {
-        "title": "Your own networks only",
-        "text": "Built to check your own security, not someone else's networks."
+        "title": "Request",
+        "text": "A phone or a computer tells the board to start the check."
       },
       {
-        "title": "Wi-Fi and Bluetooth",
-        "text": "One device listens to both bands and shows both reports in one app."
+        "title": "Check",
+        "text": "The board listens to the air and looks at how solid your networks are."
       },
       {
-        "title": "Two board versions",
-        "text": "The first is a standalone battery-powered pocket device, the second is smaller and plugs in by cable."
-      },
-      {
-        "title": "A report you can read",
-        "text": "The app shows the result in plain words, not raw logs."
-      },
-      {
-        "title": "A diploma project",
-        "text": "The device and its app are part of my diploma work."
+        "title": "Report",
+        "text": "The result comes back to the screen: what is fine and what to strengthen."
       }
     ]
+  },
+  "versions": {
+    "title": "Two versions",
+    "v1": {
+      "title": "First: standalone",
+      "text": "A self-contained device: everything needed for the check lived inside it.",
+      "alt": "First version: the board in its own case with a screen"
+    },
+    "v2": {
+      "title": "Second: wired",
+      "text": "The board plugs into a phone or a computer with a cable: the request comes from there and the report goes back.",
+      "alt": "Second version: the board connected to a laptop with a cable"
+    }
+  },
+  "repo": {
+    "title": "Details on GitHub",
+    "text": "Everything about the project is in the repository: the device, the code and the description.",
+    "button": "Open the repository"
   }
 }
