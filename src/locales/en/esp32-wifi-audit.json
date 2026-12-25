@@ -1,6 +1,63 @@
 {
   "card": {
     "title": "ESP32 Wi-Fi audit device",
-    "short": "A pocket device for checking the security of your own networks."
+    "short": "A pocket device for checking how secure your own Wi-Fi and Bluetooth networks are."
+  },
+  "kicker": "Diploma project · own board",
+  "title": ["ESP32", "network audit"],
+  "lead": "A device built on ESP32 listens to the air around it and checks how well your own wireless networks are protected. A phone or computer sends a request, the board checks the Wi-Fi and Bluetooth nearby and sends back a report.",
+  "scheme": {
+    "title": "How it works",
+    "versionLabel": "Device version",
+    "label": "Scheme: a phone or computer sends a request, the board checks the networks and sends back a report",
+    "v1": "Version 1 · standalone device",
+    "v2": "Version 2 · by cable",
+    "device": "Phone / PC",
+    "esp": "ESP32 audit",
+    "checking": "listening to the air",
+    "v1sub": "connects over Bluetooth",
+    "v2sub": "connects by cable",
+    "v1note": "The first version is a standalone pocket device: it pairs with the phone wirelessly and works on its own.",
+    "v2note": "The second version plugs straight into a computer by cable, which is faster and steadier for a long check.",
+    "nets": ["home network", "office network", "guest network"]
+  },
+  "inside": {
+    "title": "What's on screen",
+    "alt": "Control app screen",
+    "screens": {
+      "wifi": {
+        "title": "Wi-Fi",
+        "text": "The control app for the board: nearby networks, an activity chart, and warnings if something nearby looks off."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "text": "The same app also listens for nearby Bluetooth devices, on its own tab."
+      }
+    }
+  },
+  "details": {
+    "title": "Under the hood",
+    "list": [
+      {
+        "title": "Your own networks only",
+        "text": "Built to check your own security, not someone else's networks."
+      },
+      {
+        "title": "Wi-Fi and Bluetooth",
+        "text": "One device listens to both bands and shows both reports in one app."
+      },
+      {
+        "title": "Two board versions",
+        "text": "The first is a standalone battery-powered pocket device, the second is smaller and plugs in by cable."
+      },
+      {
+        "title": "A report you can read",
+        "text": "The app shows the result in plain words, not raw logs."
+      },
+      {
+        "title": "A diploma project",
+        "text": "The device and its app are part of my diploma work."
+      }
+    ]
   }
 }

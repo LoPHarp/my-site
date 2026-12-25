@@ -76,8 +76,10 @@ export const projects = [
     slug: 'esp32-wifi-audit',
     category: 'hardware',
     year: '2025',
-    stack: ['ESP32', 'C++', 'PlatformIO'],
+    // У проекта своя страница: src/pages/EspAudit.jsx
+    stack: ['ESP32', 'C++', 'PlatformIO', 'Qt 6', 'QML', 'Wi-Fi', 'Bluetooth'],
     accent: '#c6ff3d',
+    cover: 'esp/card',
   },
   {
     slug: 'automations',
