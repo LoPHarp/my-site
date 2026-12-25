@@ -523,7 +523,7 @@ function cipher(ctx, d) {
     const list = []
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2, rm = (r0 + r1) / 2
-      list.push({ r: labels.text(chars[(i * 11 + ri * 7) % chars.length], { weight: 700, size: 60 }), h: 0.4, at: [-Math.sin(a) * rm, Math.cos(a) * rm, 0.24], ax: [Math.cos(a), Math.sin(a), 0], ay: [-Math.sin(a), Math.cos(a), 0], a: 0.9, ink: ri ? '#d9c2ff' : '#0b100d' })
+      list.push({ r: labels.text(chars[(i * 11 + ri * 7) % chars.length], { weight: 700, size: 60 }), h: 0.4, at: [-Math.sin(a) * rm, Math.cos(a) * rm, 0.24], ax: [Math.cos(a), Math.sin(a), 0], ay: [-Math.sin(a), Math.cos(a), 0], a: 0.9, ink: ri ? '#bdf7ee' : '#0b100d' })
     }
     const gr = new Group(); gr.position.set(SX, SY, SZ - 0.45 - ri * 0.25)
     B.add(solid(rk, B.hull()), gr)
@@ -563,7 +563,7 @@ function cipher(ctx, d) {
     fragment: /* glsl */ `
       varying vec2 vQ; varying vec3 vW; varying vec3 vS;
       void main(){
-        vec3 open = vec3(.08, .85, .32), sorted = vec3(.04, .72, .72), locked = vec3(.42, .16, 1.);
+        vec3 open = vec3(.22, .9, .62), sorted = vec3(.03, .76, .78), locked = vec3(.05, .34, 1.);
         vec3 ink = mix(mix(open, sorted, vS.x), locked, vS.y);
         float n = 26., cell = floor(vQ.x * n), fx = fract(vQ.x * n);
         float tick = floor(uTime * 9.) * vS.y * step(vS.y, .999) + floor(vS.z * 97.);

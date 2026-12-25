@@ -9,7 +9,7 @@ export const DISTRICTS = [
   { id: 'novostroy', slug: 'novostroy', color: '#ffcf92', pos: [-36, -27], yaw: -135, half: 8 },
   { id: 'vault', slug: 'password-vault', color: '#37ff80', pos: [0, -37], yaw: 180, half: 8 },
   { id: 'nexus', slug: 'nexus-grid', color: '#1fd6f5', pos: [36, -27], yaw: 135, half: 8 },
-  { id: 'cipher', slug: 'ciphersort', color: '#b77bff', pos: [58, -36], yaw: 122, half: 8 },
+  { id: 'cipher', slug: 'ciphersort', color: '#2ee6d0', pos: [58, -36], yaw: 122, half: 8 },
   { id: 'daemon', slug: 'websocket-daemon', color: '#4f82ff', pos: [56, 0], yaw: 90, half: 8 },
   { id: 'esp', slug: 'esp32-wifi-audit', color: '#ff4a5e', pos: [36, 27], yaw: 45, half: 8 },
 ]

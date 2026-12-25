@@ -53,8 +53,8 @@ export const projects = [
     year: '2026',
     // У проекта своя страница: src/pages/CipherSort.jsx
     stack: ['C++17', 'Qt 6', 'QML', 'libsodium', 'Argon2id', 'XChaCha20-Poly1305'],
-    accent: '#b77bff',
-    cover: 'ciphersort/violet-card',
+    accent: '#2ee6d0',
+    cover: 'ciphersort/teal-card',
   },
   {
     slug: 'websocket-daemon',
