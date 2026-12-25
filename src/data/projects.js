@@ -53,8 +53,8 @@ export const projects = [
     year: '2026',
     // У проекта своя страница: src/pages/CipherSort.jsx
     stack: ['C++17', 'Qt 6', 'QML', 'libsodium', 'Argon2id', 'XChaCha20-Poly1305'],
-    accent: '#3ee8a0',
-    cover: 'ciphersort/card',
+    accent: '#b77bff',
+    cover: 'ciphersort/violet-card',
   },
   {
     slug: 'websocket-daemon',
@@ -78,8 +78,8 @@ export const projects = [
     year: '2025',
     // У проекта своя страница: src/pages/EspAudit.jsx
     stack: ['ESP32', 'C++', 'PlatformIO', 'Qt 6', 'QML', 'Wi-Fi', 'Bluetooth'],
-    accent: '#c6ff3d',
-    cover: 'esp/card',
+    accent: '#ff4a5e',
+    cover: 'esp/red-card',
   },
   {
     slug: 'automations',

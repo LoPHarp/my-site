@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Clip from './Clip.jsx'
 import { stages } from '../data/esp.js'
 
-const dir = `${import.meta.env.BASE_URL}esp/`
+const dir = `${import.meta.env.BASE_URL}esp/red-`
 
 // Ролик «запрос → проверка → отчёт» и три шага под ним, активный подсвечивается по времени ролика.
 // Слов в самом ролике нет, поэтому он один на все языки. На узком экране берётся вертикальный вариант.

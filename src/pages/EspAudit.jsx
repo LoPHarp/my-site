@@ -10,7 +10,7 @@ import { useText, media } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle, revealBlocks } from '../lib/effects.js'
 
-const dir = `${import.meta.env.BASE_URL}esp/`
+const dir = `${import.meta.env.BASE_URL}esp/red-`
 
 export default function EspAudit() {
   const root = useRef(null)
