@@ -37,7 +37,7 @@ export default function CipherSort() {
         <Magnetic><TLink to="/contacts" className="btn">{ui.order}</TLink></Magnetic>
       </div>
       <div className="parser__film">
-        <Film base={`${dir}demo`} poster={`${dir}demo.webp`} label={t.film} />
+        <Film base={`${dir}teal-demo`} poster={`${dir}teal-demo.webp`} label={t.film} />
         <p className="parser__note">{t.note}</p>
       </div>
 
