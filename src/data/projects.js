@@ -48,6 +48,15 @@ export const projects = [
     cover: 'nexus/card',
   },
   {
+    slug: 'esp32-wifi-audit',
+    category: 'hardware',
+    year: '2025',
+    // У проекта своя страница: src/pages/EspAudit.jsx
+    stack: ['ESP32', 'C++', 'PlatformIO', 'Qt 6', 'QML', 'Wi-Fi', 'Bluetooth'],
+    accent: '#ff4a5e',
+    cover: 'esp/red-card',
+  },
+  {
     slug: 'ciphersort',
     category: 'security',
     year: '2026',
@@ -80,15 +89,6 @@ export const projects = [
     year: '2026',
     stack: ['Python', 'Telethon', 'Desktop UI'],
     accent: '#ff6b4a',
-  },
-  {
-    slug: 'esp32-wifi-audit',
-    category: 'hardware',
-    year: '2025',
-    // У проекта своя страница: src/pages/EspAudit.jsx
-    stack: ['ESP32', 'C++', 'PlatformIO', 'Qt 6', 'QML', 'Wi-Fi', 'Bluetooth'],
-    accent: '#ff4a5e',
-    cover: 'esp/red-card',
   },
   {
     slug: 'automations',

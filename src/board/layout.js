@@ -9,9 +9,9 @@ export const DISTRICTS = [
   { id: 'novostroy', slug: 'novostroy', color: '#ffcf92', pos: [-36, -27], yaw: -135, half: 8 },
   { id: 'vault', slug: 'password-vault', color: '#37ff80', pos: [0, -37], yaw: 180, half: 8 },
   { id: 'nexus', slug: 'nexus-grid', color: '#1fd6f5', pos: [36, -27], yaw: 135, half: 8 },
-  { id: 'cipher', slug: 'ciphersort', color: '#2ee6d0', pos: [58, -36], yaw: 122, half: 8 },
-  { id: 'daemon', slug: 'websocket-daemon', color: '#4f82ff', pos: [56, 0], yaw: 90, half: 8 },
-  { id: 'esp', slug: 'esp32-wifi-audit', color: '#ff4a5e', pos: [36, 27], yaw: 45, half: 8 },
+  { id: 'esp', slug: 'esp32-wifi-audit', color: '#ff4a5e', pos: [58, -36], yaw: 122, half: 8 },
+  { id: 'cipher', slug: 'ciphersort', color: '#2ee6d0', pos: [56, 0], yaw: 90, half: 8 },
+  { id: 'daemon', slug: 'websocket-daemon', color: '#4f82ff', pos: [36, 27], yaw: 45, half: 8 },
 ]
 export const SLOT = { id: 'slot', color: '#c6ff3d', pos: [0, 36], yaw: 0, half: 8 }
 export const LIME = '#c6ff3d'
@@ -23,9 +23,9 @@ export const BUSES = {
   novostroy: [[-8, -5], [-14, -5], [-30.2, -21.2]],
   vault: [[0, -8], [0, -13], [-4, -17], [-4, -22], [0, -26], [0, -28.6]],
   nexus: [[8, -5], [14, -5], [30.2, -21.2]],
-  cipher: [[8, -3], [22, -3], [29, -10], [44, -10], [51, -17], [51, -31]],
-  daemon: [[8, 0], [20, 0], [25, 5], [36, 5], [41, 0], [47.6, 0]],
-  esp: [[8, 5], [14, 5], [30.2, 21.2]],
+  esp: [[8, -3], [22, -3], [29, -10], [44, -10], [51, -17], [51, -31]],
+  cipher: [[8, 0], [20, 0], [25, 5], [36, 5], [41, 0], [47.6, 0]],
+  daemon: [[8, 5], [14, 5], [30.2, 21.2]],
   slot: [[0, 8], [0, 27.6]],
 }
 
