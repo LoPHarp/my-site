@@ -68,6 +68,39 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
     return () => { ro.disconnect(); window.removeEventListener('resize', measure) }
   }, [])
 
+  // Примагничивание: прокрутка замерла рядом с проектом — доезжаем до него, и появляется текст.
+  // Ровно между двумя проектами остаётся как есть: там виден весь город.
+  const goRef = useRef(go); goRef.current = go
+  useEffect(() => {
+    if (mode !== 'live') return
+    let timer = 0, held = false, lastY = window.scrollY, home = -1
+    const snap = () => {
+      if (held) return
+      const u = place.current(), i = Math.round(u), off = Math.abs(u - i)
+      // От проекта, на котором только что стояли, отпускаем легко; к новому притягиваем сильнее.
+      if (off <= 0.015) home = i
+      else if (off < (home === i ? 0.16 : 0.42)) goRef.current(i)
+      else home = -1
+    }
+    const wait = () => { clearTimeout(timer); timer = setTimeout(snap, 220) }
+    const scroll = () => {
+      const y = window.scrollY, d = y - lastY
+      lastY = y
+      // Последние доли пикселя плавной прокрутки ожидание не продлевают.
+      if (Math.abs(d) > 2) wait()
+    }
+    const down = () => { held = true; clearTimeout(timer) }
+    const up = (e) => { if (e.touches?.length) return; held = false; wait() }
+    const opt = { passive: true }
+    window.addEventListener('scroll', scroll, opt); window.addEventListener('wheel', wait, opt)
+    window.addEventListener('touchstart', down, opt); window.addEventListener('touchend', up, opt); window.addEventListener('touchcancel', up, opt)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('scroll', scroll); window.removeEventListener('wheel', wait)
+      window.removeEventListener('touchstart', down); window.removeEventListener('touchend', up); window.removeEventListener('touchcancel', up)
+    }
+  }, [mode])
+
   // Живая сцена.
   useEffect(() => {
     if (mode !== 'live') return

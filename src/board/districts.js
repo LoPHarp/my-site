@@ -1,9 +1,10 @@
-import { AdditiveBlending, Color, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, RGBAFormat, SRGBColorSpace, Vector3, Vector4 } from 'three'
+import { AdditiveBlending, Color, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, RGBAFormat, SRGBColorSpace, TextureLoader, Vector3, Vector4 } from 'three'
 import { DISTRICTS, rad, toWorld } from './layout.js'
 import { Kit, M, shapes } from './kit.js'
 import { hullMaterial } from './materials.js'
 import { BEZ, bezier, cardFlow, chatScreen, contact, domes, fxMaterial, glowLines, hullSwarm, radar, scanPlane } from './fx.js'
 import { solid } from './core.js'
+import vaultLogo from './vault-logo.webp?url'
 
 const X = [1, 0, 0], Y = [0, 1, 0], NZ = [0, 0, -1]
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
@@ -352,7 +353,7 @@ function novostroy(ctx, d) {
 
 // ---------------------------------------------------------------- Хранилище паролей: сейф с тремя кольцами шифра
 function vault(ctx, d) {
-  const B = base(ctx, d), { labels, quality } = ctx
+  const B = base(ctx, d), { labels, quality, trash } = ctx
   const hull = B.hull()
   const k = B.kit()
   platform(k)
@@ -401,13 +402,22 @@ function vault(ctx, d) {
     dk.around(10, () => { dk.box(0.26, 0.2, 1.9, M.steel, { z: 1.95, y: 0.02, bevel: 0.05 }); dk.box(0.5, 0.26, 0.5, M.gun, { z: 2.6, y: 0.02, bevel: 0.06 }) }, 0.3)
     dk.around(16, () => dk.box(0.2, 0.3, 0.22, M.gold, { z: 1.08, bevel: 0 }))
   }, { rx: -Math.PI / 2 })
-  // Щит с буквой, как на его логотипе.
-  dk.at(0, 0, 0.96, () => {
-    dk.slab(shapes.shield(1.9, 2.0), 0.14, M.dark, { bevel: 0.04 })
-    const o = shapes.shield(1.98, 2.08), n = shapes.shield(1.74, 1.84); dk.frame(o, n, 0.19, M.neon)
-    dk.slab([[-0.36, -0.42], [0.5, -0.42], [0.34, -0.14], [-0.02, -0.14], [0.12, 0.52], [-0.18, 0.52]], 0.24, { c: '#ffffff', glow: 0.5, kind: 'accent' }, { bevel: 0.03 })
-  })
+  // Середина двери: тёмный диск, на нём значок самого хранилища.
+  dk.at(0, 0, 0.96, () => dk.cyl(1.24, 0.08, 40, M.epoxy, { rx: Math.PI / 2, bevel: 0.02 }))
   B.add(solid(dk, hull), door)
+  const icon = fxMaterial(ctx.U, {
+    blend: 1, depthWrite: false, uniforms: { tMap: { value: new TextureLoader().load(vaultLogo) } },
+    vertex: `varying vec2 vQ; varying vec3 vW; void main(){ vQ = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragment: /* glsl */ `varying vec2 vQ; varying vec3 vW; uniform sampler2D tMap;
+      void main(){
+        vec3 t = texture2D(tMap, vQ).rgb;
+        float a = smoothstep(.07, .24, max(t.r, max(t.g, t.b))) * smoothstep(.5, .44, length(vQ - .5));
+        vec3 c = -log(1. - min(pow(t, vec3(2.2)), vec3(.9))) * .95;
+        gl_FragColor = finish(applyFog(c * mix(.3, 1., powerAt(uOrigin.xz)), vW), a);
+      }`,
+  })
+  trash.push(icon.uniforms.tMap.value)
+  const badge = new Mesh(new PlaneGeometry(2.5, 2.5), icon); badge.position.z = 1.12; badge.renderOrder = 5; door.add(badge)
   // Кольца шифра.
   const rings = [[2.72, 3.28, 24], [2.04, 2.62, 18], [1.36, 1.94, 12]].map(([r0, r1, n], ri) => {
     const mat = B.hull()

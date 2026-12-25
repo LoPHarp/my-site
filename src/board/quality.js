@@ -1,9 +1,9 @@
 // Подбор нагрузки: сначала по видеокарте, дальше по настоящей скорости кадров.
 export const TIERS = {
-  low: { name: 'low', lite: true, dpr: 1, px: 0.55e6, post: false, dof: false, mirror: false, samples: 0, city: 0, dust: 90, traffic: 0, sparks: 6 },
-  lite: { name: 'lite', lite: true, dpr: 1.5, px: 1.0e6, post: false, dof: false, mirror: false, samples: 0, city: 0, dust: 180, traffic: 14, sparks: 12 },
-  mid: { name: 'mid', lite: false, dpr: 1.5, px: 1.9e6, post: true, dof: false, mirror: false, samples: 2, city: 0.6, dust: 420, traffic: 28, sparks: 20 },
-  high: { name: 'high', lite: false, dpr: 2, px: 3.4e6, post: true, dof: true, mirror: true, samples: 4, city: 1, dust: 900, traffic: 44, sparks: 32 },
+  low: { name: 'low', lite: true, dpr: 1, px: 0.55e6, post: false, dof: false, mirror: false, samples: 0, city: 0, dust: 90, traffic: 0 },
+  lite: { name: 'lite', lite: true, dpr: 1.5, px: 1.0e6, post: false, dof: false, mirror: false, samples: 0, city: 0, dust: 180, traffic: 8 },
+  mid: { name: 'mid', lite: false, dpr: 1.25, px: 1.4e6, post: true, dof: false, mirror: false, samples: 2, city: 0.6, dust: 420, traffic: 14 },
+  high: { name: 'high', lite: false, dpr: 2, px: 3.4e6, post: true, dof: true, mirror: true, samples: 4, city: 1, dust: 900, traffic: 22 },
 }
 export const ORDER = ['low', 'lite', 'mid', 'high']
 
@@ -26,8 +26,8 @@ export function guess(gl) {
     return 'lite'
   }
   if (mem <= 4 || cores <= 2) return 'lite'
-  if (/intel/i.test(gpu) && !/arc/i.test(gpu)) return 'mid'
-  return 'high'
+  // Всё лучшее включаем только на отдельной видеокарте: встроенную (ноутбук) оно грузит до предела.
+  return /nvidia|geforce|quadro|rtx|radeon (\(tm\) )?(rx|pro)|arc(\(tm\))? a\d|apple m\d/i.test(gpu) ? 'high' : 'mid'
 }
 
 // Следит за временем кадра и просит снизить нагрузку, если телефон или компьютер стабильно не успевает.

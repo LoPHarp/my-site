@@ -52,7 +52,7 @@ export default function Layout({ children }) {
     (to) => {
       if (busy.current || to === location.pathname) return
       busy.current = true
-      label.current.textContent = nav[sectionOf(to)] || ''
+      label.current.textContent = (to === '/city' ? nav.city : nav[sectionOf(to)]) || ''
       gsap
         .timeline({ onComplete: () => (busy.current = false) })
         .set(veil.current, { yPercent: 100 })

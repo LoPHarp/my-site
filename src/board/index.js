@@ -6,7 +6,7 @@ import { buildTraces } from './traces.js'
 import { buildCore, buildSlot, solid } from './core.js'
 import { buildDistricts } from './districts.js'
 import { Labels } from './labels.js'
-import { buildStrikes, buildTraffic } from './life.js'
+import { buildTraffic } from './life.js'
 import { Kit, M } from './kit.js'
 import { dustMaterial, groundMaterial, haloMaterial, hullMaterial } from './materials.js'
 import { BG_SCREEN, Mirror, Post } from './post.js'
@@ -61,8 +61,8 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
   for (const B of buildDistricts({ U, labels, quality: q, rnd, trash })) { scene.add(B.g); districts.push(B); onProgress(0.45 + districts.length * 0.06); await nextFrame() }
   const dust = buildDust(); scene.add(dust)
   const halos = buildHalos(); scene.add(halos)
-  const traffic = buildTraffic(U, random(77), TIERS.high.traffic), strikes = buildStrikes(U, TIERS.high.sparks)
-  scene.add(traffic, ...strikes.meshes)
+  const traffic = buildTraffic(U, random(77), TIERS.high.traffic)
+  scene.add(traffic)
 
   function buildGround() {
     const s = new Shape(), { w, d, r } = BOARD, X = w / 2, Z = d / 2
@@ -127,7 +127,6 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     city.meshes.forEach((m) => { const { full, lite } = m.userData; m.count = q.city >= 1 ? full : Math.round(lite + (full - lite) * q.city) })
     dust.geometry.setDrawRange(0, q.dust)
     traffic.geometry.instanceCount = q.traffic; traffic.visible = q.traffic > 0
-    strikes.count = q.sparks
     resize()
     onQuality(q.name, gpu)
   }
@@ -250,37 +249,6 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     frame, dispose,
   }
 
-  // ------------------------------------------------------------ удары данных из процессора
-  const targets = [...DISTRICTS, SLOT], flash = targets.map(() => 0), pending = []
-  const pickRnd = random(5)
-  let focused = -1, nextStrike = 0, powered = false
-  const strike = (i, at, power) => {
-    const d = targets[i]
-    pending.push({ i, power, at: strikes.fire(d.pos, d.color, at), x: d.pos[0], z: d.pos[1] })
-  }
-  function pulses(t, dt) {
-    // Процессор раскрылся: питание уходит во все районы по очереди.
-    if (!powered && state.intro > 0.5) { powered = true; targets.forEach((_, i) => strike(i, t + i * 0.15, 0.3)); nextStrike = t + 3 }
-    if (powered) {
-      const u = state.at, f = Math.round(u)
-      if (f >= 1 && Math.abs(u - f) < 0.14) {
-        // Камера прилетела: удар сразу, потом повторяется, пока смотрим.
-        if (f !== focused || t >= nextStrike) { focused = f; strike(f - 1, t + 0.12, 0.8); nextStrike = t + 5.5 }
-      } else if (u < 0.35) {
-        if (t >= nextStrike) { strike(Math.floor(pickRnd() * targets.length), t, 0.3); nextStrike = t + 1.4 }
-        focused = 0
-      } else focused = -1
-    }
-    for (let i = pending.length - 1; i >= 0; i--) {
-      const h = pending[i]
-      if (t < h.at) continue
-      pending.splice(i, 1)
-      flash[h.i] = 1
-      const o = U.uRipple.value.reduce((m, v) => (v.z < m.z ? v : m)); o.set(h.x, h.z, t, h.power)
-    }
-    for (let i = 0; i < flash.length; i++) flash[i] *= Math.exp(-dt * 3.2)
-  }
-
   // ------------------------------------------------------------ кадр
   const near = new Vector3()
   function step(dt) {
@@ -292,7 +260,6 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     const p = state.intro
     U.uPower.value = p < 1 ? (p < 0.14 ? p / 0.14 * 8 : 8 + (clamp((p - 0.14) / 0.72) ** 1.35) * 100) : Math.min(200, U.uPower.value + dt * 60)
     placeCamera(dt)
-    pulses(t, dt)
     core.update(t, dt, { open: smoother(clamp((p - 0.04) / 0.24)), power: U.uPower.value })
     const sd = Math.abs(state.at - LAST)
     slot.update(t, dt, { near: clamp(1 - sd), take: state.take })
@@ -303,7 +270,7 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
       near.applyMatrix4(camera.matrixWorldInverse)
       const vis = near.z < 16 && !(q.lite && dist > 95 && state.at > 0.7)
       B.g.visible = vis
-      if (vis) { B.update(t, dt, dist); B.boost(Math.max(state.hover === i ? 1 : 0, flash[i])) }
+      if (vis) { B.update(t, dt, dist); B.boost(state.hover === i ? 1 : 0) }
     })
     if (state.pointer) {
       const h = pick(), i = h && h.i <= DISTRICTS.length + 1 ? h.i - 1 : null
@@ -321,9 +288,11 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
   }
   function frame(dt) { step(dt); draw() }
 
-  let raf = 0, last = 0, running = false
+  let raf = 0, last = 0, due = 0, running = false
   const loop = (now) => {
     raf = requestAnimationFrame(loop)
+    if (now < due - 2) return
+    due = Math.max(due + 1000 / 60, now)
     const raw = Math.max(0, (now - last) / 1000), dt = Math.min(0.1, raw)
     last = now
     if (document.hidden) return
