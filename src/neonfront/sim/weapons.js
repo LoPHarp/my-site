@@ -60,6 +60,7 @@ export const GRENADES = {
 // Оружие техники
 export const VGUN = {
   mg: w({ id: 'mg', kind: 'bullet', dmg: 20, rpm: 620, spread: 0.7, ads: 0.7, vel: 460, fall: [70, 160, 0.6], vk: 0.5 }),
+  sentry: w({ id: 'turret', kind: 'bullet', dmg: 17, rpm: 330, spread: 1.1, ads: 1.1, vel: 420, fall: [40, 90, 0.6], vk: 0.3 }),
   turret: w({ id: 'turret', kind: 'bullet', dmg: 12, rpm: 330, spread: 1.6, ads: 1.6, vel: 420, fall: [40, 90, 0.6], vk: 0.3 }),
   coax: w({ id: 'coax', kind: 'bullet', dmg: 17, rpm: 560, spread: 0.8, ads: 0.8, vel: 460, fall: [70, 160, 0.6], vk: 0.4 }),
   acannon: w({ id: 'acannon', kind: 'bullet', dmg: 34, rpm: 240, spread: 0.6, ads: 0.6, vel: 480, fall: [80, 180, 0.6], vk: 1.4 }),

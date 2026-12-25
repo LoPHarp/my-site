@@ -225,7 +225,7 @@ export const Abilities = {
     if (g.fireT > 0 || Math.abs(wrap(yaw - g.yaw)) > 0.12) return
     g.fireT = 0.18
     const d = dirOf(g.yaw, g.pitch)
-    this.fire(g.owner, VGUN.turret, hx + d.x * 0.7, hy + d.y * 0.7, hz + d.z * 0.7, d, 1.9 * (Math.PI / 180), g.team)
+    this.fire(g.owner, VGUN.sentry, hx + d.x * 0.7, hy + d.y * 0.7, hz + d.z * 0.7, d, 1.1 * (Math.PI / 180), g.team)
     this.ev('gshot', { g, x: hx + d.x * 0.8, y: hy + d.y * 0.8, z: hz + d.z * 0.8, dx: d.x, dy: d.y, dz: d.z })
   },
 
