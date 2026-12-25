@@ -1,0 +1,208 @@
+/* Шрифты только нужных наборов: латиница, кириллица, греческий */
+@font-face { font-family: 'Unbounded Variable'; font-weight: 200 900; font-display: swap; src: url('@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122 }
+@font-face { font-family: 'Unbounded Variable'; font-weight: 200 900; font-display: swap; src: url('@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122 }
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-greek-wght-normal.woff2') format('woff2'); unicode-range: U+0370-03FF }
+
+.nf { --lime: #c6ff3d; --vio: #7c5cff; --vio2: #a996ff; --ivory: #f6f3ea; --ink: #0c0d11; --warn: #ff5a3c; --mut: rgba(246, 243, 234, .72); --dsp: 'Unbounded Variable', 'Inter Variable', 'Arial Black', sans-serif; --txt: 'Inter Variable', system-ui, sans-serif; position: absolute; inset: 0; overflow: hidden; background: var(--ink); color: var(--ivory); font: 500 16px/1.45 var(--txt); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none }
+.nf *, .nf *::before, .nf *::after { box-sizing: border-box }
+.nf .nf-stage, .nf .nf-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: 0 }
+.nf .nf-stage { touch-action: none }
+.nf button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; touch-action: manipulation }
+.nf button:focus-visible, .nf input:focus-visible { outline: 3px solid var(--ivory); outline-offset: 3px }
+.nf h1, .nf h2, .nf p, .nf ul, .nf dl, .nf dd { margin: 0; padding: 0 }
+.nf kbd { font: 700 .82em/1 var(--txt); display: inline-block; padding: .42em .6em; border-radius: 5px; background: var(--ivory); color: var(--ink); white-space: nowrap }
+
+/* ---------- экраны ---------- */
+.nf-ui { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column }
+.nf-ui[data-n]:not([data-n='']) { pointer-events: auto }
+.nf-ui .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(12, 13, 17, .92) 0%, rgba(12, 13, 17, .6) 34%, rgba(12, 13, 17, 0) 66%), linear-gradient(180deg, rgba(12, 13, 17, .5), transparent 18%) }
+.nf-ui .shade.full { background: rgba(12, 13, 17, .74) }
+.nf-ui .shade.side { background: linear-gradient(90deg, rgba(12, 13, 17, .93) 0%, rgba(12, 13, 17, .84) 40%, rgba(12, 13, 17, .16) 62%, rgba(12, 13, 17, .1) 100%), linear-gradient(0deg, rgba(12, 13, 17, .82), transparent 48%) }
+.nf-ui header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: clamp(12px, 2.6vh, 28px) max(clamp(16px, 3vw, 48px), env(safe-area-inset-left)) }
+.nf-ui .lnk { font-weight: 650; padding: 8px 0; border-bottom: 2px solid transparent }
+.nf-ui .lnk:hover { border-color: var(--lime) }
+.nf-ui .langs { display: flex; gap: 2px }
+.nf-ui .langs button { min-width: 40px; height: 34px; text-align: center; font-weight: 650; font-size: 14px; color: var(--mut) }
+.nf-ui .langs button.s { color: var(--ink); background: var(--ivory) }
+.nf-ui .langs button:not(.s):hover { color: var(--ivory) }
+.nf-ui .ttl { font: 900 clamp(38px, 10.6vw, 236px)/.86 var(--dsp); letter-spacing: -.045em; white-space: nowrap; background: linear-gradient(90deg, var(--lime) var(--f, 50%), var(--vio) var(--f, 50%)); -webkit-background-clip: text; background-clip: text; color: transparent }
+.nf-ui .load { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; background: var(--ink); text-align: center; padding: 20px }
+.nf-ui .load .ttl { background: linear-gradient(90deg, var(--lime) var(--f), rgba(246, 243, 234, .14) var(--f)); -webkit-background-clip: text; background-clip: text }
+.nf-ui .load p { font-size: 18px; color: var(--mut); max-width: 34em }
+
+.nf-ui .menu { position: relative; margin-top: auto; padding: 0 max(clamp(16px, 3vw, 48px), env(safe-area-inset-left)) clamp(18px, 4.4vh, 48px) }
+.nf-ui .front { position: relative; width: max-content; max-width: 100% }
+.nf-ui .front .line { position: absolute; left: var(--f, 50%); top: -9%; bottom: -9%; width: 3px; margin-left: -1.5px; background: var(--ivory); box-shadow: 0 0 18px 3px rgba(246, 243, 234, .6) }
+.nf-ui .live { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; width: min(100%, 93vw); margin-top: clamp(10px, 2vh, 22px); font-size: clamp(13px, 1.25vw, 19px) }
+.nf-ui .live b { font: 800 1.35em/1 var(--dsp) }
+.nf-ui .live .a { color: var(--lime) } .nf-ui .live .b { color: var(--vio2) } .nf-ui .live .tag { color: var(--ivory); text-align: center }
+.nf-ui nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(18px, 2.6vw, 44px); margin-top: clamp(14px, 3.4vh, 38px); font-size: clamp(16px, 1.4vw, 21px); font-weight: 650 }
+.nf-ui nav button:not(.big), .nf-ui .sheet.slim button:not(.big) { padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color .12s }
+.nf-ui nav button:not(.big):hover, .nf-ui .sheet.slim button:not(.big):hover { border-color: var(--lime) }
+.nf-ui .big { font: 800 clamp(17px, 1.6vw, 24px)/1 var(--dsp); color: var(--ink); background: var(--lime); padding: .95em 1.7em; text-align: center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); transition: background .12s }
+.nf-ui .big:hover { background: #e2ff96 } .nf-ui .big:active { background: var(--ivory) } .nf-ui .big.wait { background: rgba(246, 243, 234, .22); color: var(--ivory) }
+
+/* арсенал */
+.nf-ui .spin { position: absolute; inset: 0; cursor: grab; touch-action: none } .nf-ui .spin:active { cursor: grabbing }
+.nf-ui[data-n='armory'] header { width: max-content }
+.nf-ui .rack { position: relative; z-index: 1; width: min(46vw, 760px); flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 0 20px max(clamp(16px, 3vw, 48px), env(safe-area-inset-left)) }
+.nf-ui .tabs { flex: none; display: flex; flex-wrap: wrap; gap: 2px 11px; font-weight: 650; font-size: clamp(12.5px, .98vw, 15.5px); margin-bottom: 14px }
+.nf-ui .tabs button { padding: 6px 0; color: var(--mut); border-bottom: 3px solid transparent } .nf-ui .tabs button.s { color: var(--ivory); border-color: var(--lime) } .nf-ui .tabs button:hover { color: var(--ivory) }
+.nf-ui .note { font-size: 14px; color: var(--mut); margin: 0 0 10px }
+.nf-ui .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow-y: auto; overscroll-behavior: contain; padding: 3px 10px 3px 3px; scrollbar-width: thin; scrollbar-color: rgba(246, 243, 234, .35) transparent; touch-action: pan-y; align-content: start }
+.nf-ui .grid button { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: clamp(76px, 11.5vh, 112px); padding: 10px 12px; background: rgba(246, 243, 234, .08); font-weight: 600; font-size: clamp(13px, 1vw, 16px); touch-action: pan-y; transition: background .12s }
+.nf-ui .grid button:hover { background: rgba(246, 243, 234, .17) }
+.nf-ui .grid button.on { background: rgba(198, 255, 61, .2); box-shadow: inset 0 0 0 2px var(--lime) }
+.nf-ui .grid button.s:not(.on) { box-shadow: inset 0 0 0 2px rgba(246, 243, 234, .6) }
+.nf-ui .grid img { position: absolute; left: 10px; right: 10px; top: 9px; width: calc(100% - 20px); height: calc(100% - 44px); object-fit: contain }
+.nf-ui .grid.emotes button { min-height: 58px; justify-content: center }
+.nf-ui .info { position: absolute; right: max(clamp(16px, 3vw, 48px), env(safe-area-inset-right)); bottom: clamp(16px, 4vh, 44px); width: min(38vw, 520px); pointer-events: none }
+.nf-ui .info h2 { font: 800 clamp(26px, 3.5vw, 60px)/1 var(--dsp); letter-spacing: -.03em }
+.nf-ui .info p { margin-top: 8px; font-size: clamp(14px, 1.15vw, 18px) } .nf-ui .info .cls { color: var(--lime); font-weight: 650 }
+.nf-ui dl { margin-top: 16px; display: grid; gap: 7px; font-size: clamp(13px, 1vw, 15px) } .nf-ui dl div { display: grid; grid-template-columns: 9em 1fr; align-items: center }
+.nf-ui dd { height: 6px; background: rgba(246, 243, 234, .2) } .nf-ui dd i { display: block; height: 100%; background: var(--ivory); transform-origin: 0 50%; transition: transform .3s cubic-bezier(.2, .8, .2, 1) } .nf-ui dd.n { height: auto; background: none; font: 700 1.1em/1 var(--dsp) }
+
+/* листы */
+.nf-ui .sheet { position: relative; margin: auto; width: min(660px, 92vw); max-height: 94%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(246, 243, 234, .35) transparent; padding: clamp(18px, 3.4vh, 36px) clamp(18px, 3vw, 40px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 1.9vh, 18px); background: rgba(12, 13, 17, .9) }
+.nf-ui .sheet.slim { width: min(400px, 92vw); font-size: 18px; font-weight: 650 } .nf-ui .sheet.wide { width: min(860px, 94vw) }
+.nf-ui .sheet h2, .nf-ui .drop h2 { font: 800 clamp(24px, 2.6vw, 38px)/1.1 var(--dsp); letter-spacing: -.02em }
+.nf-ui .sheet .big { width: 100% }
+.nf-ui .sheet.set { width: min(720px, 94vw); min-height: min(560px, 90%) }
+.nf-ui .sheet.set .tabs { margin-bottom: 0 }
+.nf-ui .sld { display: grid; grid-template-columns: 1fr 56px; align-items: center; gap: 12px; width: 100% }
+.nf-ui .sld output { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; font-size: 15px }
+.nf-ui .seg.dots button { width: 36px; height: 36px; padding: 0; position: relative }
+.nf-ui .seg.dots button::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--c) }
+.nf-ui .seg.dots button.s { background: rgba(246, 243, 234, .26); box-shadow: inset 0 -3px 0 var(--lime) }
+.nf-ui .foot { display: flex; justify-content: space-between; gap: 16px; width: 100%; margin-top: auto }
+.nf-ui .foot .dim { color: var(--mut) }
+.nf .nf-fps { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); z-index: 9; display: none; font: 650 12px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #f6f3ea; text-shadow: 0 1px 3px #000; pointer-events: none }
+.nf .nf-fps.on { display: block }
+.nf-ui .grid .sw { display: block; width: 100%; flex: 1; min-height: 34px; background: var(--sw) }
+.nf-ui .grid.skins button { justify-content: flex-end; gap: 6px }
+.nf-ui .finish { margin-top: 14px; pointer-events: auto; position: relative; z-index: 2; width: max-content; max-width: 100% }
+.nf-ui .finish p { font-size: 14px; margin-bottom: 8px }
+.nf-ui .chips { display: flex; flex-wrap: wrap; gap: 6px }
+.nf-ui .chips button { width: 38px; height: 38px; background: var(--sw); border: 2px solid rgba(246, 243, 234, .25) }
+.nf-ui .chips button.s { border-color: var(--lime); box-shadow: 0 0 0 2px var(--lime) }
+.nf-ui .row { display: grid; grid-template-columns: minmax(130px, 36%) 1fr; align-items: center; gap: 14px; width: 100% }
+.nf-ui .seg { display: flex; flex-wrap: wrap; gap: 2px } .nf-ui .seg button { padding: 8px 14px; background: rgba(246, 243, 234, .1); font-weight: 600; font-size: 15px } .nf-ui .seg button:hover { background: rgba(246, 243, 234, .2) } .nf-ui .seg button.s { background: var(--lime); color: var(--ink) }
+.nf-ui input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: linear-gradient(90deg, var(--lime) var(--v), rgba(246, 243, 234, .22) var(--v)) center / 100% 6px no-repeat; cursor: pointer }
+.nf-ui input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; background: var(--ivory) } .nf-ui input[type='range']::-moz-range-thumb { width: 14px; height: 28px; background: var(--ivory); border: 0; border-radius: 0 }
+.nf-ui .keys { list-style: none; width: 100%; columns: 2; column-gap: 34px } .nf-ui .keys li { display: grid; grid-template-columns: 118px 1fr; gap: 12px; align-items: center; padding: 5px 0; break-inside: avoid; font-size: 15px } .nf-ui .keys kbd { justify-self: start } .nf-ui .keys .bind { justify-self: start; min-width: 44px; padding: 3px 9px; font-weight: 700; font-size: 13px; border: 1px solid rgba(240,232,214,.35); border-bottom-width: 3px; border-radius: 4px; color: var(--ivory) } .nf-ui .keys .bind:hover, .nf-ui .keys .bind:focus-visible { border-color: var(--lime) } .nf-ui .keys .bind.w { background: var(--lime); color: #111; border-color: var(--lime) } .nf-ui .sheet .hint { color: var(--mut); font-size: 13px }
+
+/* высадка */
+.nf-ui .drop { position: relative; margin: auto; display: flex; gap: clamp(18px, 3vw, 52px); align-items: center; padding: 14px 20px; max-width: 100% }
+.nf-ui .mapw canvas { display: block; width: min(78vh, 52vw); height: min(78vh, 52vw); cursor: pointer; touch-action: none }
+.nf-ui .drop .side { width: min(36vw, 380px); display: flex; flex-direction: column; gap: 14px; align-items: flex-start }
+.nf-ui .how { display: flex; align-items: center; gap: 10px; color: var(--mut) } .nf-ui .how img { height: 26px }
+.nf-ui .q { font-size: 19px } .nf-ui .q b { font: 800 1.2em/1 var(--dsp); color: var(--lime) }
+.nf-ui .kit { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px 14px; background: rgba(246, 243, 234, .1); font-weight: 600 } .nf-ui .kit img { height: 54px; max-width: 100%; object-fit: contain; object-position: 0 50% } .nf-ui .kit:hover { background: rgba(246, 243, 234, .19) }
+.nf-ui .drop .big { width: 100% }
+
+/* итоги и таблица */
+.nf-ui .end { position: relative; margin-top: auto; padding: 0 max(clamp(16px, 3vw, 48px), env(safe-area-inset-left)) clamp(16px, 3.6vh, 40px) }
+.nf:not(.tall) .nf-ui .end .tbl { max-width: 60vw }
+.nf-ui .end h1 { font: 900 clamp(38px, 9vw, 168px)/.95 var(--dsp); letter-spacing: -.045em; margin-bottom: .16em } .nf-ui .end h1.w { color: var(--lime) } .nf-ui .end h1.l { color: var(--vio2) }
+.nf .tbl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px clamp(14px, 2.4vw, 40px); max-width: 1180px }
+.nf .tbl table { width: 100%; border-collapse: collapse; font-size: clamp(12px, 1vw, 15px); font-variant-numeric: tabular-nums; align-self: start } .nf .tbl caption { text-align: left; font: 750 1.25em/1.2 var(--dsp); padding-bottom: 6px } .nf .tbl caption b { float: right } .nf .tbl .t0 caption { color: var(--lime) } .nf .tbl .t1 caption { color: var(--vio2) }
+.nf .tbl th { font-weight: 500; color: var(--mut); text-align: right; padding: 3px 0 3px 8px } .nf .tbl td { text-align: right; padding: 3px 0 3px 8px } .nf .tbl th:first-child, .nf .tbl td:first-child { text-align: left; padding-left: 8px } .nf .tbl td:last-child, .nf .tbl th:last-child { padding-right: 8px; font-weight: 700 }
+.nf .tbl td:first-child { white-space: nowrap } .nf .tbl tr.me { background: var(--ivory); color: var(--ink); font-weight: 700 } .nf .tbl tr.dead td:first-child { opacity: .5 }
+.nf-board { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1100px, 94vw); padding: 24px 28px; background: rgba(12, 13, 17, .88); display: none; pointer-events: none } .nf-board.on { display: block }
+.nf-rot { display: none }
+.nf.touch.tall .nf-hud.on ~ .nf-rot { display: block; position: absolute; left: 50%; bottom: 34%; transform: translateX(-50%); padding: 12px 18px; background: var(--ivory); color: var(--ink); font-weight: 650; pointer-events: none; animation: nf-out 1s 5s both; width: max-content; max-width: 86vw }
+@keyframes nf-out { to { opacity: 0; visibility: hidden } }
+
+/* ---------- бой ---------- */
+.nf-hud { position: absolute; inset: 0; pointer-events: none; visibility: hidden; --s: clamp(.72, calc(100vh / 760px), 1.25); text-shadow: 0 1px 3px rgba(8, 8, 12, .7) } .nf-hud.on { visibility: visible }
+.nf-hc { position: absolute; inset: 0; width: 100%; height: 100% }
+.nf-hud.off > :not(.nf-top):not(.nf-feed):not(.nf-msg):not(.nf-hc):not(.nf-pops) { opacity: 0 }
+.nf-ui .rank { display: flex; align-items: center; gap: 12px; margin-top: clamp(8px, 1.4vh, 16px); font-size: clamp(12px, 1vw, 15px) } .nf-ui .rank b { font: 800 clamp(14px, 1.2vw, 19px)/1 var(--dsp); color: var(--lime) } .nf-ui .rank i { width: clamp(80px, 16vw, 220px); height: 5px; background: rgba(255, 255, 255, .18) } .nf-ui .rank u { display: block; height: 100%; background: var(--lime); transform-origin: 0 50% }
+.nf-ui .grid button.lock { opacity: .5 } .nf-ui .grid button.lock::after { content: attr(data-lv); position: absolute; right: 6px; top: 6px; min-width: 20px; padding: 1px 4px; background: var(--ivory); color: #0b0b10; font: 800 12px/18px var(--dsp); text-align: center }
+.nf-ui .chips button.lock { opacity: .25; cursor: default }
+.nf-ui .info .need { color: #ffb619; font-weight: 650 } .nf-ui .info .seg { margin-top: 8px; pointer-events: auto }
+.nf-ui .end .xp { margin: 4px 0 10px; font-size: clamp(14px, 1.2vw, 18px) } .nf-ui .end .xp b { color: var(--lime) }
+.nf-top.off { display: none }
+.nf-ui .rp { position: absolute; inset: 0 } .nf-ui .rp > i { position: absolute; left: 0; right: 0; height: 9%; background: #000; top: 0 } .nf-ui .rp > i + i { top: auto; bottom: 0 }
+.nf-ui .rp > div { position: absolute; left: clamp(16px, 4vw, 56px); bottom: 12% } .nf-ui .rp h2 { margin: 0; font: 800 clamp(22px, 3vw, 40px)/1.1 var(--dsp); color: var(--lime) } .nf-ui .rp p { margin: 4px 0 0; font-size: clamp(14px, 1.4vw, 18px) }
+.nf-ui .rp > button { position: absolute; right: clamp(16px, 4vw, 56px); bottom: 12%; pointer-events: auto }
+.nf-wave { position: absolute; left: 50%; top: calc(clamp(8px, 1.8vh, 18px) + clamp(32px, 3vw, 46px)); transform: translateX(-50%); display: none; gap: clamp(10px, 1.4vw, 22px); align-items: baseline; white-space: nowrap; font-size: clamp(13px, 1.1vw, 17px); text-shadow: 0 1px 6px rgba(0, 0, 0, .8) }
+.nf-wave b { font: 800 clamp(15px, 1.4vw, 22px)/1 var(--dsp); color: var(--lime) }
+.nf-top.royale em { display: none }
+.nf-wave .warn { color: #ff6a4d; font-weight: 700 }
+.nf-ui .rp > button.rp-quit { bottom: calc(12% + 56px) }
+.nf-top.solo > i, .nf-top.solo > b, .nf-top.solo em:not([data-f="C"]) { display: none }
+.nf-top { position: absolute; top: clamp(8px, 1.8vh, 18px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: clamp(6px, .9vw, 14px) }
+.nf-top b { font: 800 clamp(17px, 1.7vw, 27px)/1 var(--dsp); min-width: 2.4em; font-variant-numeric: tabular-nums } .nf-top .t0 { color: var(--lime); text-align: right } .nf-top .t1 { color: var(--vio2) }
+.nf-top > i { width: clamp(40px, 8vw, 140px); height: 5px; background: rgba(8, 8, 12, .5) } .nf-top > i u { display: block; height: 100%; } .nf-top .b0 u { background: var(--lime); transform-origin: 100% 50% } .nf-top .b1 u { background: var(--vio); transform-origin: 0 50% }
+.nf-top .fl { display: flex; gap: 4px } .nf-top em { position: relative; width: clamp(24px, 2.2vw, 34px); height: clamp(24px, 2.2vw, 34px); background: rgba(12, 13, 17, .6); overflow: hidden; font: 800 clamp(11px, 1vw, 15px)/1 var(--dsp); display: grid; place-items: center }
+.nf-top em s { position: absolute; inset: 0; transform-origin: 50% 100%; opacity: .55 } .nf-top em q { position: relative; quotes: none } .nf-top em.o0 { background: var(--lime); color: var(--ink); text-shadow: none } .nf-top em.o1 { background: var(--vio) } .nf-top em.o0 s, .nf-top em.o1 s { display: none } .nf-top em.c { box-shadow: inset 0 0 0 2px var(--warn) }
+.nf-feed { position: absolute; right: max(18px, env(safe-area-inset-right)); top: clamp(10px, 2vh, 20px); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: clamp(12px, 1vw, 15px); font-weight: 600 }
+.nf-feed .k { display: flex; align-items: center; gap: 9px; padding: 3px 9px; background: rgba(12, 13, 17, .5); transition: opacity .35s } .nf-feed .k.me { background: var(--ivory); text-shadow: none } .nf-feed .x { opacity: 0 }
+.nf-feed .c0 { color: var(--lime) } .nf-feed .c1 { color: var(--vio2) } .nf-feed .me .c0 { color: #4a6b00 } .nf-feed .me .c1 { color: #5a35f0 } .nf-feed i { font-style: normal; display: flex; align-items: center; gap: 5px } .nf-feed i img { height: 17px; max-width: 46px; object-fit: contain } .nf-feed .me i { color: var(--ink) } .nf-feed .me i img { filter: brightness(0) } .nf-feed u { width: 7px; height: 7px; border-radius: 50%; background: #ffd23d }
+.nf-msg { position: absolute; top: 17%; left: 50%; transform: translateX(-50%); text-align: center; width: 80vw } .nf-msg .m { animation: nf-pop .22s cubic-bezier(.2, 1.4, .4, 1) both; transition: opacity .3s } .nf-msg .m.x { opacity: 0 } .nf-msg b { display: block; font: 800 clamp(18px, 2.3vw, 36px)/1.1 var(--dsp); letter-spacing: -.02em } .nf-msg span { font-size: clamp(14px, 1.3vw, 19px); color: var(--ivory); font-weight: 600 }
+@keyframes nf-pop { from { transform: scale(1.25); opacity: 0 } }
+.nf-pops { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 650; font-size: clamp(13px, 1.15vw, 17px) } .nf-pops .p { display: flex; gap: 10px; align-items: baseline; transition: opacity .35s; animation: nf-pop .16s both } .nf-pops .p b { font: 800 1.15em/1 var(--dsp); color: var(--lime) } .nf-pops .x { opacity: 0 }
+.nf-cap { position: absolute; left: 50%; top: 9.6%; transform: translateX(-50%); display: none; align-items: center; gap: 10px; font-weight: 650 } .nf-cap.on { display: flex } .nf-cap svg { width: 46px; height: 46px; transform: rotate(-90deg) } .nf-cap circle { fill: rgba(12, 13, 17, .55); stroke: rgba(246, 243, 234, .25); stroke-width: 6 } .nf-cap .p { fill: none; stroke: var(--lime); stroke-dasharray: 0 100 } .nf-cap b { position: absolute; left: 0; width: 46px; text-align: center; font: 800 16px/1 var(--dsp) } .nf-cap.c span { color: var(--warn) }
+.nf-hp { position: absolute; left: max(24px, env(safe-area-inset-left)); bottom: clamp(16px, 3.4vh, 34px); display: grid; grid-template-columns: auto auto; align-items: center; gap: 4px 12px } .nf-hp b { font: 800 clamp(26px, 2.7vw, 44px)/1 var(--dsp); letter-spacing: -.03em; font-variant-numeric: tabular-nums; grid-column: 2 } .nf-hp > i { grid-column: 1 / 3; position: relative; width: clamp(130px, 15vw, 230px); height: 7px; background: rgba(8, 8, 12, .55) } .nf-hp u, .nf-hp s { position: absolute; inset: 0; transform-origin: 0 50%; background: var(--ivory) } .nf-hp s { background: var(--warn); z-index: 0 } .nf-hp u { z-index: 1 } .nf-hp.low b { color: var(--warn) } .nf-hp.low u { background: var(--warn) }
+.nf-hp .st { width: 26px; height: 36px; background: var(--ivory); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 36'%3E%3Ccircle cx='13' cy='4.5' r='3.8'/%3E%3Cpath d='M8 10h10l1 11h-3l-1 14h-4l-1-14H7z'/%3E%3C/svg%3E") }
+.nf-hp[data-st='sprint'] .st { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 36'%3E%3Ccircle cx='17' cy='4.5' r='3.8'/%3E%3Cpath d='M10 9l8 1-2 9 5 5-2 9-3-1 1-7-5-4-3 6-7 2-1-3 5-2 2-8-3 1-2 4-3-1 2-6z'/%3E%3C/svg%3E") }
+.nf-hp[data-st='crouch'] .st, .nf-hp[data-st='sneak'] .st { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 36'%3E%3Ccircle cx='15' cy='13' r='3.8'/%3E%3Cpath d='M8 18l8 0 1 8 4 2-1 7h-3l0-5-7-3-3 8H3l3-10z'/%3E%3C/svg%3E") } .nf-hp[data-st='sneak'] .st { background: var(--lime) }
+.nf-hp[data-st='slide'] .st { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 36'%3E%3Ccircle cx='5' cy='16' r='3.8'/%3E%3Cpath d='M4 21l6-1 6 7 8 3v3l-10-1-9-3z'/%3E%3C/svg%3E") } .nf-hp[data-st='drop'] .st { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 36'%3E%3Cpath d='M1 13a12 11 0 0 1 24 0zM2 14l10 12h2l10-12-9 8h-4zM10 26h6l1 9h-3v-5h-2v5H9z'/%3E%3C/svg%3E") }
+.nf-hud.inv .nf-hp .st { visibility: hidden }
+.nf-am { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: clamp(16px, 3.4vh, 34px); display: grid; justify-items: end; gap: 3px; text-align: right } .nf-am .nm { font-weight: 650; font-size: clamp(13px, 1.1vw, 17px); display: flex; align-items: center; gap: 12px } .nf-am .nm img { height: clamp(26px, 4.4vh, 44px); filter: drop-shadow(0 1px 3px rgba(8, 8, 12, .8)) } .nf-am .cn { display: flex; align-items: baseline; gap: 10px } .nf-am .cn b { font: 800 clamp(32px, 3.6vw, 58px)/1 var(--dsp); letter-spacing: -.04em; font-variant-numeric: tabular-nums } .nf-am .cn span { font: 700 clamp(15px, 1.4vw, 22px)/1 var(--dsp); opacity: .75 } .nf-am.lo .cn b { color: var(--warn) }
+.nf-am .nd { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 14px } .nf-am .nd span { display: flex; align-items: center; gap: 4px; opacity: .5 } .nf-am .nd .s { opacity: 1 } .nf-am .nd img { height: 26px } .nf-am .nd em { font-style: normal; order: -1 } .nf-am .sl { display: flex; gap: 3px } .nf-am .sl i { font: 700 11px/18px var(--txt); width: 18px; text-align: center; background: rgba(12, 13, 17, .5) } .nf-am .sl i.s { background: var(--ivory); color: var(--ink); text-shadow: none }
+.nf-hud.inv .nf-str { bottom: 33% } .nf-hud.inv .nf-am { display: none } .nf-vh { display: none } .nf-hud.inv .nf-vh { display: grid; justify-items: end; gap: 6px; position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: clamp(16px, 3.4vh, 34px); font-weight: 600 } .nf-vh b::first-letter { text-transform: uppercase } .nf-vh b { font: 800 clamp(18px, 1.7vw, 27px)/1 var(--dsp) } .nf-vh i { width: 200px; height: 7px; background: rgba(8, 8, 12, .55) } .nf-vh i u { display: block; height: 100%; background: var(--ivory); transform-origin: 0 50% } .nf-vh q { quotes: none; font: 800 1.5em/1 var(--dsp) } .nf-vh .ro { display: flex; gap: 3px } .nf-vh .ro s { width: 6px; height: 16px; background: var(--warn) }
+.nf-pr, .nf-hint, .nf-str { position: absolute; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 10px; font-weight: 650; font-size: clamp(14px, 1.2vw, 18px); width: max-content; max-width: 90vw } .nf-pr.on, .nf-hint.on, .nf-str.on { display: flex } .nf-pr { bottom: 25% } .nf-pr img { height: 30px } .nf-hint { bottom: 17%; padding: 9px 16px; background: rgba(12, 13, 17, .66) } .nf-str { left: auto; transform: none; right: max(24px, env(safe-area-inset-right)); bottom: 27%; color: var(--lime) } .nf-pr kbd, .nf-str kbd { text-shadow: none }
+.nf-scope { position: absolute; inset: 0; display: none; background: radial-gradient(circle at 50% 50%, transparent 0 41vh, #060609 42.2vh) } .nf-scope i { position: absolute; inset: 0; background: linear-gradient(#0c0d11, #0c0d11) 50% 50% / 82vh 1.5px no-repeat, linear-gradient(#0c0d11, #0c0d11) 50% 50% / 1.5px 82vh no-repeat, radial-gradient(circle, #ff3b30 0 2.4px, transparent 3.2px) }
+.nf-wh { position: absolute; left: 50%; top: 50%; width: min(74vh, 74vw); height: min(74vh, 74vw); transform: translate(-50%, -50%); display: none } .nf-wh.on { display: block } .nf-wh::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(12, 13, 17, .25) 30%, rgba(12, 13, 17, .78) 31% 70%, transparent 71%) } .nf-wh button { position: absolute; transform: translate(-50%, -50%); padding: 8px 12px; font-weight: 650; font-size: clamp(12px, 1.9vh, 17px); white-space: nowrap; text-align: center } .nf-wh button.s { background: var(--lime); color: var(--ink); text-shadow: none } .nf-wh > b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 800 clamp(15px, 2.4vh, 24px)/1.1 var(--dsp); text-align: center }
+
+/* ---------- сенсор ---------- */
+.nf-touch { position: absolute; inset: 0; display: none; touch-action: none; --u: min(13.4vh, 62px) } .nf-touch.on { display: block }
+.nf-touch button { position: absolute; width: var(--u); height: var(--u); border-radius: 50%; background: rgba(12, 13, 17, .42); display: grid; place-items: center; touch-action: none } .nf-touch button[hidden] { display: none } .nf-touch svg { width: 52%; height: 52%; fill: none; stroke: var(--ivory); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round } .nf-touch button.d, .nf-touch button.t { background: var(--ivory) } .nf-touch button.d svg, .nf-touch button.t svg { stroke: var(--ink) }
+.nf-touch .stick { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0 } .nf-touch .stick.on { opacity: 1 } .nf-touch .stick::before { content: ''; position: absolute; left: -56px; top: -56px; width: 112px; height: 112px; border-radius: 50%; border: 2px solid rgba(246, 243, 234, .4); background: rgba(12, 13, 17, .25) } .nf-touch .stick.s::before { border-color: var(--lime) } .nf-touch .stick i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: rgba(246, 243, 234, .85) }
+.nf-touch { --r: max(14px, env(safe-area-inset-right)) } .nf-touch .b-fire { width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); right: calc(var(--r) + var(--u) * .95); bottom: calc(var(--u) * 1.05); background: rgba(198, 255, 61, .3) } .nf-touch .b-fire.d { background: var(--lime) } .nf-touch .b-ads { right: var(--r); bottom: calc(var(--u) * 2.15) } .nf-touch .b-jump { right: var(--r); bottom: calc(var(--u) * .95) } .nf-touch .b-crouch { right: calc(var(--r) + var(--u) * .55); bottom: 8px; } .nf-touch .b-nade { right: calc(var(--r) + var(--u) * 1.35); bottom: calc(var(--u) * 2.75) } .nf-touch .b-nk { right: calc(var(--r) + var(--u) * 2.5); bottom: calc(var(--u) * 2.95); width: calc(var(--u) * .66); height: calc(var(--u) * .66) } .nf-touch .b-reload { right: calc(var(--r) + var(--u) * 2.75); bottom: calc(var(--u) * 1.75) } .nf-touch .b-swap { right: calc(var(--r) + var(--u) * 2.75); bottom: calc(var(--u) * .55) }
+.nf-touch .b-use { left: calc(50% + 4vw); bottom: calc(var(--u) * 1.2); background: var(--ivory) } .nf-touch .b-use svg { stroke: var(--ink) } .nf-touch .b-strike { right: calc(var(--r) + var(--u) * .1); bottom: calc(var(--u) * 3.5); background: rgba(255, 90, 60, .6) } .nf-touch .b-emote { left: calc(var(--mm) + 10px); top: 8px } .nf-touch .b-view { left: calc(var(--mm) + 10px); top: calc(16px + var(--u) * .82) } .nf-touch .b-pause { right: var(--r); top: 8px } .nf-touch .b-emote, .nf-touch .b-view, .nf-touch .b-pause { width: calc(var(--u) * .82); height: calc(var(--u) * .82) }
+.nf-touch .b-up, .nf-touch .b-down { display: none } .nf-touch .b-up { right: var(--r); bottom: calc(var(--u) * 2.2) } .nf-touch .b-down { right: var(--r); bottom: calc(var(--u) * .95) }
+.nf-touch[data-m='heli'] .b-up, .nf-touch[data-m='heli'] .b-down { display: grid } .nf-touch[data-m='heli'] .b-jump, .nf-touch[data-m='heli'] .b-ads { display: none }
+.nf-touch:is([data-m='heli'], [data-m='tank'], [data-m='buggy'], [data-m='moto'], [data-m='quad'], [data-m='apc'], [data-m='plane'], [data-m='nest'], [data-m='drop']) :is(.b-crouch, .b-reload, .b-swap, .b-nade, .b-nk, .b-emote, .b-view, .b-squad) { display: none } .nf-touch[data-m='drop'] .b-ads { display: none } .nf-touch[data-m='drop'] .b-fire { display: none }
+.nf.touch .nf-hp { left: 50%; transform: translateX(-50%); bottom: 10px } .nf.touch .nf-hp .st { height: 24px; width: 18px } .nf.touch .nf-hp b { font-size: 20px } .nf.touch .nf-hp > i { width: 150px; height: 5px }
+.nf.touch .nf-am { right: 50%; transform: translateX(calc(-96px)); bottom: 10px } .nf.touch .nf-am .cn b { font-size: 24px } .nf.touch .nf-am .cn span { font-size: 13px } .nf.touch .nf-am .nm img { height: 20px } .nf.touch .nf-am .nm span, .nf.touch .nf-am .sl, .nf.touch .nf-am .nd em { display: none } .nf.touch .nf-am .nd span { display: none } .nf.touch .nf-am .nd span.s { display: flex } .nf.touch .nf-am .nd img { height: 18px } .nf.touch .nf-hud.inv .nf-vh { right: 50%; transform: translateX(-110px); bottom: 10px; font-size: 12px } .nf.touch .nf-vh i { width: 100px; height: 5px } .nf.touch .nf-vh b { font-size: 14px }
+.nf.touch .nf-feed { font-size: 11px; top: 10px; right: calc(max(14px, env(safe-area-inset-right)) + min(13.4vh, 62px) * .82 + 10px) } .nf.touch .nf-pr { bottom: 34% } .nf.touch .nf-str { display: none } .nf.touch .nf-hint { bottom: auto; top: 27%; font-size: 13px } .nf.touch .nf-cap { top: 13% } .nf.touch .nf-cap svg, .nf.touch .nf-cap b { width: 36px } .nf.touch .nf-cap svg { height: 36px } .nf.touch .nf-wh button { pointer-events: none }
+
+/* ---------- маленькие экраны ---------- */
+@media (max-height: 480px) { .nf-ui .grid button { min-height: 66px; padding: 6px 9px } .nf-ui .grid img { height: calc(100% - 34px); top: 6px } .nf-ui .tabs { gap: 0 12px; margin-bottom: 8px; font-size: 12.5px; flex-wrap: nowrap; white-space: nowrap; width: max-content } .nf-ui .rack { width: 54vw } .nf-ui .info { width: 42vw } .nf-ui .info h2 { font-size: 24px } .nf-ui header { padding-top: 8px; padding-bottom: 6px } .nf-ui .ttl { font-size: min(10.6vw, 27vh) } .nf-ui .info p { margin-top: 4px; font-size: 13px } .nf-ui dl { margin-top: 6px; gap: 2px 14px; font-size: 11.5px; grid-template-columns: 1fr 1fr } .nf-ui dl div { grid-template-columns: 7.8em 1fr } .nf.touch .nf-feed { top: 46px; right: 12px } .nf.touch .nf-msg { top: 25% } .nf.touch .nf-hint { top: 38% } .nf-feed .k:nth-last-child(n + 3) { display: none } .nf-ui .kit img { height: 32px } .nf-ui .drop .side { gap: 8px } .nf-ui .drop { padding: 6px 12px } .nf-ui .mapw canvas { width: 86vh; height: 86vh } .nf-ui .end h1 { font-size: 40px } .nf-ui .sheet { padding: 14px 20px; gap: 8px } .nf .tbl td, .nf .tbl th { padding-top: 1px; padding-bottom: 1px } .nf-ui .big { padding: .8em 1.4em } .nf-ui nav { margin-top: 10px } }
+.nf.tall .nf-ui .live .tag { display: none } .nf.tall .nf-ui .ttl { font-size: 21vw; white-space: normal; width: min-content } .nf.tall .nf-ui .load .ttl { text-align: left } .nf-ui[data-n='deploy'] ~ .nf-rot { display: none !important } .nf.tall.touch .nf-hint { top: 345px } .nf.tall.touch .nf-hud.inv .nf-vh { right: auto; left: 14px; transform: none; bottom: 150px; justify-items: start } .nf.tall .nf-ui .menu nav { flex-direction: column; align-items: flex-start } .nf.tall .nf-ui .menu .big { width: 100% }
+.nf.tall .nf-ui .rack { width: 100%; padding-right: 16px; flex: none; height: 50%; margin-top: auto } .nf.tall .nf-ui .info { bottom: auto; top: 60px; right: auto; left: 16px; width: calc(100% - 32px) } .nf.tall .nf-ui .info dl { display: none } .nf.tall .nf-ui .shade.side { background: linear-gradient(0deg, rgba(12, 13, 17, .94) 46%, transparent 62%), linear-gradient(180deg, rgba(12, 13, 17, .75), transparent 26%) }
+.nf.tall .nf-ui .drop { flex-direction: column } .nf.tall .nf-ui .mapw canvas { width: min(90vw, 52vh); height: min(90vw, 52vh) } .nf.tall .nf-ui .drop .side { width: min(90vw, 420px) } .nf.tall .tbl { grid-template-columns: 1fr } .nf.tall .nf-ui .keys { columns: 1 } .nf.tall .nf-ui .row { grid-template-columns: 1fr; gap: 6px }
+.nf.tall .nf-ui header { padding-top: max(16px, calc(env(safe-area-inset-top) + 8px)) } .nf.tall .nf-top > i { display: none } .nf.tall.touch .nf-top { top: 180px } .nf.tall.touch .nf-feed { top: 220px } .nf.tall.touch .nf-am { transform: none; right: auto; left: 14px } .nf.tall.touch .nf-hp { transform: none; left: 14px; bottom: 96px } .nf.tall .nf-touch { --u: 58px }
+@media (prefers-reduced-motion: reduce) { .nf-msg .m, .nf-pops .p { animation: none } }
+.nf-ab { position: absolute; left: max(24px, env(safe-area-inset-left)); bottom: calc(clamp(16px, 3.4vh, 34px) + 62px); display: none; grid-template-columns: auto auto auto; align-items: center; justify-content: start; gap: 5px 10px; font-weight: 650; font-size: clamp(13px, 1.1vw, 16px); text-shadow: 0 1px 4px rgba(0, 0, 0, .7) }
+.nf-ab kbd { justify-self: start } .nf-ab.on { display: grid } .nf-ab em { font-style: normal; font-variant-numeric: tabular-nums; min-width: 2ch } .nf-ab > i { grid-column: 1 / -1; width: 190px; height: 6px; background: rgba(12, 13, 17, .6) } .nf-ab u { display: block; height: 100%; background: var(--ivory); transform-origin: left }
+.nf-ab.live u { background: var(--lime) } .nf-ab.wait { opacity: .65 }
+.nf-drone { position: absolute; inset: 5% 4%; display: none; pointer-events: none; background: linear-gradient(var(--lime), var(--lime)) left top / 46px 3px no-repeat, linear-gradient(var(--lime), var(--lime)) left top / 3px 46px no-repeat, linear-gradient(var(--lime), var(--lime)) right top / 46px 3px no-repeat, linear-gradient(var(--lime), var(--lime)) right top / 3px 46px no-repeat, linear-gradient(var(--lime), var(--lime)) left bottom / 46px 3px no-repeat, linear-gradient(var(--lime), var(--lime)) left bottom / 3px 46px no-repeat, linear-gradient(var(--lime), var(--lime)) right bottom / 46px 3px no-repeat, linear-gradient(var(--lime), var(--lime)) right bottom / 3px 46px no-repeat }
+.nf-drone.on { display: block } .nf-drone p { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); white-space: nowrap; font-weight: 650; text-shadow: 0 1px 4px #000 }
+.nf.touch .nf-ab { left: 50%; transform: translateX(-50%); bottom: 62px; justify-items: center; font-size: 12px } .nf.touch .nf-ab kbd { display: none } .nf.touch .nf-ab > i { width: 130px; height: 4px } .nf.touch .nf-drone p { font-size: 12px }
+.nf-touch .b-ability { left: max(14px, env(safe-area-inset-left)); top: 44%; background: rgba(198, 255, 61, .3) }
+.nf-touch .b-squad { left: calc(max(14px, env(safe-area-inset-left)) + var(--u) * 1.25); top: 44% }
+.nf-touch:is([data-m='heli'], [data-m='tank'], [data-m='buggy'], [data-m='moto'], [data-m='quad'], [data-m='apc'], [data-m='plane'], [data-m='nest'], [data-m='drop']) .b-ability { display: none }
+.nf-touch:is([data-m='moto'], [data-m='quad']) :is(.b-fire, .b-ads) { display: none }
+.nf-touch:is([data-m='apc'], [data-m='nest']) .b-ads { display: none }
+.nf-touch[data-m='nest'] :is(.b-jump, .b-sprint) { display: none }
+.nf-touch[data-m='plane'] .b-jump { display: none }
+.nf-ui .classes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; width: 100% }
+.nf-ui .classes button { padding: 7px 4px; background: rgba(246, 243, 234, .1); font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis }
+.nf-ui .classes button.s { background: var(--lime); color: var(--ink) }
+.nf-ui .grid small { font-size: 12px; font-weight: 500; color: var(--mut) }
+.nf-ui .grid.class button { min-height: 62px; justify-content: center; gap: 2px }
+@media (max-height: 480px) { .nf-ui .classes button { padding: 3px; font-size: 11px } .nf-ui .grid.class button { min-height: 48px } }
+
+.nf-ui .mode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: clamp(10px, 2.2vh, 22px) } .nf-ui .mode p { margin: 0; font-size: 14px; opacity: .75 }
+.nf-ui .end .why { margin: -4px 0 8px; font-size: clamp(16px, 2vw, 22px) }
+.nf-top em.x { opacity: .35 } .nf-top .fl.as em[data-f="C"], .nf-top .fl.as em[data-f="D"] { margin-left: 10px }
+.nf-ui .rank b, .nf-ui .rank span { white-space: nowrap }
+.nf.tall .nf-ui .info .seg button, .nf.tall .nf-ui .info .seg + .seg button { padding: 6px 10px; font-size: 13px; min-height: 0 }
+.nf.tall .nf-ui .info p:not(.cls):not(.need) { display: none }
+@media (max-height: 480px) { .nf-ui .info .seg { margin-top: 4px } .nf-ui .info .seg button { padding: 5px 9px; font-size: 12px; min-height: 0 } .nf-ui .info p:not(.cls):not(.need) { display: none } .nf-ui .info dl { display: none } }

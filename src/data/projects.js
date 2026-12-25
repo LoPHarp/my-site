@@ -1,5 +1,5 @@
 // Единый список проектов. Название и подпись карточки лежат в src/locales/<язык>/<slug>.json (card), названия категорий в site.json.
-export const categories = ['all', 'telegram', 'web', 'hardware', 'backend', 'security', 'automation']
+export const categories = ['all', 'telegram', 'web', 'games', 'hardware', 'backend', 'security', 'automation']
 
 export const projects = [
   {
@@ -55,6 +55,15 @@ export const projects = [
     stack: ['C++17', 'Qt 6', 'QML', 'libsodium', 'Argon2id', 'XChaCha20-Poly1305'],
     accent: '#2ee6d0',
     cover: 'ciphersort/teal-card',
+  },
+  {
+    slug: 'neon-front',
+    category: 'games',
+    year: '2026',
+    // У проекта своя страница: src/pages/NeonFront.jsx. Сама игра: src/neonfront, открывается по /neonfront/.
+    stack: ['JavaScript', 'Three.js', 'WebGL', 'GLSL', 'Web Audio', 'Vite'],
+    accent: '#c6ff3d',
+    cover: 'neonfront/card',
   },
   {
     slug: 'websocket-daemon',

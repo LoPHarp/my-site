@@ -12,6 +12,7 @@ import NexusGrid from './pages/NexusGrid.jsx'
 import WebSocketDaemon from './pages/WebSocketDaemon.jsx'
 import CipherSort from './pages/CipherSort.jsx'
 import EspAudit from './pages/EspAudit.jsx'
+import NeonFront from './pages/NeonFront.jsx'
 import City from './pages/City.jsx'
 import Services from './pages/Services.jsx'
 import Contacts from './pages/Contacts.jsx'
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/works/websocket-daemon" element={<WebSocketDaemon />} />
           <Route path="/works/ciphersort" element={<CipherSort />} />
           <Route path="/works/esp32-wifi-audit" element={<EspAudit />} />
+          <Route path="/works/neon-front" element={<NeonFront />} />
           <Route path="/works/:slug" element={<Project />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contacts" element={<Contacts />} />

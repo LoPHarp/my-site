@@ -1,0 +1,63 @@
+{
+  "card": {
+    "title": "NEON FRONT",
+    "short": "A 3D shooter right in the browser: big bot battles, vehicles and destruction."
+  },
+  "kicker": "Browser game",
+  "title": "NEON FRONT",
+  "lead": "A large battle in a made-up world that starts with one click, no installation. Two armies of bots, vehicles on land, water and in the air, buildings and landmarks you can bring down.",
+  "play": "Play",
+  "film": "Video: combat, vehicles and special gear",
+  "note": "The world is made up: no real armies, countries or blood. For now you play against bots only.",
+  "inside": {
+    "title": "Inside the game",
+    "alt": "Game screen",
+    "screens": {
+      "menu": {
+        "title": "Menu",
+        "text": "Pick a mode: assault, flag capture, waves or battle royale. A fight is already going on behind the menu."
+      },
+      "battle": {
+        "title": "Combat",
+        "text": "Assault: one team takes the points one by one, the other holds them."
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "text": "Tank, buggy, motorcycle, quad, APC, helicopter, plane and boats."
+      },
+      "armory": {
+        "title": "Armory",
+        "text": "Soldier classes with their own abilities, weapons, sights and finishes unlocked by playing."
+      }
+    }
+  },
+  "details": {
+    "title": "How it is made",
+    "list": [
+      {
+        "title": "All in the browser",
+        "text": "Three.js with custom shaders. No server needed: once loaded, the game runs on its own."
+      },
+      {
+        "title": "Graphics adapt",
+        "text": "The quality level is chosen for the device and drops if frames run short."
+      },
+      {
+        "title": "Bots really fight",
+        "text": "They capture points, drive vehicles, heal and follow your orders."
+      },
+      {
+        "title": "Sound from code",
+        "text": "Shots, engines and music are synthesized with Web Audio, with no audio files."
+      },
+      {
+        "title": "Keyboard and phone",
+        "text": "Keys can be rebound, and phones get their own on-screen controls."
+      },
+      {
+        "title": "Models",
+        "text": "Some come from free CC0 packs, the rest is built in code."
+      }
+    ]
+  }
+}

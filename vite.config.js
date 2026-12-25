@@ -6,4 +6,10 @@ import i18n from './i18n.plugin.js'
 export default defineConfig({
   base: '/my-site/',
   plugins: [react(), i18n()],
+  build: {
+    // Две страницы: сам сайт и игра NEON FRONT.
+    rolldownOptions: { input: { main: 'index.html', neonfront: 'neonfront/index.html' } },
+    // Модели игры лежат в коде, поэтому один кусок получается большим.
+    chunkSizeWarningLimit: 1800,
+  },
 })
