@@ -1,11 +1,15 @@
 {
-  "title": "Eight projects on one board",
+  "title": "Nine projects on one board",
   "lead": "This is a map of my work. Each district shows what a real program does. Scroll down and the camera takes off.",
   "open": "Open project",
   "route": "Board districts",
   "overview": "Whole board",
   "loading": "Powering up",
   "stations": {
+    "neon": {
+      "name": "NEON FRONT",
+      "text": "A 3D shooter right in the browser: tanks, helicopters and bots. The fight here never stops."
+    },
     "parser": {
       "name": "Telegram parser",
       "text": "Reads chats and keeps only the job requests. The rest burns up in the gates: in this example 17 messages out of 502 make it through."

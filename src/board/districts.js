@@ -1,4 +1,4 @@
-import { AdditiveBlending, Color, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, RGBAFormat, SRGBColorSpace, TextureLoader, Vector3, Vector4 } from 'three'
+import { AdditiveBlending, Color, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, SphereGeometry, RGBAFormat, SRGBColorSpace, TextureLoader, Vector3, Vector4 } from 'three'
 import { DISTRICTS, rad, toWorld } from './layout.js'
 import { Kit, M, shapes } from './kit.js'
 import { hullMaterial } from './materials.js'
@@ -863,7 +863,284 @@ function esp(ctx, d) {
   return B
 }
 
-const MAKERS = { parser, sender, novostroy, vault, nexus, cipher, daemon, esp }
+// ---------------------------------------------------------------- NEON FRONT: бой из игры в миниатюре
+const FOE = '#a86bff' // противник: фиолетовый, как техника на обложке игры
+function neon(ctx, d) {
+  const B = base(ctx, d), { labels } = ctx
+  const hull = B.hull(), k = B.kit()
+  platform(k)
+  const foe = { c: FOE, glow: 0.55 }, armor = { c: '#8a9a58', metal: 0.45, rough: 0.38 }, armorF = { c: '#73639c', metal: 0.45, rough: 0.38 }
+  // Поле боя: разметка, укрытия, ящики.
+  for (let i = -3; i <= 3; i++) { k.box(13.6, 0.012, 0.018, M.neonDim, { y: TOP, z: i * 1.9, bevel: 0 }); k.box(0.018, 0.012, 13.6, M.neonDim, { x: i * 1.9, y: TOP, bevel: 0 }) }
+  const wall = (x, z, ry, w = 2.2) => k.at(x, TOP, z, () => {
+    k.box(w, 0.75, 0.45, M.gun, { bevel: 0.14 }); k.box(w - 0.3, 0.06, 0.1, M.neonDim, { y: 0.75, bevel: 0 })
+    for (const s of [1, -1]) k.box(0.3, 0.3, 0.8, M.dark, { x: s * (w / 2 - 0.2), bevel: 0.08 })
+  }, { ry })
+  wall(-1.2, 4.9, 0.12); wall(2.9, 3.4, -0.5); wall(-5.4, -0.9, 1.35); wall(6.3, -2.6, 1.7, 1.8); wall(0.4, -1.9, 0, 1.8)
+  for (const [x, z, s, r] of [[5.6, 4.9, 1, 0.3], [6.4, 4.2, 0.7, -0.2], [-6.3, 5.2, 0.85, 0.5]]) k.at(x, TOP, z, () => { k.box(s, s, s, M.dark, { bevel: 0.08 }); k.box(s * 1.04, 0.07, 0.1, M.neonDim, { y: s * 0.55, z: s * 0.5, bevel: 0 }) }, { ry: r })
+  // Точка захвата с флагом.
+  k.ring(1.45, 1.62, 0.06, 40, M.neon, { x: 0.4, y: TOP, z: -3.4 }); k.cyl(0.35, 0.3, 14, M.steel, { x: 0.4, y: TOP, z: -3.4, bevel: 0.08 }); k.cyl(0.07, 4.2, 10, M.tin, { x: 0.4, y: TOP, z: -3.4 })
+  // Игровой экран на двух опорах.
+  const SY = 7.0, SZ = -6.4
+  for (const s of [1, -1]) { k.box(0.5, SY - 2.2 - TOP, 0.5, M.steel, { x: s * 4.4, y: TOP, z: SZ - 0.2, bevel: 0.1 }); k.box(1.4, 0.4, 1.4, M.gun, { x: s * 4.4, y: TOP, z: SZ - 0.2, bevel: 0.12 }) }
+  // Площадка снайпера на верхней кромке экрана.
+  const NX = 3.2, NY = SY + 2.75, NZ0 = SZ - 0.45
+  k.box(5.4, 0.18, 2.6, M.gun, { x: NX, y: NY - 0.04, z: NZ0 - 0.55, bevel: 0.06 }); k.box(5.4, 0.08, 0.09, foe, { x: NX, y: NY + 0.12, z: NZ0 + 0.74, bevel: 0 })
+  k.at(0, SY, SZ - 0.45, () => {
+    k.slab(shapes.round(12.4, 5.5, 0.55), 0.36, M.dark, { bevel: 0.08 })
+    k.frame(shapes.round(12.2, 5.3, 0.5), shapes.round(11.96, 5.06, 0.42), 0.08, M.neon, { z: 0.34 })
+  })
+  B.add(solid(k, hull))
+
+  // Экран: прицел, мини-карта, здоровье и патроны.
+  const hud = fxMaterial(ctx.U, {
+    blend: 1, transparent: false, depthWrite: true, uniforms: { uHit: { value: 9 } },
+    vertex: `varying vec2 vQ; varying vec3 vW; void main(){ vQ = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragment: /* glsl */ `varying vec2 vQ; varying vec3 vW; uniform float uHit;
+      float bx(vec2 p, vec2 c, vec2 h){ vec2 q = abs(p - c) - h; float s = max(q.x, q.y); float f = fwidth(s) + .001; return smoothstep(f, -f, s); }
+      void main(){
+        vec2 p = (vQ - .5) * vec2(11.8, 4.9);
+        vec3 lime = vec3(.57, 1., .047), foe = vec3(.4, .15, 1.);
+        vec3 c = vec3(.006, .009, .004) + lime * .012 * step(.5, fract(p.y * 6.));
+        float hz = -.55 + .35 * sin(p.x * .7 + 1.) * sin(p.x * 1.9);
+        c = mix(c, c + lime * .035, smoothstep(.02, -.02, p.y - hz)); c += lime * .25 * smoothstep(.03, 0., abs(p.y - hz));
+        vec2 m = p - vec2(4.35, .75); float mm = bx(p, vec2(4.35, .75), vec2(1.1, 1.1));
+        c = mix(c, vec3(.004, .012, .003), mm); c += lime * .3 * (mm - bx(p, vec2(4.35, .75), vec2(1.06, 1.06)));
+        for (int i = 0; i < 8; i++) { float a = float(i) * 2.4 + uTime * (.25 + .04 * float(i)); vec2 q = vec2(cos(a), sin(a * 1.3)) * (.35 + .08 * float(i)); c += (i < 4 ? lime : foe) * 1.6 * smoothstep(.09, .05, length(m - q)) * mm; }
+        vec2 aim = vec2(sin(uTime * .9) * 1.1, -.45 + sin(uTime * 1.7) * .25) * smoothstep(.2, 1.2, uHit);
+        vec2 r = p - aim; float l = length(r);
+        float cross = step(abs(r.x), .025) * step(.14, abs(r.y)) * step(abs(r.y), .5) + step(abs(r.y), .025) * step(.14, abs(r.x)) * step(abs(r.x), .5);
+        c += lime * (cross * 1.3 + smoothstep(.03, .0, abs(l - .62)) * .7);
+        float mark = step(abs(abs(r.x) - abs(r.y)), .035) * step(.18, l) * step(l, .55) * exp(-uHit * 3.);
+        c += vec3(1.) * mark * 2.;
+        for (int i = 0; i < 12; i++) { float x = -5.45 + float(i) * .2; c += lime * bx(p, vec2(x, -1.95), vec2(.07, .14)) * (i < 9 ? 1.1 : .12); }
+        for (int i = 0; i < 16; i++) { float x = 5.45 - float(i) * .12; c += vec3(1., .75, .35) * bx(p, vec2(x, -1.95), vec2(.035, .16)) * (float(i) < 16. - mod(floor(uTime * 3.), 14.) ? .9 : .1); }
+        gl_FragColor = finish(applyFog(c * powerAt(uOrigin.xz), vW), 1.);
+      }`,
+  })
+  const screen = new Mesh(new PlaneGeometry(11.8, 4.9), hud); screen.position.set(0, SY, SZ - 0.07); B.add(screen)
+  B.g.add(labels.mesh([
+    { r: labels.text('NEON FRONT', { weight: 700, size: 110 }), h: 1.05, at: [-1.15, SY + 1.55, SZ], ax: X, ay: Y, a: 1.9, ink: d.color },
+    { r: labels.text('+100', { weight: 700, size: 60 }), h: 0.5, at: [-4.7, SY + 0.2, SZ], ax: X, ay: Y, a: 1.2, ink: '#f4f4f8' },
+  ]))
+
+  // Танк: гусеницы, корпус, башня отдельно, чтобы наводилась.
+  const TS = 1.4, MS = 1.85
+  const tank = (ink, body) => {
+    const g = new Group(), h = B.kit(), t = B.kit()
+    for (const s of [1, -1]) {
+      h.box(3.3, 0.55, 0.6, M.black, { z: s * 0.85, y: 0.03, bevel: 0.24 })
+      for (let i = 0; i < 5; i++) h.cyl(0.22, 0.1, 10, M.gun, { x: -1.2 + i * 0.6, y: 0.3, z: s * 1.12, rx: Math.PI / 2 })
+      h.box(3.0, 0.07, 0.08, ink, { z: s * 1.16, y: 0.6, bevel: 0 })
+    }
+    h.box(3.1, 0.45, 1.5, body, { y: 0.45, bevel: 0.14 }); for (const s of [1, -1]) h.box(2.7, 0.05, 0.05, ink, { y: 0.9, z: s * 0.66, bevel: 0 }); h.box(0.06, 0.1, 1.0, ink, { x: 1.55, y: 0.6, bevel: 0 }); h.box(0.8, 0.12, 1.2, M.gun, { x: -1.0, y: 0.9, bevel: 0.03 })
+    t.cyl(0.78, 0.45, 8, body, { bevel: 0.12, smooth: false }); t.box(1.0, 0.36, 0.9, body, { x: -0.3, y: 0.05, bevel: 0.1 })
+    t.cyl(0.3, 0.14, 12, M.gun, { x: -0.15, y: 0.45, bevel: 0.04 }); t.ring(0.76, 0.82, 0.05, 8, ink, { y: 0.2 })
+    t.beam([0.6, 0.24, 0], [2.6, 0.24, 0], 0.2, M.tin); t.box(1.7, 0.04, 0.06, ink, { x: 1.55, y: 0.34, bevel: 0 }); t.box(0.36, 0.3, 0.3, ink, { x: 2.6, y: 0.09, bevel: 0.03 })
+    t.beam([-0.6, 0.4, 0.3], [-0.9, 1.5, 0.35], 0.03, M.steel)
+    g.add(solid(h, B.hull()))
+    const turret = solid(t, B.hull()); turret.position.y = 0.92; g.add(turret)
+    g.children.forEach((m) => B.add(m, g))
+    g.scale.setScalar(TS)
+    B.g.add(g)
+    return { g, turret }
+  }
+  const mine = tank(M.neon, armor), them = tank(foe, armorF)
+  const P1 = [-3.9, TOP, 1.3], P2 = [4.5, TOP, 0.2]
+  mine.g.position.set(...P1); mine.g.rotation.y = 0.2
+  them.g.position.set(...P2); them.g.rotation.y = Math.PI + 0.15
+
+  // Вертолёт: кружит над полем, винты крутятся.
+  const heli = new Group()
+  {
+    const h = B.kit(), r = B.kit(), t = B.kit()
+    h.box(1.7, 0.85, 0.85, armor, { y: -0.4, bevel: 0.3 }); h.box(0.6, 0.55, 0.7, M.glass, { x: 0.95, y: -0.28, bevel: 0.22 })
+    h.beam([-0.8, 0.1, 0], [-2.6, 0.25, 0], 0.2, armor); h.box(0.35, 0.7, 0.07, armor, { x: -2.55, y: 0.15, bevel: 0.02 })
+    for (const s of [1, -1]) { h.box(1.7, 0.07, 0.09, M.steel, { y: -0.82, z: s * 0.52, bevel: 0 }); for (const x of [-0.45, 0.45]) h.beam([x, -0.78, s * 0.52], [x, -0.35, s * 0.3], 0.07, M.steel); h.box(0.7, 0.18, 0.18, M.gun, { y: -0.3, z: s * 0.66, bevel: 0.06 }); h.box(1.3, 0.05, 0.03, M.neon, { y: 0.0, z: s * 0.43, bevel: 0 }) }
+    h.cyl(0.09, 0.3, 8, M.steel, { y: 0.45 })
+    h.box(0.3, 0.22, 0.26, M.gun, { x: 0.95, y: -0.62, bevel: 0.06 }); h.beam([1.0, -0.52, 0], [1.6, -0.55, 0], 0.09, M.tin)
+    for (const a of [0, Math.PI / 2]) r.at(0, 0, 0, () => r.box(4.6, 0.03, 0.16, M.tin, { bevel: 0 }), { ry: a })
+    r.cyl(0.16, 0.08, 10, M.neon)
+    t.box(0.8, 0.09, 0.03, M.tin, { y: -0.045, bevel: 0 }); t.box(0.09, 0.8, 0.03, M.tin, { y: -0.4, bevel: 0 })
+    const bodyM = solid(h, B.hull()); heli.add(bodyM); B.add(bodyM, heli)
+    const rotor = solid(r, B.hull()); rotor.position.y = 0.76; heli.add(rotor); B.add(rotor, heli)
+    const tail = solid(t, B.hull()); tail.position.set(-2.55, 0.5, 0.12); heli.add(tail); B.add(tail, heli)
+    heli.userData = { rotor, tail }
+  }
+  heli.scale.setScalar(1.35); B.g.add(heli)
+
+  // Бойцы на позициях: стоят, стреляют с колена и сидя.
+  const man = (ink, cloth, pose) => {
+    const q = B.kit(), drop = pose === 'sit' ? 0.46 : pose === 'knee' ? 0.3 : 0, hip = 0.62 - drop
+    const leg = (a, b, c) => { q.beam(a, b, 0.2, cloth); q.beam(b, c, 0.17, cloth); q.box(0.3, 0.13, 0.19, M.tin, { x: c[0] + 0.05, y: Math.max(0, c[1] - 0.07), z: c[2], bevel: 0.03 }); q.box(0.14, 0.14, 0.22, ink, { x: b[0], y: b[1] - 0.07, z: b[2], bevel: 0.03 }) }
+    if (pose === 'knee') { leg([0, hip, 0.13], [0.42, hip, 0.17], [0.42, 0.02, 0.17]); leg([0, hip, -0.13], [-0.08, 0.06, -0.16], [-0.55, 0.08, -0.16]) }
+    else if (pose === 'sit') for (const s of [1, -1]) leg([0, hip, s * 0.12], [0.42, 0.52, s * 0.18], [0.72, 0.04, s * 0.18])
+    else for (const s of [1, -1]) leg([0, hip, s * 0.12], [s * 0.1, 0.32, s * 0.15], [s * 0.22, 0.02, s * 0.17])
+    q.at(0, -drop, 0, () => {
+      q.box(0.34, 0.55, 0.46, cloth, { y: 0.6, bevel: 0.08 }); q.box(0.05, 0.3, 0.3, ink, { x: 0.18, y: 0.72, bevel: 0 })
+      q.lathe([[0, 1.18], [0.17, 1.24], [0.2, 1.38], [0.12, 1.52], [0, 1.55]], 10, cloth); q.ring(0.17, 0.22, 0.07, 14, ink, { y: 1.36 })
+      q.beam([0, 1.04, 0.24], [0.34, 0.9, 0.14], 0.11, cloth); q.beam([0.34, 0.9, 0.14], [0.56, 0.98, 0.08], 0.09, cloth)
+      q.beam([0, 1.04, -0.24], [0.2, 0.86, -0.1], 0.11, cloth); q.beam([0.2, 0.86, -0.1], [0.3, 0.96, 0.06], 0.09, cloth)
+      q.beam([0.16, 1.02, 0.08], [1.0, 1.02, 0.08], 0.1, M.tin); q.box(0.5, 0.03, 0.04, ink, { x: 0.6, y: 1.07, z: 0.08, bevel: 0 }); q.box(0.14, 0.18, 0.08, M.gun, { x: 0.5, y: 0.82, z: 0.08, bevel: 0 })
+    })
+    const m = solid(q, B.hull()); B.add(m); m.scale.setScalar(MS); m.userData.gun = [1.05, 1.02 - drop, 0.08]; return m
+  }
+  // [место, поза, свой, куда стреляет [x, z]]
+  const squad = [
+    [[-6.2, 5.6], 'stand', 1, [4.6, 3.3]], [[-2.4, 5.9], 'knee', 1, [6.9, 2.0]], [[-0.3, -0.6], 'sit', 1, [3.0, -4.0]], [[-6.0, -4.2], 'knee', 1, [3.0, -4.0]],
+    [[4.6, 3.3], 'knee', 0, [-2.4, 5.9]], [[6.9, 2.0], 'stand', 0, [-0.3, -0.6]], [[3.0, -4.0], 'sit', 0, [-6.0, -4.2]],
+  ].map(([at, pose, ally, tg], i) => {
+    const m = man(ally ? M.neon : foe, ally ? armor : armorF, pose), look = Math.atan2(-(tg[1] - at[1]), tg[0] - at[0])
+    m.position.set(at[0], TOP, at[1]); m.rotation.y = look; m.updateMatrix()
+    return { m, at, ally, tg, look, muzzle: new Vector3(...m.userData.gun).applyMatrix4(m.matrix).toArray(), ph: (i * 0.377) % 1 }
+  })
+
+  // Снайпер лежит наверху экрана.
+  const sniper = (() => {
+    const q = B.kit(), cloth = { c: '#b49be8', metal: 0.2, rough: 0.45 }
+    for (const s of [1, -1]) q.beam([-0.45, 0.14, s * 0.12], [-1.35, 0.1, s * 0.3], 0.19, M.dark)
+    q.box(0.85, 0.3, 0.5, cloth, { x: -0.1, y: 0.05, bevel: 0.1 }); q.box(0.9, 0.05, 0.1, foe, { x: -0.15, y: 0.34, z: 0.26, bevel: 0 }); q.box(0.9, 0.04, 0.05, foe, { x: -0.95, y: 0.22, z: 0.22, bevel: 0 }); q.box(1.2, 0.04, 0.04, foe, { x: 1.15, y: 0.4, z: 0.06, bevel: 0 }); q.box(0.4, 0.05, 0.3, foe, { x: -0.15, y: 0.36, bevel: 0 })
+    q.lathe([[0, 0.3], [0.17, 0.36], [0.2, 0.5], [0.12, 0.64], [0, 0.67]], 10, cloth); q.ring(0.17, 0.22, 0.07, 14, foe, { y: 0.48 })
+    for (const s of [1, -1]) q.beam([0.15, 0.25, s * 0.28], [0.55, 0.08, s * 0.16], 0.1, cloth)
+    q.beam([0.2, 0.34, 0.06], [1.75, 0.34, 0.06], 0.08, M.tin); q.box(0.45, 0.15, 0.13, M.gun, { x: 0.45, y: 0.26, z: 0.06, bevel: 0.03 })
+    q.beam([0.35, 0.52, 0.06], [0.85, 0.52, 0.06], 0.1, M.gun); q.box(0.04, 0.09, 0.09, { c: '#ff3d9a', glow: 1, kind: 'blink' }, { x: 0.88, y: 0.48, z: 0.06, bevel: 0 })
+    for (const s of [1, -1]) q.beam([1.35, 0.32, 0.06], [1.45, 0.02, 0.06 + s * 0.2], 0.04, M.steel)
+    const m = solid(q, B.hull()); B.add(m); m.scale.setScalar(2.1); m.position.set(NX + 0.5, NY + 0.12, NZ0 - 0.2)
+    const tg = [-6.0, TOP + 1.2, -4.2]
+    m.rotation.y = Math.atan2(-(tg[2] - m.position.z), tg[0] - m.position.x); m.updateMatrix()
+    return { tg, muzzle: new Vector3(1.8, 0.34, 0.06).applyMatrix4(m.matrix).toArray() }
+  })()
+
+  // Трассеры одним вызовом: [точка, длина] и [направление, чей].
+  const TR = 20, tr = B.kit()
+  tr.box(1, 0.11, 0.11, { c: '#ffffff', glow: 1, kind: 'accent' }, { y: -0.055, bevel: 0, open: false })
+  const shots = B.add(hullSwarm(ctx.U, tr.build(), { iA: [4, new Float32Array(TR * 4)], iB: [4, new Float32Array(TR * 4)] }, TR, /* glsl */ `
+    attribute vec4 iA, iB;
+    void animate(inout vec3 p, inout vec3 n, inout vec4 tint, inout float pw){
+      vec3 f = iB.xyz, r = normalize(cross(f, vec3(0., 1., 0.))), u = cross(r, f);
+      p = (f * p.x * iA.w + u * p.y + r * p.z) * step(.001, iA.w) + iA.xyz;
+      if (iB.w < .5) tint.rgb = vec3(.55, .2, 1.);
+      if (iB.w > 1.5) tint.rgb = vec3(1., .42, .06);
+      pw *= 1.8;
+    }`, { tint: d.color }))
+  const sa = shots.geometry.attributes.iA, sb = shots.geometry.attributes.iB; sa.setUsage(35048); sb.setUsage(35048)
+
+  // Взрыв: искры и осколки летят дугами, плюс вспышка и кольцо по полю.
+  const NS = 34, seeds = []
+  for (let i = 0; i < NS; i++) { const a = i * 2.39996, up = 0.35 + ((i * 7) % 11) / 11; seeds.push(Math.cos(a), up, Math.sin(a), 0.5 + ((i * 13) % 17) / 17) }
+  const uBoom = { value: 9 }
+  const sp = B.kit(); sp.box(0.3, 0.3, 0.3, { c: '#ffffff', glow: 1, kind: 'accent' }, { y: -0.08, bevel: 0, open: false })
+  const sparks = B.add(hullSwarm(ctx.U, sp.build(), { iA: [4, seeds] }, NS, /* glsl */ `
+    attribute vec4 iA; uniform float uBoom;
+    void animate(inout vec3 p, inout vec3 n, inout vec4 tint, inout float pw){
+      float a = uBoom; float live = step(a, 1.3) * max(0., 1. - a / 1.3);
+      vec3 c = vec3(${P2[0].toFixed(2)}, ${(P2[1] + 1).toFixed(2)}, ${P2[2].toFixed(2)}) + iA.xyz * iA.w * a * 6.; c.y = max(${TOP.toFixed(2)}, c.y - a * a * 5.);
+      p = p * live * (iA.w + .4) + c;
+      tint.rgb = mix(vec3(1., .55, .1), vec3(1., .12, .02), min(1., a));
+    }`, { tint: d.color, uniforms: { uBoom } }))
+  const flash = new Mesh(new SphereGeometry(1, 20, 12), fxMaterial(ctx.U, {
+    uniforms: { uBoom },
+    vertex: `varying vec3 vN, vW; uniform float uBoom; void main(){ float r = .5 + 3.6 * (1. - exp(-uBoom * 5.)); vec4 w = modelMatrix * vec4(position * r * step(uBoom, 1.), 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * position); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragment: `varying vec3 vN, vW; uniform float uBoom; void main(){ float f = abs(dot(normalize(cameraPosition - vW), normalize(vN))); vec3 c = mix(vec3(1., .85, .5), vec3(1., .2, .03), min(1., uBoom * 2.5)); gl_FragColor = finishAdd(c * pow(f, 1.6) * exp(-uBoom * 4.5) * 2.4 * fogFade(vW)); }`,
+  }))
+  flash.position.set(P2[0], P2[1] + 1, P2[2]); flash.renderOrder = 8; flash.frustumCulled = false; B.add(flash)
+
+  // Ракета вертолёта и взрыв там, куда она прилетела.
+  const rk = B.kit()
+  rk.cyl(0.13, 0.62, 10, M.tin, { x: 0.3, rz: Math.PI / 2 }); rk.cyl(0.13, 0.24, 10, foe, { x: 0.54, top: 0.02, rz: -Math.PI / 2 })
+  rk.box(0.18, 0.4, 0.03, M.neon, { x: -0.3, y: -0.2, bevel: 0 }); rk.box(0.18, 0.03, 0.4, M.neon, { x: -0.3, y: -0.015, bevel: 0 })
+  const rocket = solid(rk, B.hull()); B.add(rocket)
+  const uRB = { value: 9 }, rboom = new Group()
+  const rsparks = hullSwarm(ctx.U, sp.build(), { iA: [4, seeds] }, NS, `attribute vec4 iA; uniform float uRB;
+    void animate(inout vec3 p, inout vec3 n, inout vec4 tint, inout float pw){
+      float a = uRB, live = step(a, .9) * max(0., 1. - a / .9);
+      vec3 c = iA.xyz * iA.w * a * 4.5; c.y = max(0., c.y - a * a * 6.);
+      p = p * live * (iA.w * .7 + .2) + c;
+      tint.rgb = mix(vec3(1., .6, .12), vec3(1., .12, .02), min(1., a * 1.4));
+    }`, { tint: d.color, uniforms: { uRB } })
+  const rflash = new Mesh(new SphereGeometry(1, 16, 10), fxMaterial(ctx.U, {
+    uniforms: { uRB },
+    vertex: `varying vec3 vN, vW; uniform float uRB; void main(){ float r = .3 + 1.7 * (1. - exp(-uRB * 7.)); vec4 w = modelMatrix * vec4(position * r * step(uRB, .8), 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * position); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragment: `varying vec3 vN, vW; uniform float uRB; void main(){ float f = abs(dot(normalize(cameraPosition - vW), normalize(vN))); vec3 c = mix(vec3(1., .85, .5), vec3(1., .2, .03), min(1., uRB * 3.)); gl_FragColor = finishAdd(c * pow(f, 1.6) * exp(-uRB * 5.5) * 2.2 * fogFade(vW)); }`,
+  }))
+  rflash.renderOrder = 8; rflash.frustumCulled = false
+  rboom.add(rsparks); rboom.add(rflash); B.g.add(rboom); B.add(rsparks, rboom); B.add(rflash, rboom)
+
+  // Полотнище флага.
+  const fl = B.kit()
+  for (let i = 0; i < 6; i++) fl.box(0.3, 0.85, 0.04, { c: '#ffffff', glow: 0.35, kind: 'accent' }, { x: 0.15 + i * 0.3, y: -0.42, bevel: 0 })
+  const flag = hullSwarm(ctx.U, fl.build(), { iA: [1, [0]] }, 1, `attribute float iA; void animate(inout vec3 p, inout vec3 n, inout vec4 t, inout float w){ p.z += sin(p.x * 3.2 - uTime * 6.) * .16 * p.x; p.y += iA; }`, { tint: d.color })
+  flag.position.set(0.4, TOP + 3.75, -3.4); B.add(flag)
+
+  B.shade([[P1[0], P1[2], 3.4, 2.4, 0.2], [P2[0], P2[2], 3.4, 2.4, 0.15], [0.4, -3.4, 1.4, 1.4], [-4.4, SZ, 1.4, 1.4], [4.4, SZ, 1.4, 1.4], ...squad.map((q) => [q.at[0], q.at[1], 0.8, 0.8, 0, 0.7]), [-1.2, 4.9, 2.2, 0.5, 0.12, 0.8], [2.9, 3.4, 2.2, 0.5, -0.5, 0.8]])
+  nameplate(ctx, B, 'NEON FRONT')
+  B.lampAt(0, 6, 3)
+
+  const L = 7, FIRE = 2.2, HIT = 2.45
+  // Куда летят ракеты и пули вертолёта: свободные места на стороне противника.
+  const AIMS = [[1.7, TOP + 0.2, -2.6], [2.6, TOP + 0.2, 5.6], [6.6, TOP + 0.2, -4.6]], GUN = [[3.4, TOP + 1.2, -0.4], [4.6, TOP + 1.0, 3.3], [3.0, TOP + 0.9, -4.0]]
+  const v = new Vector3(), dir = new Vector3(), ax = new Vector3(1, 0, 0)
+  B.update = (t) => {
+    const c = t % L, since = c - HIT
+    let n = 0
+    const shot = (from, to, f, len, ally) => {
+      if (f < 0 || f > 1 || n >= TR) return
+      const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2], l = Math.hypot(dx, dy, dz) || 1
+      const s = Math.min(len, f * l, (1 - f) * l + 0.2), at = f * l - s / 2
+      sa.setXYZW(n, from[0] + (dx / l) * at, from[1] + (dy / l) * at, from[2] + (dz / l) * at, s)
+      sb.setXYZW(n++, dx / l, dy / l, dz / l, ally)
+    }
+    // Свой танк наводит башню и бьёт; чужой подбит, потом приезжает новый.
+    const yaw = Math.atan2(-(P2[2] - P1[2]), P2[0] - P1[0]) - mine.g.rotation.y
+    mine.turret.rotation.y = c < 4.6 ? -0.7 + (yaw + 0.7) * ease(seg(c, 0.5, 1.8)) : yaw - (yaw + 0.7) * ease(seg(c, 4.6, 6.6))
+    const kick = c > FIRE ? Math.exp(-(c - FIRE) * 7) : 0
+    mine.turret.position.x = -Math.cos(mine.turret.rotation.y) * kick * 0.3; mine.turret.position.z = Math.sin(mine.turret.rotation.y) * kick * 0.3
+    const muzzle = [P1[0] + Math.cos(mine.g.rotation.y + yaw) * 2.8 * TS, TOP + 1.16 * TS, P1[2] - Math.sin(mine.g.rotation.y + yaw) * 2.8 * TS]
+    shot(muzzle, [P2[0], TOP + 1.1 * TS, P2[2]], (c - FIRE) / (HIT - FIRE), 1.8, 1)
+    const dead = since > 0 && c < 4.7, back = ease(seg(c, 4.7, 6.2))
+    them.g.position.x = P2[0] + (c >= 4.7 ? (1 - back) * 2.2 : 0)
+    them.g.scale.setScalar(TS * (c >= 4.7 ? Math.max(0.01, ease(seg(c, 4.7, 5.3))) : 1))
+    them.turret.position.y = 0.92 + (dead ? Math.max(0, since * 5 - since * since * 6) : 0)
+    them.turret.rotation.z = dead ? Math.min(0.6, since * 2) : 0
+    them.turret.rotation.y = dead ? since * 1.4 : Math.sin(t * 0.6) * 0.25
+    uBoom.value = since >= 0 ? since : 9
+    hud.uniforms.uHit.value = since >= 0 ? since : 9
+    // Вертолёт висит слева носом к противнику: пулемёт под носом и ракеты с подвесов по очереди.
+    heli.position.set(-5.3 + Math.sin(t * 0.7) * 0.15, 5.7 + Math.sin(t * 1.3) * 0.18, -1.6)
+    heli.rotation.set(Math.sin(t * 0.9) * 0.04, -0.12, -0.16, 'YXZ'); heli.updateMatrix()
+    heli.userData.rotor.rotation.y = t * 17; heli.userData.tail.rotation.z = t * 23
+    const on = (x, y, z) => v.set(x, y, z).applyMatrix4(heli.matrix).toArray()
+    const P = 1.5, k = Math.floor(t / P), ph = t - k * P, FLY = 0.55
+    const pod = on(0.45, -0.21, k % 2 ? 0.66 : -0.66), aim = AIMS[k % AIMS.length]
+    const f = ph / FLY, flying = f < 1
+    rocket.visible = flying
+    if (flying) {
+      dir.set(aim[0] - pod[0], aim[1] - pod[1], aim[2] - pod[2]).normalize()
+      rocket.quaternion.setFromUnitVectors(ax, dir)
+      rocket.position.set(pod[0] + (aim[0] - pod[0]) * f, pod[1] + (aim[1] - pod[1]) * f, pod[2] + (aim[2] - pod[2]) * f)
+      const l = Math.hypot(aim[0] - pod[0], aim[1] - pod[1], aim[2] - pod[2]), tail = Math.min(2.2, f * l)
+      if (tail > 0.05) { const at = f * l - 0.4 - tail / 2; sa.setXYZW(n, pod[0] + dir.x * at, pod[1] + dir.y * at, pod[2] + dir.z * at, tail); sb.setXYZW(n++, dir.x, dir.y, dir.z, 2) }
+    }
+    uRB.value = flying ? 9 : ph - FLY
+    rboom.position.set(aim[0], aim[1], aim[2])
+    if ((t * 0.6) % 1 < 0.55) { const gun = on(1.6, -0.55, 0), g = GUN[Math.floor(t * 0.6) % GUN.length]; for (let i = 0; i < 3; i++) shot(gun, g, (t * 2.8 + i / 3) % 1, 1.0, 1) }
+    // Бойцы стоят на местах и бьют очередями.
+    squad.forEach((s, i) => {
+      const fire = (t * 0.42 + s.ph) % 1 < 0.5, f2 = (t * 2.4 + i * 0.37) % 1
+      const back = fire ? Math.max(0, 1 - f2 * 5) * 0.07 : 0
+      s.m.position.set(s.at[0] - Math.cos(s.look) * back, TOP, s.at[1] + Math.sin(s.look) * back)
+      if (fire) shot(s.muzzle, [s.tg[0], TOP + 1.3, s.tg[1]], f2, 0.9, s.ally)
+    })
+    // Снайпер: редкий одиночный выстрел длинной вспышкой.
+    shot(sniper.muzzle, sniper.tg, ((t + 1.1) % 2.8) / 0.22, 6, 0)
+    while (n < TR) sa.setXYZW(n++, 0, 0, 0, 0)
+    sa.needsUpdate = sb.needsUpdate = true
+    B.lamp(1.1 + (since >= 0 ? Math.exp(-since * 4) * 2.2 : 0) + kick)
+  }
+  return B
+}
+
+const MAKERS = { parser, sender, novostroy, vault, nexus, cipher, neon, daemon, esp }
 
 export function* buildDistricts(ctx) {
   for (const d of DISTRICTS) {

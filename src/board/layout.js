@@ -11,6 +11,7 @@ export const DISTRICTS = [
   { id: 'nexus', slug: 'nexus-grid', color: '#1fd6f5', pos: [36, -27], yaw: 135, half: 8 },
   { id: 'esp', slug: 'esp32-wifi-audit', color: '#ff4a5e', pos: [58, -36], yaw: 122, half: 8 },
   { id: 'cipher', slug: 'ciphersort', color: '#2ee6d0', pos: [56, 0], yaw: 90, half: 8 },
+  { id: 'neon', slug: 'neon-front', color: '#c6ff3d', pos: [58, 36], yaw: 58, half: 8 },
   { id: 'daemon', slug: 'websocket-daemon', color: '#4f82ff', pos: [36, 27], yaw: 45, half: 8 },
 ]
 export const SLOT = { id: 'slot', color: '#c6ff3d', pos: [0, 36], yaw: 0, half: 8 }
@@ -25,6 +26,7 @@ export const BUSES = {
   nexus: [[8, -5], [14, -5], [30.2, -21.2]],
   esp: [[8, -3], [22, -3], [29, -10], [44, -10], [51, -17], [51, -31]],
   cipher: [[8, 0], [20, 0], [25, 5], [36, 5], [41, 0], [47.6, 0]],
+  neon: [[8, 3], [16, 3], [23, 10], [44, 10], [51, 17], [51, 31]],
   daemon: [[8, 5], [14, 5], [30.2, 21.2]],
   slot: [[0, 8], [0, 27.6]],
 }
@@ -46,6 +48,7 @@ const SHOTS = {
   nexus: { pos: [7, 7.8, 21], tgt: [0, 4.6, 0], fov: 38, tall: { pos: [9, 11, 34], tgt: [0.4, 4, 0], fov: 46 } },
   cipher: { pos: [-6.5, 8.6, 24.5], tgt: [0.2, 5.6, 0], fov: 39, tall: { pos: [-7, 10, 37], tgt: [0, 5.2, 0], fov: 46 } },
   daemon: { pos: [-8.5, 10.5, 22.5], tgt: [0.9, 4, 0], fov: 38, tall: { pos: [-9, 13, 32], tgt: [0, 3.4, 0], fov: 46 } },
+  neon: { pos: [-5.5, 11, 21.5], tgt: [0.3, 4.3, -0.6], fov: 39, tall: { pos: [-7, 15, 33], tgt: [0, 5.2, 0], fov: 49 } },
   esp: { pos: [7.5, 13, 22.5], tgt: [0.6, 4.9, 0], fov: 39, tall: { pos: [10, 14, 33], tgt: [0.4, 4, 0], fov: 46 } },
 }
 
@@ -58,11 +61,12 @@ const VIA = [
   { pos: [22, 5.4, -48], tgt: [22, 5, -32] },
   { pos: [42, 10, -52], tgt: [52, 4.5, -36] },
   { pos: [73, 8, -22], tgt: [58, 4.5, -18] },
-  { pos: [60, 5.2, 24], tgt: [48, 4, 12] },
+  { pos: [73, 8, 22], tgt: [58, 4.5, 18] },
+  { pos: [42, 10, 52], tgt: [52, 4.5, 36] },
   { pos: [22, 12, 52], tgt: [12, 3, 26] },
 ]
 
-const HERO = { pos: [60, 76, 118], tgt: [12, 0, -3], fov: 40, tall: { pos: [-60, 78, 78], tgt: [4, 0, 2], fov: 53 } }
+const HERO = { pos: [63, 81, 127], tgt: [14, 0, -1], fov: 40, tall: { pos: [-60, 78, 78], tgt: [4, 0, 2], fov: 53 } }
 const FINAL = { pos: [-10, 21, 66], tgt: [0.5, 3, 33], fov: 40, tall: { pos: [-5, 26, 74], tgt: [1.6, 2, 24], fov: 46 } }
 export const INTRO = { pos: [9.5, 7.6, 15.5], tgt: [0.4, 2.1, 0], fov: 36 }
 
