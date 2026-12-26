@@ -6,31 +6,31 @@ export const CORE = { half: 8 }
 export const DISTRICTS = [
   { id: 'parser', slug: 'telegram-parser', color: '#e09a4a', pos: [-36, 27], yaw: -45, half: 8 },
   { id: 'sender', slug: 'telegram-sender', color: '#8f74ff', pos: [-56, 0], yaw: -90, half: 8 },
-  { id: 'novostroy', slug: 'novostroy', color: '#ffcf92', pos: [-36, -27], yaw: -135, half: 8 },
+  { id: 'novostroy', slug: 'novostroy', color: '#ffcf92', pos: [-58, -36], yaw: -140, half: 8 },
+  { id: 'workspace', slug: 'workspace-manager', color: '#ff4d8f', pos: [-36, -27], yaw: -135, half: 8 },
   { id: 'vault', slug: 'password-vault', color: '#37ff80', pos: [0, -37], yaw: 180, half: 8 },
   { id: 'nexus', slug: 'nexus-grid', color: '#1fd6f5', pos: [36, -27], yaw: 135, half: 8 },
   { id: 'esp', slug: 'esp32-wifi-audit', color: '#ff4a5e', pos: [58, -36], yaw: 122, half: 8 },
   { id: 'cipher', slug: 'ciphersort', color: '#2ee6d0', pos: [56, 0], yaw: 90, half: 8 },
   { id: 'neon', slug: 'neon-front', color: '#c6ff3d', pos: [58, 36], yaw: 58, half: 8 },
   { id: 'daemon', slug: 'websocket-daemon', color: '#4f82ff', pos: [36, 27], yaw: 45, half: 8 },
-  { id: 'workspace', slug: 'workspace-manager', color: '#ff4d8f', pos: [0, 36], yaw: 0, half: 8 },
 ]
-export const SLOT = { id: 'slot', color: '#c6ff3d', pos: [-58, 36], yaw: -58, half: 8 }
+export const SLOT = { id: 'slot', color: '#c6ff3d', pos: [0, 36], yaw: 0, half: 8 }
 export const LIME = '#c6ff3d'
 
 // Осевые линии шин от процессора к районам: только прямые и 45°, как на настоящих платах.
 export const BUSES = {
   parser: [[-8, 5], [-14, 5], [-30.2, 21.2]],
-  sender: [[-8, 0], [-20, 0], [-25, -5], [-36, -5], [-41, 0], [-47.6, 0]],
-  novostroy: [[-8, -5], [-14, -5], [-30.2, -21.2]],
+  sender: [[-8, 0], [-20, 0], [-25, 5], [-36, 5], [-41, 0], [-47.6, 0]],
+  novostroy: [[-8, -3], [-22, -3], [-29, -10], [-44, -10], [-51, -17], [-51, -31]],
   vault: [[0, -8], [0, -13], [-4, -17], [-4, -22], [0, -26], [0, -28.6]],
   nexus: [[8, -5], [14, -5], [30.2, -21.2]],
   esp: [[8, -3], [22, -3], [29, -10], [44, -10], [51, -17], [51, -31]],
   cipher: [[8, 0], [20, 0], [25, 5], [36, 5], [41, 0], [47.6, 0]],
   neon: [[8, 3], [16, 3], [23, 10], [44, 10], [51, 17], [51, 31]],
   daemon: [[8, 5], [14, 5], [30.2, 21.2]],
-  workspace: [[0, 8], [0, 27.6]],
-  slot: [[-8, 3], [-16, 3], [-23, 10], [-44, 10], [-51, 17], [-51, 31]],
+  workspace: [[-8, -5], [-14, -5], [-30.2, -21.2]],
+  slot: [[0, 8], [0, 27.6]],
 }
 
 export const rad = (d) => (d * Math.PI) / 180
@@ -59,7 +59,8 @@ const SHOTS = {
 const VIA = [
   { pos: [-30, 13, 56], tgt: [-22, 2, 14] }, // спуск от общего вида к парсеру
   { pos: [-60, 5.2, 24], tgt: [-46, 4, 8] },
-  { pos: [-62, 5.6, -22], tgt: [-46, 5, -16] },
+  { pos: [-73, 8, -22], tgt: [-58, 4.5, -18] },
+  { pos: [-42, 10, -52], tgt: [-52, 4.5, -36] },
   { pos: [-22, 5.4, -48], tgt: [-14, 4.5, -34] },
   { pos: [22, 5.4, -48], tgt: [22, 5, -32] },
   { pos: [42, 10, -52], tgt: [52, 4.5, -36] },
@@ -67,7 +68,6 @@ const VIA = [
   { pos: [73, 8, 22], tgt: [58, 4.5, 18] },
   { pos: [42, 10, 52], tgt: [52, 4.5, 36] },
   { pos: [22, 12, 52], tgt: [12, 3, 26] },
-  { pos: [-26, 13, 62], tgt: [-30, 2, 32] }, // от Workspace Manager к свободному месту
 ]
 
 const HERO = { pos: [63, 81, 127], tgt: [14, 0, -1], fov: 40, tall: { pos: [-60, 78, 78], tgt: [4, 0, 2], fov: 53 } }
