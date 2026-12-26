@@ -4,7 +4,8 @@ import { media } from '../lib/i18n.js'
 
 // Живая обложка карточки проекта: `${base}-poster.webp`, `${base}-idle.mp4` (спокойный фон) и `${base}-play.mp4` (при наведении).
 // На телефоне наведения нет, поэтому там сразу играет второй ролик, и только пока карточка на экране.
-export default function CardCover({ base }) {
+// calm: на телефоне оставить спокойный фон вместо второго ролика.
+export default function CardCover({ base, calm }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -13,7 +14,7 @@ export default function CardCover({ base }) {
     const card = box.closest('.card')
     const [idle, play] = box.querySelectorAll('video')
     const hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    const main = hover ? idle : play
+    const main = hover || calm ? idle : play
     let visible = false
     let active = false
 
@@ -25,7 +26,7 @@ export default function CardCover({ base }) {
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
       if (!visible) { idle.pause(); play.pause(); return }
-      load(main, hover ? 'idle' : 'play')
+      load(main, main === idle ? 'idle' : 'play')
       if (hover) { play.preload = 'auto'; load(play, 'play') }
       run(active ? play : main)
     }, { threshold: 0.2 })
@@ -59,7 +60,7 @@ export default function CardCover({ base }) {
       card.removeEventListener('mouseleave', leave)
       play.removeEventListener('transitionend', faded)
     }
-  }, [base])
+  }, [base, calm])
 
   return (
     <span ref={ref} className="card__cover" aria-hidden="true">

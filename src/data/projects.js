@@ -73,6 +73,7 @@ export const projects = [
     stack: ['JavaScript', 'Three.js', 'WebGL', 'GLSL', 'Web Audio', 'Vite'],
     accent: '#c6ff3d',
     cover: 'neonfront/card',
+    coverCalm: true, // на телефоне нарисованная сцена, а не ролик при наведении
   },
   {
     slug: 'websocket-daemon',

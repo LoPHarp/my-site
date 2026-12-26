@@ -29,7 +29,7 @@ export default function ProjectCard({ project, index }) {
   return (
     <div className="card-wrap" data-reveal>
       <TLink ref={ref} to={`/works/${project.slug}`} className={project.cover ? 'card card--cover' : 'card'} data-cursor="link" style={{ '--accent': project.accent }}>
-        {project.cover && <CardCover base={import.meta.env.BASE_URL + project.cover} />}
+        {project.cover && <CardCover base={import.meta.env.BASE_URL + project.cover} calm={project.coverCalm} />}
         <span className="card__num">{String(index + 1).padStart(2, '0')}</span>
         {!project.cover && <span className="card__glow" />}
         <span className="card__body">
