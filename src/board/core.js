@@ -2,7 +2,7 @@ import { CylinderGeometry, Group, Mesh, PlaneGeometry, Vector3 } from 'three'
 import { Kit, M, shapes } from './kit.js'
 import { beamMaterial, hullMaterial } from './materials.js'
 import { fxMaterial, hullSwarm } from './fx.js'
-import { LIME, SLOT } from './layout.js'
+import { LIME, SLOT, rad } from './layout.js'
 
 const X = [1, 0, 0], NZ = [0, 0, -1]
 
@@ -129,6 +129,7 @@ export function solid(kit, mat) {
 export function buildSlot({ U, labels, quality, text }) {
   const g = new Group()
   g.position.set(SLOT.pos[0], 0, SLOT.pos[1])
+  g.rotation.y = rad(SLOT.yaw)
   const hull = hullMaterial(U, { tint: SLOT.color })
   hull.uniforms.uOrigin.value.set(SLOT.pos[0], 0, SLOT.pos[1])
   hull.uniforms.uLamp.value.set(SLOT.pos[0], 4, SLOT.pos[1], 0.5)

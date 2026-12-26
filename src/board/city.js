@@ -1,5 +1,5 @@
 import { CanvasTexture, Color, InstancedBufferAttribute, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Matrix4, Quaternion, Vector3 } from 'three'
-import { BOARD, CORE, DISTRICTS, LIME, SLOT, flight, sample } from './layout.js'
+import { BOARD, CORE, DISTRICTS, LIME, SLOT, flight, sample, toWorld } from './layout.js'
 import { Kit, M } from './kit.js'
 import { hullMaterial } from './materials.js'
 
@@ -21,6 +21,9 @@ export function reserve(occ) {
   occ.rect(0, 0, CORE.half * 2 + 5, CORE.half * 2 + 5, 2)
   for (const d of DISTRICTS) occ.disc(d.pos[0], d.pos[1], 11.5, 2)
   occ.rect(SLOT.pos[0], SLOT.pos[1] + 2, 22, 24, 2)
+  // Подпись свободного места повёрнута вместе с ним: под неё тоже ничего не ставим.
+  const [lx, , lz] = toWorld(SLOT, [0, 0, 9.6])
+  occ.disc(lx, lz, 8.5, 2)
   // Края платы и крепёжные отверстия.
   const { w, d } = BOARD
   for (const s of [-1, 1]) { occ.rect(0, s * (d / 2 - 1), w, 3, 2); occ.rect(s * (w / 2 - 1), 0, 3, d, 2) }

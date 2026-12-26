@@ -4,7 +4,7 @@ import { decalMaterial } from './materials.js'
 // Все надписи сцены рисуются в одну картинку и ложатся на детали одним вызовом на район.
 const FONT = '"Unbounded Variable", "Greek Display", system-ui, sans-serif'
 
-const W = 2048, H = 1536
+const W = 2048, H = 2048
 
 export class Labels {
   constructor(U, aniso) {

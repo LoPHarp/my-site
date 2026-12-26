@@ -58,7 +58,7 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
   scene.add(slot.group)
   onProgress(0.45); await nextFrame()
   const districts = []
-  for (const B of buildDistricts({ U, labels, quality: q, rnd, trash })) { scene.add(B.g); districts.push(B); onProgress(0.45 + districts.length * 0.06); await nextFrame() }
+  for (const B of buildDistricts({ U, labels, quality: q, rnd, trash })) { scene.add(B.g); districts.push(B); onProgress(0.45 + (districts.length / DISTRICTS.length) * 0.45); await nextFrame() }
   const dust = buildDust(); scene.add(dust)
   const halos = buildHalos(); scene.add(halos)
   const traffic = buildTraffic(U, random(77), TIERS.high.traffic)

@@ -1,11 +1,15 @@
 {
-  "title": "Nine projects on one board",
+  "title": "Ten projects on one board",
   "lead": "This is a map of my work. Each district shows what a real program does. Scroll down and the camera takes off.",
   "open": "Open project",
   "route": "Board districts",
   "overview": "Whole board",
   "loading": "Powering up",
   "stations": {
+    "workspace": {
+      "name": "Workspace Manager",
+      "text": "Sixteen tools in one window. One keystroke switches the profile: coding, study or gaming, and the computer rearranges itself."
+    },
     "neon": {
       "name": "NEON FRONT",
       "text": "A 3D shooter right in the browser: tanks, helicopters and bots. The fight here never stops."

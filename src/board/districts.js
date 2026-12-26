@@ -1140,7 +1140,151 @@ function neon(ctx, d) {
   return B
 }
 
-const MAKERS = { parser, sender, novostroy, vault, nexus, cipher, neon, daemon, esp }
+// ---------------------------------------------------------------- Workspace Manager: пульт из 16 модулей и три профиля
+// Цвет и фигура ядра меняются вместе с профилем, как в самой программе.
+const PROFILES = [
+  { color: '#ff4d8f', shape: 'ico' },
+  { color: '#7d7bff', shape: 'dod' },
+  { color: '#ffb84a', shape: 'oct' },
+]
+const norm = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l) }
+function solidShape(name) {
+  const P = 1.618034, V = []
+  const perm = (a, b, c) => [[a, b, c], [c, a, b], [b, c, a]]
+  for (const a of [1, -1]) for (const b of [1, -1]) {
+    if (name === 'ico') V.push(...perm(0, a, b * P))
+    if (name === 'dod') { V.push(...perm(0, a / P, b * P)); for (const c of [1, -1]) V.push([a, b, c]) }
+  }
+  if (name === 'oct') for (const i of [0, 1, 2]) for (const s of [1, -1]) V.push([0, 1, 2].map((k) => (k === i ? s : 0)))
+  const list = [...new Map(V.map((v) => [v.join(), norm(v)])).values()]
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+  let min = 9
+  list.forEach((a, i) => list.slice(i + 1).forEach((b) => { min = Math.min(min, dist(a, b)) }))
+  const E = []
+  list.forEach((a, i) => list.slice(i + 1).forEach((b) => { if (dist(a, b) < min * 1.01) E.push([a, b]) }))
+  return { V: list, E }
+}
+
+// Значки модулей, по порядку как на главном экране программы.
+const WS_ICONS = [
+  (x) => { x.arc(48, 36, 15, 0, 7); x.moveTo(20, 76); x.bezierCurveTo(24, 50, 72, 50, 76, 76) }, // профили
+  (x) => { x.arc(48, 52, 28, Math.PI, 0); x.rect(17, 50, 14, 26); x.rect(65, 50, 14, 26) }, // звук
+  (x) => { x.roundRect(16, 28, 64, 42, 18); x.moveTo(36, 48); x.lineTo(36, 50); x.moveTo(60, 48); x.lineTo(60, 50) }, // Discord
+  (x) => { x.moveTo(20, 76); x.lineTo(24, 60); x.lineTo(64, 20); x.lineTo(76, 32); x.lineTo(36, 72); x.closePath() }, // блокнот
+  (x) => { for (const y of [28, 48, 68]) { x.moveTo(18, y); x.lineTo(48, y - 12); x.lineTo(78, y); if (y === 28) { x.lineTo(48, y + 12); x.closePath() } } }, // сборщик кода
+  (x) => { x.roundRect(24, 24, 48, 58, 6); x.roundRect(36, 14, 24, 16, 4) }, // буфер
+  (x) => { x.moveTo(34, 26); x.lineTo(12, 48); x.lineTo(34, 70); x.moveTo(62, 26); x.lineTo(84, 48); x.lineTo(62, 70); x.moveTo(54, 18); x.lineTo(42, 78) }, // код
+  (x) => { x.roundRect(22, 14, 52, 68, 8); x.rect(34, 26, 28, 12); for (const cx of [36, 48, 60]) for (const cy of [54, 68]) { x.moveTo(cx, cy); x.lineTo(cx, cy + 1) } }, // расчёт
+  (x) => { x.arc(28, 24, 9, 0, 7); x.moveTo(37, 72); x.arc(28, 72, 9, 0, 7); x.moveTo(77, 34); x.arc(68, 34, 9, 0, 7); x.moveTo(28, 33); x.lineTo(28, 63); x.moveTo(68, 43); x.quadraticCurveTo(66, 62, 35, 68) }, // страховка Git
+  (x) => { x.moveTo(48, 14); x.lineTo(48, 58); x.moveTo(30, 42); x.lineTo(48, 60); x.lineTo(66, 42); x.moveTo(18, 64); x.lineTo(18, 80); x.lineTo(78, 80); x.lineTo(78, 64) }, // загрузки
+  (x) => { x.roundRect(14, 24, 68, 52, 10); x.moveTo(14, 50); x.lineTo(32, 50); x.lineTo(40, 62); x.lineTo(56, 62); x.lineTo(64, 50); x.lineTo(82, 50) }, // карман
+  (x) => { for (const [y, w] of [[26, 58], [48, 42], [70, 26]]) { x.moveTo(20, y); x.lineTo(20 + w, y) } }, // CipherSort
+  (x) => { for (const [a, b] of [[16, 16], [80, 16], [80, 80], [16, 80]]) { const sx = a < 48 ? 18 : -18, sy = b < 48 ? 18 : -18; x.moveTo(a + sx, b); x.lineTo(a, b); x.lineTo(a, b + sy) } x.moveTo(32, 40); x.lineTo(64, 40); x.moveTo(32, 56); x.lineTo(56, 56) }, // текст с экрана
+  (x) => { x.arc(48, 48, 28, -0.3, 2.6); x.moveTo(21, 40); x.arc(48, 48, 28, 3.45, 5.5); x.moveTo(74, 24); x.lineTo(75, 40); x.lineTo(60, 38) }, // обновления
+  (x) => { const n = [[20, 28], [20, 68], [48, 18], [48, 48], [48, 78], [78, 48]]; for (const [a, b] of [[0, 2], [0, 3], [1, 3], [1, 4], [2, 5], [3, 5], [4, 5]]) { x.moveTo(...n[a]); x.lineTo(...n[b]) } for (const [a, b] of n) { x.moveTo(a + 6, b); x.arc(a, b, 6, 0, 7) } }, // нейросеть
+  (x) => { x.rect(30, 30, 36, 36); for (const t of [40, 56]) { x.moveTo(t, 30); x.lineTo(t, 14); x.moveTo(t, 66); x.lineTo(t, 82); x.moveTo(30, t); x.lineTo(14, t); x.moveTo(66, t); x.lineTo(82, t) } }, // диагностика
+]
+
+function workspace(ctx, d) {
+  const B = base(ctx, d), { labels } = ctx
+  const hull = B.hull(), k = B.kit()
+  platform(k)
+  const CY = 6.1, CZ = -1.2, TW = 2.9, TH = 0.98
+  // Плитки модулей: по восемь слева и справа, чуть развёрнуты к ядру.
+  const tiles = Array.from({ length: 16 }, (_, i) => {
+    const s = i < 8 ? -1 : 1, row = i % 8
+    return { s, x: s * (5.6 - Math.sin((row / 7) * Math.PI) * 0.25), y: 10.3 - row * 1.14, z: -1.5, ry: -s * 0.3 }
+  })
+  for (const s of [1, -1]) {
+    k.box(2.6, 0.4, 1.8, M.gun, { x: s * 5.6, y: TOP, z: -2.0, bevel: 0.12 })
+    k.box(0.34, 9.6, 0.34, M.steel, { x: s * 5.6, y: TOP + 0.4, z: -2.15, bevel: 0.06 })
+  }
+  tiles.forEach((t) => k.at(t.x, t.y, t.z, () => {
+    k.slab(shapes.round(TW, TH, 0.2), 0.16, M.dark, { bevel: 0.04 })
+    k.frame(shapes.round(TW - 0.05, TH - 0.05, 0.19), shapes.round(TW - 0.13, TH - 0.13, 0.15), 0.03, M.neonDim, { z: 0.16 })
+    k.box(1.25, 0.09, 0.02, M.tin, { x: 0.02, y: 0.08, z: 0.17, bevel: 0 }); k.box(0.85, 0.06, 0.02, M.gun, { x: -0.18, y: -0.2, z: 0.17, bevel: 0 })
+  }, { ry: t.ry }))
+  // Постамент и проектор под ядром.
+  k.cyl(2.5, 0.4, 40, M.gun, { y: TOP, z: CZ, bevel: 0.14 }); k.ring(1.7, 1.95, 0.1, 48, M.neon, { y: TOP + 0.4, z: CZ }); k.cyl(1.2, 0.55, 8, M.brushed, { y: TOP + 0.4, z: CZ, top: 0.75, bevel: 0.1, smooth: false })
+  // Три клавиши профилей, перед ними Ctrl и Alt.
+  const KX = [-2.7, 0, 2.7], KZ = 4.0
+  KX.forEach((x) => k.box(2.3, 0.3, 2.3, M.gun, { x, y: TOP, z: KZ, bevel: 0.1 }))
+  B.add(solid(k, hull))
+  const onTile = (t, x, y, z = 0.19) => { const c = Math.cos(t.ry), s = Math.sin(t.ry); return [t.x + x * c + z * s, t.y + y, t.z - x * s + z * c] }
+  B.g.add(labels.mesh(tiles.map((t, i) => ({
+    r: labels.draw(`ws${i}`, 96, 96, (x) => { x.strokeStyle = '#fff'; x.lineWidth = 7; x.lineCap = x.lineJoin = 'round'; x.beginPath(); WS_ICONS[i](x); x.stroke() }),
+    h: 0.66, at: onTile(t, -1.03, 0), ax: [Math.cos(t.ry), 0, -Math.sin(t.ry)], ay: Y, a: 1.15, ink: '#f4f4f8',
+  }))))
+
+  // Всё, что зависит от профиля: фигура, нити к модулям, огоньки и клавиша.
+  const tinted = (hex) => { const m = B.hull(); m.uniforms.uTint.value.set(...new Color(hex).toArray(), 0.37); return m }
+  const states = PROFILES.map((p, pi) => {
+    // Какие модули включены в этом профиле.
+    const on = tiles.map((_, i) => (i * 7 + pi * 5) % 16 < (pi === 0 ? 10 : 12))
+    const fig = new Group(), outer = new Group(), inner = new Group()
+    fig.position.set(0, CY, CZ)
+    const draw = (parent, shape, r, t, dots) => {
+      const q = B.kit(), { V, E } = solidShape(shape)
+      E.forEach(([a, b]) => q.beam(a.map((v) => v * r), b.map((v) => v * r), t, M.neon))
+      V.forEach((v) => {
+        const at = v.map((n) => n * r)
+        q.box(dots, dots, dots, M.white, { x: at[0], y: at[1] - dots / 2, z: at[2], bevel: dots * 0.3, open: false })
+        if (shape === 'ico' && parent === outer) q.beam(at, v.map((n) => n * r * 1.34), 0.05, M.neon)
+      })
+      const m = solid(q, tinted(p.color)); B.add(m, parent)
+    }
+    draw(outer, p.shape, 2.65, 0.13, 0.3)
+    draw(inner, p.shape === 'oct' ? 'ico' : 'oct', 1.05, 0.08, 0.16)
+    fig.add(outer, inner); B.g.add(fig)
+    const curves = tiles.map((t, i) => {
+      const a = onTile(t, -t.s * (TW / 2), 0, 0.08), c = [t.s * 1.5, CY + (t.y - CY) * 0.34, CZ]
+      return { pts: bezier(a, [t.s * 2.9, t.y, -0.9], c, 20), color: p.color, seed: i * 0.137, k: on[i] ? 1 : 0.14 }
+    })
+    const wires = glowLines(ctx.U, curves, { w: 0.075, halo: 0.3, base: 0.7, gap: 4.5, speed: 0.55 })
+    B.add(wires)
+    const lk = B.kit()
+    tiles.forEach((t, i) => { if (on[i]) lk.at(...onTile(t, 1.14, 0, 0.2), () => lk.box(0.2, 0.2, 0.06, M.neon, { y: -0.1, bevel: 0.03 }), { ry: t.ry }) })
+    const lamps = solid(lk, tinted(p.color)); B.add(lamps)
+    const ck = B.kit()
+    ck.box(1.9, 0.62, 1.9, M.dark, { bevel: 0.22 }); ck.box(1.5, 0.06, 1.5, M.gun, { y: 0.6, bevel: 0.02 })
+    for (const s of [1, -1]) { ck.box(1.6, 0.05, 0.09, M.neon, { y: 0.63, z: s * 0.76, bevel: 0 }); ck.box(0.09, 0.05, 1.43, M.neon, { x: s * 0.76, y: 0.63, bevel: 0 }) }
+    const km = tinted(p.color), key = solid(ck, km)
+    key.position.set(KX[pi], TOP + 0.3, KZ); B.add(key)
+    key.add(labels.mesh([{ r: labels.text(String(pi + 1), { weight: 700, size: 110 }), h: 1.05, at: [0, 0.68, 0], ax: X, ay: NZ, a: 1.6, ink: '#f4f4f8' }]))
+    return { fig, outer, inner, wires, lamps, key, km }
+  })
+  B.g.add(labels.mesh([{ r: labels.text('Ctrl + Alt', { weight: 700, size: 60 }), h: 0.66, at: [0, TOP + 0.02, 5.75], ax: X, ay: NZ, a: 0.8, ink: '#f4f4f8' }]))
+  // Волна по подставке при смене профиля.
+  const wk = B.kit(); wk.ring(0.965, 1, 0.04, 96, M.neon, { bevel: 0 })
+  const waves = PROFILES.map((p) => { const w = solid(wk, tinted(p.color)); w.position.set(0, TOP + 0.02, CZ); B.add(w); return w })
+  B.shade([[0, CZ, 4.6, 4.6], [-5.6, -2, 2.6, 1.8], [5.6, -2, 2.6, 1.8], ...KX.map((x) => [x, KZ, 2.1, 2.1, 0, 0.8])])
+  nameplate(ctx, B, 'Workspace Manager')
+  B.lampAt(0, 7, 3)
+  const P = 3.2
+  B.update = (t) => {
+    const n = Math.floor(t / P), now = n % 3, was = (n + 2) % 3, c = t - n * P
+    const grow = out(seg(c, 0.1, 0.75)), fade = 1 - ease(seg(c, 0, 0.35))
+    states.forEach((s, i) => {
+      const cur = i === now, old = i === was
+      s.fig.visible = cur || (old && fade > 0.01)
+      s.fig.scale.setScalar(cur ? 0.35 + 0.65 * grow : 1 + (1 - fade) * 0.35 * fade)
+      if (old) s.fig.scale.setScalar(Math.max(0.01, fade))
+      s.outer.rotation.set(0.42 + Math.sin(t * 0.7) * 0.14, t * 0.55, 0); s.inner.rotation.set(-t * 0.6, -t * 0.9, 0.3)
+      s.wires.visible = cur || (old && fade > 0.01)
+      s.wires.material.uniforms.uGain.value = cur ? grow : fade
+      s.lamps.visible = cur ? c > 0.25 : old && c <= 0.25
+      const press = cur ? Math.min(1, c / 0.12) * (1 - ease(seg(c, 0.5, 0.8))) : 0
+      s.key.position.y = TOP + 0.3 - press * 0.22
+      s.km.uniforms.uEmit.value = cur ? 1.25 + press * 1.5 : 0.25
+    })
+    const r = seg(c, 0.1, 1.2)
+    waves.forEach((w, i) => { w.visible = i === now && r > 0 && r < 1; w.scale.set(2 + out(r) * 5.6, 1, 2 + out(r) * 5.6) })
+    B.lamp(1 + Math.exp(-c * 3) * 0.9)
+  }
+  return B
+}
+
+const MAKERS = { parser, sender, novostroy, vault, nexus, cipher, neon, daemon, esp, workspace }
 
 export function* buildDistricts(ctx) {
   for (const d of DISTRICTS) {
