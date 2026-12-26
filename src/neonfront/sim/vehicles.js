@@ -31,7 +31,7 @@ export class Vehicles {
   }
   make(s, i) {
     const d = VDEF[s.def || s.kind], y = d.boat ? WATER - 0.1 : this.sim.world.height(s.x, s.z)
-    return { id: i, kind: s.kind, d, spot: s, team: d.neutral ? -1 : s.team, x: s.x, y, z: s.z, vx: 0, vy: 0, vz: 0, yaw: s.yaw, pitch: 0, roll: 0, sp: 0, steer: 0, ty: 0, tp: 0, hp: d.hp, alive: true, driver: null, convoy: false, falling: false, fireT: 0, altT: 0, salvo: 8, salvoT: 0, respawn: 0, idle: 0, ground: true, stun: 0, wheel: 0, burnT: 0, rotor: 0, aiT: 0, lastBy: null, tailOff: false, tailDmg: 0, hitT: -99, gy: undefined, wr: 0, wp: 0, flip: false, flipR: 0, flipT: 0, righting: 0, cv: 0, air: 0, wh: 0, pj: false, col: { x: 0, y: 0, z: 0, hx: d.hx, hy: d.hy, hz: d.hz, c: 1, s: 0, kind: 0 } }
+    return { id: i, kind: s.kind, d, spot: s, team: d.neutral ? -1 : s.team, x: s.x, y, z: s.z, vx: 0, vy: 0, vz: 0, yaw: s.yaw, pitch: 0, roll: 0, sp: 0, steer: 0, ty: 0, tp: 0, hp: d.hp, alive: true, driver: null, convoy: false, falling: false, fireT: 0, altT: 0, salvo: 8, salvoT: 0, respawn: 0, idle: 0, ground: true, stun: 0, wheel: 0, burnT: 0, rotor: 0, aiT: 0, lastBy: null, tailOff: false, doomed: false, tailDmg: 0, hitT: -99, gy: undefined, wr: 0, wp: 0, flip: false, flipR: 0, flipT: 0, righting: 0, cv: 0, air: 0, wh: 0, pj: false, col: { x: 0, y: 0, z: 0, hx: d.hx, hy: d.hy, hz: d.hz, c: 1, s: 0, kind: 0 } }
   }
   reset(v) { Object.assign(v, this.make(v.spot, v.id)); this.sim.ev('vspawn', { v }) }
   drop(x, y, z, yaw) {
@@ -107,7 +107,7 @@ export class Vehicles {
     if (how === 'bullet') dmg *= v.d.bullet; else if (how === 'arc') dmg *= v.d.bullet * 2; else if (how === 'melee') dmg *= 0.15
     if (v.driver && !v.driver.bot) dmg *= 0.6
     v.hitT = this.sim.time
-    if (tail) { dmg *= 2.6; v.tailDmg = (v.tailDmg || 0) + dmg; if (v.tailDmg > 150 && !v.tailOff) { v.tailOff = true; this.sim.ev('tail', { v, by }) } }
+    if (tail) { dmg *= 2.6; v.tailDmg = (v.tailDmg || 0) + dmg; if (v.tailDmg > 150 && !v.tailOff) { v.tailOff = true; v.doomed = v.kind === 'heli' && v.y - this.sim.world.ground(v.x, v.z, v.y + 0.3, 1) > 1.5; this.sim.ev('tail', { v, by }) } }
     v.hp -= dmg; v.lastBy = by || v.lastBy
     if (v.driver) { v.driver.lastHurt = this.sim.time; v.driver.hurtBy = by }
     this.sim.ev('vhurt', { v, by, dmg })
@@ -159,7 +159,7 @@ export class Vehicles {
       // без попаданий техника сама чинится
       const quiet = sim.time - (v.hitT ?? -99)
       if (v.alive && quiet > 8 && v.hp < v.d.hp) v.hp = Math.min(v.d.hp, v.hp + v.d.hp * 0.04 * dt)
-      if (quiet > 12 && v.tailOff) { v.tailOff = false; v.tailDmg = 0 }
+      if (quiet > 12 && v.tailOff && !v.doomed) { v.tailOff = false; v.tailDmg = 0 }
       if (v.alive && quiet <= 8 && v.hp < v.d.hp * 0.25) { v.burnT += dt; if (v.burnT > 1) { v.burnT = 0; v.hp -= v.d.hp * 0.012; if (v.hp <= 0) this.destroy(v, v.lastBy) } }
     }
   }
@@ -378,7 +378,7 @@ export class Vehicles {
       const f = i.mz * d.max * (i.sprint ? 1.25 : 1), r = i.mx * d.max * 0.65
       tx = r * c - f * s; tz = -r * s - f * c
       ty = i.up * 9 + (alt < 1.5 && i.up >= 0 && a.bot ? 6 : 0)
-      if (v.tailOff && alt > 0.3) { v.yaw += 3.2 * dt * v.rotor; ty = Math.min(ty, -2.4) } // без хвоста крутит и тянет вниз
+      if (v.tailOff && alt > 0.3) { v.yaw += 3.2 * dt * v.rotor; ty = Math.min(ty, -9) } // без хвоста крутит и тянет вниз
       v.vx = damp(v.vx, tx, 0.95, dt); v.vz = damp(v.vz, tz, 0.95, dt); v.vy = damp(v.vy, ty, 2.2, dt)
       if (v.y > 95) v.vy = Math.min(v.vy, 0)
       const lf = -v.vx * s - v.vz * c, lr = v.vx * c - v.vz * s
@@ -392,6 +392,8 @@ export class Vehicles {
     if (e.wall) { v.x = e.x; v.z = e.z; if (sp > 7) { this.sim.ev('crash', { x: v.x, y: v.y + 1, z: v.z, v, f: sp }); this.hurtSelf(v, (sp - 5) * 16) } v.vx = e.vx * 0.5 + e.wallX * 2; v.vz = e.vz * 0.5 + e.wallZ * 2 }
     const g = w.ground(v.x, v.z, v.y + 0.8, 1)
     v.ground = v.y <= g + 0.02
+    // сбитый по винту на высоте взрывается, когда долетает до земли или крыши
+    if (v.doomed && v.y <= g + 0.05) { v.y = g; this.destroy(v, v.lastBy); return }
     if (v.y < g) { if (v.vy < -8 || Math.hypot(v.vx, v.vz) > 13) this.hurtSelf(v, 60 + sp * 14); v.y = g; if (v.vy < 0) v.vy = 0; v.vx *= 0.92; v.vz *= 0.92; v.pitch = damp(v.pitch, 0, 6, dt); v.roll = damp(v.roll, 0, 6, dt) }
   }
 

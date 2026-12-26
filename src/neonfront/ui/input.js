@@ -15,24 +15,43 @@ const HELD = new Set(['f', 'b', 'l', 'r', 'sprint', 'jump', 'leanL', 'leanR'])
 export class Input {
   constructor(app) {
     this.app = app; this.map = bindMap(); this.k = {}; this.mb = {}; this.sens = 1; this.sensAds = 1; this.adsToggle = false; this.adsOn = false; this.inv = 1; this.crouch = false; this.sneak = false; this.prone = false; this.touch = false; this.lock = false; this.free = false
+    // свободный курсор только там, где захват запрещён самим окном (игра открыта внутри чужой страницы)
+    this.framed = window.self !== window.top; this.fsT = -1e9; this.loose = 0
+    this.note = document.createElement('div'); this.note.style.cssText = 'position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:30;pointer-events:none;display:none;padding:12px 20px;border:1px solid #c6ff3d;border-radius:8px;background:rgba(7,7,10,.85);color:#f6f3ea;font:600 16px/1.3 system-ui,sans-serif;text-align:center'; app.root.appendChild(this.note)
     this.t = { mx: 0, mz: 0, fire: false, ads: false, jump: false, nade: false, sprint: false, up: 0 }; this.once = new Set(); this.off = []
     const on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); this.off.push(() => el.removeEventListener(ev, fn, o)) }; this.on = on
     on(window, 'keydown', (e) => this.key(e, true)); on(window, 'keyup', (e) => this.key(e, false)); on(window, 'blur', () => this.clear())
     const c = app.stage
     on(c, 'mousedown', (e) => { if (!this.playing() || this.touch) return; e.preventDefault(); if (!this.lock && !this.free) { this.capture(); return } this.mb[e.button] = true; const tank = this.tank(); if (tank) { if (e.button === this.aimBtn() && (this.tankAim === 'wheel' || this.adsToggle)) this.tankOn = !this.tankOn } else if (e.button === 2 && this.adsToggle) this.adsOn = !this.adsOn; if (e.button === 1 && !tank) this.once.add('melee') })
-    on(window, 'mouseup', (e) => { this.mb[e.button] = false }); on(c, 'contextmenu', (e) => e.preventDefault())
-    on(document, 'mousemove', (e) => { if (!this.playing() || this.touch) return; if (this.lock || this.free) { if (Math.abs(e.movementX) > 400) return; this.wheelMove(e.movementX, e.movementY) || this.turn(e.movementX, e.movementY) } if (this.free) { this.ex = e.clientX / innerWidth; this.ey = e.clientY / innerHeight } })
+    on(window, 'mouseup', (e) => { this.mb[e.button] = false }); on(document, 'contextmenu', (e) => e.preventDefault(), true) // и над надписями поверх поля
+    on(document.documentElement, 'mouseleave', () => { this.ex = undefined }) // курсор ушёл за окно: не крутимся
+    on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) return; this.fsT = performance.now(); if (this.playing() && !this.lock && !this.free) this.lockNow() })
+    on(document, 'mousemove', (e) => { if (!this.playing() || this.touch) return; this.resync(e); if (this.lock || this.free) { if (Math.abs(e.movementX) > 400) return; this.wheelMove(e.movementX, e.movementY) || this.turn(e.movementX, e.movementY) } if (this.free) { this.ex = e.clientX / innerWidth; this.ey = e.clientY / innerHeight } })
     on(window, 'wheel', (e) => { if (!this.playing()) return; const n = performance.now(); if (n - (this.wt || 0) < 130) return; this.wt = n; this.once.add(e.deltaY > 0 ? 'next' : 'prev') }, { passive: true })
-    on(document, 'pointerlockchange', () => { const l = document.pointerLockElement === c; if (this.lock && !l) { this.lock = false; this.mb = {}; app.onUnlock() } this.lock = l })
-    on(document, 'pointerlockerror', () => { this.free = true })
+    on(document, 'pointerlockchange', () => { const l = document.pointerLockElement === c; if (this.lock && !l) { this.lock = false; this.mb = {}; if (document.fullscreenElement && performance.now() - this.fsT < 800) { this.lockNow(); return } app.onUnlock() } this.lock = l })
+    on(document, 'pointerlockerror', () => this.refused())
   }
-  destroy() { this.off.forEach((f) => f()); if (document.pointerLockElement) document.exitPointerLock() }
+  destroy() { this.off.forEach((f) => f()); this.note.remove(); if (document.pointerLockElement) document.exitPointerLock() }
   playing() { return this.app.state === 'play' }
   // в танке прицел по умолчанию на колесе мыши (нажал и смотришь), пулемёт на правой кнопке; в настройках можно поменять местами
   tank() { const p = this.app.sim?.player; return !!(p && p.mode === 'veh' && p.veh && p.veh.kind === 'tank') }
   aimBtn() { return this.tankAim === 'rmb' ? 2 : 1 }
   // захват мыши; если браузер не даёт, управляем обычным курсором
-  capture() { if (this.touch || this.lock) return; const c = this.app.stage; if (!c.requestPointerLock) { this.free = true; return } this.app.goFull(); try { const p = c.requestPointerLock({ unadjustedMovement: false }); if (p && p.catch) p.catch((e) => { if (e && e.name !== 'SecurityError' && e.name !== 'NotSupportedError' && e.name !== 'WrongDocumentError') return; this.free = true }) } catch { this.free = true } }
+  // сначала захват (пока жив щелчок), потом весь экран; после перехода на весь экран захват повторяется
+  capture() { if (this.touch || this.lock) return; if (!this.app.stage.requestPointerLock) { this.free = true; return } this.lockNow(); this.app.goFull() }
+  lockNow() { try { const p = this.app.stage.requestPointerLock(); if (p && p.catch) p.catch(() => this.refused()) } catch { this.refused() } }
+  // отказ бывает временным (вышел по Esc и сразу вернулся): ждём следующего щелчка, а не отпускаем курсор насовсем
+  refused() { if (this.framed) this.free = true }
+  // отпускание Shift могло достаться меню браузера: тогда боец «бежит» вечно и не целится
+  resync(e) {
+    if (!e.shiftKey && this.k.sprint && Object.keys(this.map).every((code) => this.map[code] !== 'sprint' || code.startsWith('Shift'))) this.k.sprint = false
+  }
+  // подсказка, когда бой идёт, а мышь не захвачена
+  hint(dt) {
+    const loose = this.playing() && !this.touch && !this.lock && !this.free && !this.app.auto; this.loose = loose ? this.loose + dt : 0
+    const show = this.loose > 0.35; if (show === (this.note.style.display === 'block')) return
+    if (show) this.note.textContent = this.app.t('clickLock'); this.note.style.display = show ? 'block' : 'none'
+  }
   release() { if (document.pointerLockElement) { this.lock = false; document.exitPointerLock() } }
   clear() { this.k = {}; this.mb = {}; this.adsOn = this.tankOn = false; Object.assign(this.t, { mx: 0, mz: 0, fire: false, jump: false, nade: false, up: 0 }) }
   turn(x, y) {
@@ -69,6 +88,7 @@ export class Input {
   // раз в кадр
   apply(dt) {
     const a = this.app, S = a.sim, p = S.player, i = p.in, k = this.k, T = this.t
+    this.hint(dt)
     if (!p.alive || a.state !== 'play') { i.mx = i.mz = i.lean = 0; i.fire = i.ads = i.jump = i.reload = i.melee = i.throwHold = i.sprint = i.prone = false; i.up = 0; this.once.clear(); this.crouch = this.sneak = this.prone = false; this.adsOn = false; return }
     if (this.free && !this.touch && this.ex !== undefined && document.hasFocus()) { const e = (v) => (v < 0.06 ? v - 0.06 : v > 0.94 ? v - 0.94 : 0) / 0.06; const x = e(this.ex), y = e(this.ey); if (x || y) this.turn(x * dt * 1100, y * dt * 700) }
     let mx = (k.r ? 1 : 0) - (k.l ? 1 : 0), mz = (k.f ? 1 : 0) - (k.b ? 1 : 0); if (this.touch) { mx += T.mx; mz += T.mz; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l } }
