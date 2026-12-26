@@ -85,6 +85,15 @@ export const projects = [
     cover: 'daemon/card',
   },
   {
+    slug: 'workspace-manager',
+    category: 'automation',
+    year: '2026',
+    // У проекта своя страница: src/pages/WorkspaceManager.jsx
+    stack: ['C++20', 'Qt 6', 'QML', 'GLSL', 'libsodium', 'RNNoise', 'Tesseract'],
+    accent: '#ff4d8f',
+    cover: 'workspace/card',
+  },
+  {
     slug: 'telegram-toolkit',
     category: 'telegram',
     year: '2026',

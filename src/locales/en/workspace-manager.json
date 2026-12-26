@@ -1,0 +1,65 @@
+{
+  "card": {
+    "title": "Workspace Manager",
+    "short": "The whole desktop in one program: profiles, sound, files and small chores."
+  },
+  "kicker": "Desktop app",
+  "title": [
+    "Workspace",
+    "Manager"
+  ],
+  "lead": "Sixteen tools that are usually scattered across different programs, gathered in one window. One profile, one keypress, and the computer is ready for work, study or play.",
+  "film": "Video: the program at work",
+  "note": "The files, messages and devices in the video and screenshots are made up.",
+  "inside": {
+    "title": "What's inside",
+    "alt": "Program screen",
+    "screens": {
+      "deck": {
+        "title": "Deck",
+        "text": "Every tool on one screen. The figure in the middle changes its colour and shape with the profile."
+      },
+      "sound": {
+        "title": "Sound",
+        "text": "Equalizer, gate and compressor for the microphone. A neural net removes noise, and one button sets everything up."
+      },
+      "neural": {
+        "title": "Neural lab",
+        "text": "A neural net learns right on the screen, and another one reads digits drawn with the mouse."
+      },
+      "diag": {
+        "title": "Diagnostics",
+        "text": "Processor, memory, network, disks and a log of what the program has done."
+      }
+    }
+  },
+  "details": {
+    "title": "Under the hood",
+    "list": [
+      {
+        "title": "Profiles",
+        "text": "They close what you don't need, start what you do, and switch the sound and the Discord status."
+      },
+      {
+        "title": "Hotkeys",
+        "text": "Work out a selected sum or read text off the screen without opening the window."
+      },
+      {
+        "title": "Its own neural net",
+        "text": "Written from scratch, with no paid services. Everything stays on the computer."
+      },
+      {
+        "title": "Careful with projects",
+        "text": "Uncommitted changes in Git are saved to a spare copy behind the scenes."
+      },
+      {
+        "title": "C++20 and Qt 6",
+        "text": "A Qt Quick interface with its own shaders."
+      },
+      {
+        "title": "Three languages",
+        "text": "Russian, Ukrainian and English. Runs on Linux."
+      }
+    ]
+  }
+}

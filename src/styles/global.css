@@ -530,3 +530,4 @@ ul { list-style: none; padding: 0; }
   .esp-versions { grid-template-columns: minmax(0, 1fr); }
   .esp-versions figcaption { padding: 1.2rem 1.2rem 1.5rem; }
 }
+.workspace .viewer__stage { aspect-ratio: 1600 / 964; }
