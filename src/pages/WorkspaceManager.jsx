@@ -10,6 +10,7 @@ import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
+const REPO = 'https://github.com/LoPHarp/Ultimate-Workspace-Manager'
 const dir = `${import.meta.env.BASE_URL}workspace/`
 // Снимки программы, h: высота картинки при ширине 1600.
 const screens = ['deck', 'sound', 'neural', 'diag'].map((id) => ({ id, h: 964 }))
@@ -31,7 +32,9 @@ export default function WorkspaceManager() {
     <div ref={root} className="parser workspace" style={{ '--accent': project.accent }}>
       <PageHead kicker={t.kicker} title={<>{t.title[0]}<br />{t.title[1]}</>} lead={t.lead} />
       <div className="parser__cta">
-        <Magnetic><TLink to="/contacts" className="btn btn--solid">{ui.order}</TLink></Magnetic>
+        <Magnetic><a className="btn btn--solid" href={`${REPO}/releases/latest`} target="_blank" rel="noreferrer">{t.download}</a></Magnetic>
+        <Magnetic><a className="btn" href={REPO} target="_blank" rel="noreferrer">{ui.code}</a></Magnetic>
+        <Magnetic><TLink to="/contacts" className="btn">{ui.order}</TLink></Magnetic>
       </div>
       <div className="parser__film">
         <Film base={`${dir}demo`} poster={`${dir}demo.webp`} label={t.film} />
