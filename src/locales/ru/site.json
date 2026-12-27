@@ -23,6 +23,7 @@
     "city": "Прогуляться по городу",
     "write": "Написать",
     "scroll": "scroll",
+    "film": {"kicker": "11 секунд", "title": "У меня в голове", "play": "Запустить ролик", "pause": "Пауза", "soundOn": "Со звуком", "soundOff": "Без звука"},
     "worksKicker": "Избранное",
     "worksTitle": "Работы",
     "allWorks": "Все работы",

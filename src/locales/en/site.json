@@ -23,6 +23,7 @@
     "city": "Walk through the city",
     "write": "Get in touch",
     "scroll": "scroll",
+    "film": {"kicker": "11 seconds", "title": "Inside my head", "play": "Play the clip", "pause": "Pause", "soundOn": "Sound on", "soundOff": "Sound off"},
     "worksKicker": "Selected",
     "worksTitle": "Works",
     "allWorks": "All works",

@@ -23,6 +23,7 @@
     "city": "Βόλτα στην πόλη",
     "write": "Γράψτε μου",
     "scroll": "scroll",
+    "film": {"kicker": "11 δευτερόλεπτα", "title": "Μέσα στο μυαλό μου", "play": "Αναπαραγωγή", "pause": "Παύση", "soundOn": "Με ήχο", "soundOff": "Χωρίς ήχο"},
     "worksKicker": "Επιλεγμένα",
     "worksTitle": "Έργα",
     "allWorks": "Όλα τα έργα",
