@@ -1,11 +1,12 @@
 import { useRef } from 'react'
 import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
+import { KpiLogo, StepLogo } from './Logos.jsx'
 
 // Приёмник на первой точке пути: от антенны расходятся волны.
 function Radio() {
   return (
-    <svg className="path__radio" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+    <svg className="path__icon path__radio" viewBox="0 0 64 48" fill="none" aria-hidden="true">
       <rect x="6" y="22" width="44" height="22" rx="4" />
       <circle cx="18" cy="33" r="6" />
       <path d="M30 29 H43 M30 33 H43 M30 37 H43" />
@@ -15,6 +16,9 @@ function Radio() {
     </svg>
   )
 }
+
+// Значок над каждой точкой пути, по порядку.
+const ICONS = [Radio, StepLogo, null, KpiLogo, KpiLogo]
 
 export default function About() {
   const root = useRef(null)
@@ -48,18 +52,21 @@ export default function About() {
 
       <h3 className="about__sub">{t.pathTitle}</h3>
       <ol className="path">
-        {t.path.map((step, i) => (
+        {t.path.map((step, i) => {
+          const Icon = ICONS[i]
+          return (
           <li className={`path__step is-on${i === t.path.length - 1 ? ' path__step--now' : ''}`} key={i}>
             <span className="path__pad" />
             {i < t.path.length - 1 && <span className="path__wire" />}
-            {i === 0 && <Radio />}
+            {Icon && <Icon />}
             <div className="path__text">
               <p className="path__when">{step.when}</p>
               <h4>{step.title}</h4>
               <p className="path__note">{step.text}</p>
             </div>
           </li>
-        ))}
+          )
+        })}
       </ol>
 
       <h3 className="about__sub">{t.skillsTitle}</h3>
