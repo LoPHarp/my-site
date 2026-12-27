@@ -4,7 +4,6 @@ import Magnetic from '../components/Magnetic.jsx'
 import HeroTitle from '../components/HeroTitle.jsx'
 import Marquee from '../components/Marquee.jsx'
 import About from '../components/About.jsx'
-import Cinema from '../components/Cinema.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { projects } from '../data/projects.js'
 import { services } from '../data/services.js'
@@ -132,8 +131,6 @@ export default function Home() {
           <Magnetic><TLink to="/city" className="btn btn--solid" data-cursor="link">{t.city} →</TLink></Magnetic>
         </div>
       </section>
-
-      <Cinema />
 
       <About />
 
