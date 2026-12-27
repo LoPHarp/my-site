@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
-import { KpiLogo, StepLogo } from './Logos.jsx'
+import { KpiLogo, LyceumLogo, StepLogo } from './Logos.jsx'
 
 // Приёмник на первой точке пути: от антенны расходятся волны.
 function Radio() {
@@ -18,7 +18,7 @@ function Radio() {
 }
 
 // Значок над каждой точкой пути, по порядку.
-const ICONS = [Radio, StepLogo, null, KpiLogo, KpiLogo]
+const ICONS = [Radio, StepLogo, LyceumLogo, KpiLogo, KpiLogo]
 
 export default function About() {
   const root = useRef(null)
@@ -63,6 +63,7 @@ export default function About() {
               <p className="path__when">{step.when}</p>
               <h4>{step.title}</h4>
               <p className="path__note">{step.text}</p>
+              {step.mark && <p className="path__mark">{step.mark}</p>}
             </div>
           </li>
           )
