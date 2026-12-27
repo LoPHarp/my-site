@@ -1,0 +1,67 @@
+{
+  "kicker": "About me",
+  "title": "Hi, I’m Denys",
+  "lead": "I’m a computer engineer based in Limassol, Cyprus. I write apps and websites, program hardware and know my way around networks.",
+  "pathTitle": "My path",
+  "skillsTitle": "What I can do",
+  "path": [
+    {
+      "when": "Childhood",
+      "title": "Soldering iron",
+      "text": "Built a radio from scratch and soldered circuit boards."
+    },
+    {
+      "when": "2014–2019",
+      "title": "IT STEP Computer Academy",
+      "text": "Mykolaiv. Software development basics."
+    },
+    {
+      "when": "2018–2022",
+      "title": "Physics and Mathematics Lyceum",
+      "text": "Mykolaiv."
+    },
+    {
+      "when": "2022–2026",
+      "title": "BSc in Computer Engineering",
+      "text": "Igor Sikorsky Kyiv Polytechnic Institute."
+    },
+    {
+      "when": "Since 2026, studying now",
+      "title": "Master’s degree",
+      "text": "Kyiv Polytechnic, system programming."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Code",
+      "main": "C, C++, Python, Lisp, SQL",
+      "text": "Some Java too. Multithreading, databases, desktop apps in Qt."
+    },
+    {
+      "name": "Hardware",
+      "main": "ESP32 and PC building",
+      "text": "I program microcontrollers; ESP32 was the subject of my thesis. I picked the parts for my own PC and built it myself."
+    },
+    {
+      "name": "Systems and networks",
+      "main": "Windows, Linux, TCP/IP",
+      "text": "I install operating systems and track down faults. I know the OSI model and set up routers and subnets. I wrote a network routing simulator in C++."
+    },
+    {
+      "name": "AI tools",
+      "main": "ChatGPT, Gemini, Grok, Claude",
+      "text": "Using them since 2022, including Claude Code. Made music and voice with Google’s services, ran video and local models (Ollama) on my own graphics card. Trained models in PyTorch and built them into a C++ program."
+    },
+    {
+      "name": "Automation",
+      "main": "Custom scripts and n8n",
+      "text": "I usually write a script for the task. I use n8n where it already has the integration I need."
+    },
+    {
+      "name": "Languages",
+      "main": "Ukrainian and Russian",
+      "text": "Both native."
+    }
+  ],
+  "small": "Also: a 3rd category chess rank 😄, gym before I moved to Cyprus, and I’ve tried reverse engineering out of curiosity."
+}

@@ -3,6 +3,7 @@ import TLink from '../components/TLink.jsx'
 import Magnetic from '../components/Magnetic.jsx'
 import HeroTitle from '../components/HeroTitle.jsx'
 import Marquee from '../components/Marquee.jsx'
+import About from '../components/About.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { projects } from '../data/projects.js'
 import { services } from '../data/services.js'
@@ -131,16 +132,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section about">
-        <div className="about__photo" data-reveal>
-          <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="Denys" />
-        </div>
-        <div className="about__text">
-          <p className="kicker" data-reveal>{t.aboutKicker}</p>
-          <h2 className="display big-title">{t.aboutTitle}</h2>
-          <p className="lead" data-reveal>{t.aboutText}</p>
-        </div>
-      </section>
+      <About />
 
       <section className="section flow">
         <p className="kicker" data-reveal>{t.flowKicker}</p>
