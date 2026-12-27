@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import PageHead from '../components/PageHead.jsx'
+import PageVideo from '../components/PageVideo.jsx'
 import Magnetic from '../components/Magnetic.jsx'
 import { contacts } from '../data/services.js'
 import { useText } from '../lib/i18n.js'
@@ -12,6 +13,7 @@ export default function Contacts() {
   useGSAP(() => { revealBlocks(root.current) }, { scope: root })
   return (
     <div ref={root}>
+      <PageVideo />
       <PageHead kicker={t.kicker} title={t.title} lead={t.lead} />
       <section className="section">
         <ul className="rows">

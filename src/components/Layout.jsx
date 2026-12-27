@@ -6,6 +6,7 @@ import { useLenisInstance } from './SmoothScroll.jsx'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import CircuitBackground from './CircuitBackground.jsx'
+import SoundWaves from './SoundWaves.jsx'
 import { LANGS, applyLang, loadLang, rememberLang, useLang, useText } from '../lib/i18n.js'
 
 const TransitionContext = createContext(() => {})
@@ -106,6 +107,7 @@ export default function Layout({ children }) {
       </SwitchLangContext.Provider>
       <main key={lang + location.pathname}>{children}</main>
       {location.pathname !== '/city' && <Footer />}
+      <SoundWaves hidden={location.pathname === '/city' || location.pathname === '/works/neon-front'} />
       <div className="veil" ref={veil} aria-hidden="true">
         <span className="veil__label" ref={label} />
       </div>
