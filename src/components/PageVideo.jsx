@@ -10,7 +10,7 @@ export default function PageVideo() {
     const v = ref.current
     v.src = media(`film/${window.matchMedia('(max-width: 800px)').matches ? 'bg-360.mp4' : 'bg.mp4'}`)
     v.play().catch(() => {}) // запрет автозапуска: останется неподвижный кадр
-    // Включили музыку: ролик встаёт на то же место, что и трек (шесть кругов ролика равны треку).
+    // Включили музыку: ролик встаёт на то же место, что и трек.
     const sync = (e) => {
       if (v.duration) v.currentTime = e.detail.currentTime % v.duration
       v.play().catch(() => {})

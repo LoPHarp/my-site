@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { reduceMotion } from '../lib/gsap.js'
 import { media, useText } from '../lib/i18n.js'
 
-// Волны в углу. Без музыки еле дышат, по нажатию включают трек и танцуют под его громкость и низы.
-// hidden: на страницах со своим звуком и своей 3D-сценой кнопки нет, музыка встаёт на паузу.
-const WAVES = [['#c6ff3d', 1, 1], ['#4fd8ff', 1.6, -1.3], ['#ff9a3d', 2.3, 0.8]] // цвет, частота, скорость
-const W = 72
+// Линия музыки посередине шапки. Плавает, изредка дёргается острым пиком вверх или вниз и меняет цвет.
+// По нажатию включает трек и движется под его громкость.
+// hidden: в игре свой звук, там линии нет и музыка встаёт на паузу.
+const COLORS = [[242, 240, 234], [198, 255, 61], [242, 240, 234], [79, 216, 255]] // белый, зелёный, белый, голубой
+const W = 120
 const H = 36
+const STEP = 4
 
 export default function SoundWaves({ hidden }) {
   const t = useText('site').sound
@@ -43,11 +45,12 @@ export default function SoundWaves({ hidden }) {
     const x = c.getContext('2d')
     x.scale(dpr, dpr)
     x.lineCap = 'round'
-    let raf, last = 0, phase = 0, level = 0
+    x.lineJoin = 'miter'
+    let raf, last = 0, phase = 0, level = 0, jump = null, wait = 4000
     const draw = (now) => {
       if (!reduceMotion) raf = requestAnimationFrame(draw)
       const dt = Math.min(now - last, 100)
-      if (!on && dt < 50) return // в покое хватает 20 кадров в секунду
+      if (dt < 30) return // 30 кадров в секунду хватает
       last = now
       let loud = 0
       const m = meter.current
@@ -56,22 +59,37 @@ export default function SoundWaves({ hidden }) {
         for (let i = 0; i < 24; i++) loud += m.data[i]
         loud /= 24 * 255
       }
-      const target = on ? 0.35 + loud * loud * 1.3 : 0.14
-      level += (target - level) * 0.25
-      phase += dt * (on ? 0.007 + loud * 0.012 : 0.0016)
+      const target = on ? 2 + loud * loud * 11 : 2
+      level += (target - level) * 0.3
+      phase += dt * (on ? 0.005 + loud * 0.01 : 0.0018)
+      // Редкий рывок: раз в 5–14 секунд, треугольный пик в случайном месте, быстро гаснет.
+      wait -= dt
+      if (wait <= 0 && !reduceMotion) {
+        jump = { at: W * (0.25 + Math.random() * 0.5), dir: Math.random() < 0.5 ? -1 : 1, age: 0 }
+        wait = 5000 + Math.random() * 9000
+      }
+      let spike = 0
+      if (jump) {
+        jump.age += dt
+        spike = jump.age < 80 ? jump.age / 80 : Math.max(0, 1 - (jump.age - 80) / 350)
+        if (jump.age > 430) jump = null
+      }
+      const at = (now / 2600) % COLORS.length
+      const [c1, c2] = [COLORS[Math.floor(at)], COLORS[(Math.floor(at) + 1) % COLORS.length]]
+      const color = `rgb(${c1.map((v, i) => Math.round(v + (c2[i] - v) * (at % 1)))})`
       x.clearRect(0, 0, W, H)
-      WAVES.forEach(([color, freq, speed], n) => {
-        x.beginPath()
-        for (let px = 0; px <= W; px += 2) {
-          const edge = Math.sin((px / W) * Math.PI) // к краям волна сходит на нет
-          const y = H / 2 + Math.sin((px / W) * Math.PI * 2 * freq + phase * speed + n * 2) * edge * Math.min(level, 1) * (H / 2 - 2)
-          px ? x.lineTo(px, y) : x.moveTo(px, y)
-        }
-        x.strokeStyle = color
-        x.globalAlpha = on ? 0.95 : n ? 0.35 : 0.75
-        x.lineWidth = on ? 2 : 1.4
-        x.stroke()
-      })
+      x.beginPath()
+      for (let px = 0; px <= W; px += STEP) {
+        const edge = Math.sin((px / W) * Math.PI) // к краям линия сходит на нет
+        let y = Math.sin(px * 0.11 + phase) * 0.7 + Math.sin(px * 0.27 - phase * 1.7) * 0.3
+        y = H / 2 + y * level * edge
+        if (jump) y += jump.dir * spike * (H / 2 - 3) * Math.max(0, 1 - Math.abs(px - jump.at) / 10)
+        const cy = Math.max(2, Math.min(H - 2, y))
+        px ? x.lineTo(px, cy) : x.moveTo(px, cy)
+      }
+      x.strokeStyle = color
+      x.lineWidth = on ? 2 : 1.5
+      x.stroke()
     }
     raf = requestAnimationFrame(draw)
     return () => cancelAnimationFrame(raf)

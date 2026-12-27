@@ -107,7 +107,7 @@ export default function Layout({ children }) {
       </SwitchLangContext.Provider>
       <main key={lang + location.pathname}>{children}</main>
       {location.pathname !== '/city' && <Footer />}
-      <SoundWaves hidden={location.pathname === '/city' || location.pathname === '/works/neon-front'} />
+      <SoundWaves hidden={location.pathname === '/works/neon-front'} />
       <div className="veil" ref={veil} aria-hidden="true">
         <span className="veil__label" ref={label} />
       </div>
