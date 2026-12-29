@@ -111,3 +111,6 @@
   .header .nav__link .pf-icon { display: none; }
   .header .nav__link { padding-inline: 0.5rem; }
 }
+
+/* Страницы проектов: номер шага стоит по центру напротив своего пункта. */
+ol.sieve__steps li { align-items: center; }
