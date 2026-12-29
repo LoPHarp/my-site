@@ -44,6 +44,8 @@ function App() {
         <Layout Top={Top} Bottom={Bottom} brand={t.name} home={{ title: t.pageTitle, description: t.description }} music={false}>
           <Routes>
             <Route path="/" element={<Home />} />
+            {/* /#projects стоит в его LinkedIn: открывает страницу сразу на проектах. Не убирать. */}
+            <Route path="/projects" element={<Home />} />
             <Route path="/works" element={<Home />} />
             <Route path="/contacts" element={<Home />} />
             <Route path="/city" element={<City />} />
