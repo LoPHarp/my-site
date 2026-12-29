@@ -1,0 +1,131 @@
+{
+  "pageTitle": "Denys Manuilov — portfolio",
+  "fullSite": "Full animated site",
+  "name": "Denys Manuilov",
+  "role": "AI-Assisted Developer: C/C++, Python, automation, websites",
+  "summary": "Computer engineer who builds working software with AI tools (Claude Code, Gemini, ChatGPT): I define the task, assemble the project, test it and bring it to a working state. Main languages are C and C++. I have delivered commercial orders: a website, Telegram tools and a real-time server.",
+  "where": "Limassol, Cyprus. Unrestricted right to work in Cyprus. Open to remote, hybrid or office work.",
+  "commercialTitle": "Commercial projects",
+  "otherTitle": "Other projects",
+  "skillsTitle": "Skills",
+  "educationTitle": "Education",
+  "end": "Write to me",
+  "links": {
+    "site": "Open the site",
+    "details": "Details",
+    "code": "Code on GitHub",
+    "play": "Play",
+    "open": "Open"
+  },
+  "projects": {
+    "novostroy": {
+      "title": "Website for a construction company",
+      "stack": "HTML, CSS, JavaScript",
+      "text": "A website presenting the company’s new-build properties."
+    },
+    "parser": {
+      "title": "Telegram lead parser",
+      "stack": "Python, Telegram API, LLM",
+      "text": "Built for the same construction company. Reads Telegram chats, finds leads with free filters and AI, and sends each one to a bot as a card. Desktop app in 4 languages."
+    },
+    "sender": {
+      "title": "Telegram broadcaster",
+      "stack": "Python, Telegram API, Qt",
+      "text": "A separate client order. Posts announcements to chats on a schedule from the user’s own account, with a calendar and a journal. Windows and Linux."
+    },
+    "daemon": {
+      "title": "WebSocket server daemon",
+      "stack": "C++, TLS/WSS, systemd",
+      "text": "Connects operators in real time next to an existing PHP site: who is online, who is typing, new requests. Token authentication, restarts after a crash."
+    },
+    "workspace": {
+      "title": "Ultimate Workspace Manager",
+      "stack": "C++20, Qt 6",
+      "text": "One desktop program instead of many small ones: work profiles, microphone processing, text from the screen, guards for projects. Linux and Windows."
+    },
+    "ciphersort": {
+      "title": "CipherSort",
+      "stack": "C++17, Qt 6, libsodium",
+      "text": "Sorts lists and locks files with a password (Argon2id, XChaCha20-Poly1305). Linux, Windows, macOS."
+    },
+    "esp": {
+      "title": "Wi-Fi security audit device",
+      "stack": "C++, ESP32, FreeRTOS, Qt",
+      "text": "Bachelor’s thesis, later extended with a desktop controller."
+    },
+    "nexus": {
+      "title": "Nexus Grid",
+      "stack": "Python, FastAPI, WebSocket",
+      "text": "Distributed computing prototype with a live dashboard; tasks of a failed worker are reassigned. Built as a company’s technical task."
+    },
+    "vault": {
+      "title": "Password vault",
+      "stack": "C++17, Qt 6, libsodium",
+      "text": "Offline encrypted storage opened with a master password and a PIN."
+    },
+    "neon": {
+      "title": "NEON FRONT",
+      "stack": "JavaScript, Three.js, WebGL",
+      "text": "A 3D shooter in the browser with classes, vehicles, weather and destruction."
+    },
+    "city": {
+      "title": "3D project city",
+      "stack": "Three.js, WebGL",
+      "text": "An interactive 3D city on my site that presents the projects."
+    },
+    "routing": {
+      "title": "Network routing simulator",
+      "stack": "C++, Qt",
+      "text": "Visualizes packet routing in multi-region networks (Dijkstra, datagram and virtual-circuit modes)."
+    },
+    "neural": {
+      "title": "Neural network toolkit",
+      "stack": "C++, Qt, PyTorch",
+      "text": "Face and text emotion recognition with CNN and LSTM networks, training started from the app."
+    }
+  },
+  "skills": [
+    {
+      "name": "Languages",
+      "text": "C, C++; also Python, Java, Lisp, SQL"
+    },
+    {
+      "name": "Development",
+      "text": "Qt 6, multithreading, network programming (TCP/IP, WebSocket), Git, CMake"
+    },
+    {
+      "name": "Systems",
+      "text": "Windows, Linux, PC assembly, OS installation, local network setup"
+    },
+    {
+      "name": "AI and automation",
+      "text": "Claude Code, Gemini, ChatGPT, local models (Ollama), PyTorch, scripts, n8n"
+    },
+    {
+      "name": "Spoken languages",
+      "text": "Ukrainian (native), Russian (native), English (A2, improving)"
+    }
+  ],
+  "education": [
+    {
+      "when": "2026 to present",
+      "title": "Master’s in Computer Engineering, System Programming",
+      "text": "Kyiv Polytechnic Institute, remote"
+    },
+    {
+      "when": "2022 to 2026",
+      "title": "Bachelor’s in Computer Engineering",
+      "text": "Kyiv Polytechnic Institute"
+    },
+    {
+      "when": "2018 to 2022",
+      "title": "Physics and mathematics",
+      "text": "Mykolaiv Naval Lyceum"
+    },
+    {
+      "when": "2014 to 2019",
+      "title": "Software development",
+      "text": "IT STEP Computer Academy"
+    }
+  ]
+}

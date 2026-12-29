@@ -7,8 +7,8 @@ export default defineConfig({
   base: '/my-site/',
   plugins: [react(), i18n()],
   build: {
-    // Две страницы: сам сайт и игра NEON FRONT.
-    rolldownOptions: { input: { main: 'index.html', neonfront: 'neonfront/index.html' } },
+    // Три страницы: сам сайт, игра NEON FRONT и лёгкая страница-портфолио.
+    rolldownOptions: { input: { main: 'index.html', neonfront: 'neonfront/index.html', portfolio: 'portfolio/index.html' } },
     // Модели игры лежат в коде, поэтому один кусок получается большим.
     chunkSizeWarningLimit: 1800,
   },
