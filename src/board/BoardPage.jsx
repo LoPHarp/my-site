@@ -150,9 +150,9 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo, closed
       const p = { x: 0, y: 0, z: 0 }
       b.onFrame = (dt) => {
         b.setProgress(place.current())
-        const at = b.at, i = Math.round(at), on = Math.abs(at - i) < 0.35 && stuck.current(i) && (i > 0 || b.state.intro > 0.5) ? i : -1
+        const at = b.at, i = Math.round(at), on = b.flown > 0.75 && Math.abs(at - i) < 0.35 && stuck.current(i) && (i > 0 || b.state.intro > 0.5) ? i : -1
         if (on !== shown) { shown = on; setActive(on) }
-        const tag = Math.max(0, 1 - at * 4) * Math.max(0, (b.state.intro - 0.86) / 0.14)
+        const tag = Math.max(0, 1 - at * 4) * Math.max(0, b.flown * 4 - 3) * Math.max(0, (b.state.intro - 0.86) / 0.14)
         labels.current.forEach((l, k) => {
           if (!l) return
           if (tag <= 0) { if (l.style.opacity !== '0') { l.style.opacity = '0'; l.style.visibility = 'hidden' } return }
@@ -193,17 +193,15 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo, closed
     if (!closed) return
     let moved = 0, busy = false, touch = null, timer = 0
     const scroll = () => { moved = performance.now() }
+    // Прокрутка переставляется сразу, а камера летит туда сама.
     const jump = (i) => {
       busy = true
-      root.current.classList.add('is-jump')
-      timer = setTimeout(() => {
-        lock?.(true)
-        const s = root.current.querySelectorAll('[data-stop]')[i]
-        const top = i ? s.getBoundingClientRect().top + window.scrollY + (s.offsetHeight - window.innerHeight) / 2 : 0
-        if (scrollTo) scrollTo(top, true); else window.scrollTo({ top, behavior: 'instant' })
-        board.current?.jump(i)
-        timer = setTimeout(() => { root.current.classList.remove('is-jump'); lock?.(false); busy = false }, 500)
-      }, 250)
+      lock?.(true)
+      board.current?.fly(i)
+      const s = root.current.querySelectorAll('[data-stop]')[i]
+      const top = i ? s.getBoundingClientRect().top + window.scrollY + (s.offsetHeight - window.innerHeight) / 2 : 0
+      if (scrollTo) scrollTo(top, true); else window.scrollTo({ top, behavior: 'instant' })
+      timer = setTimeout(() => { lock?.(false); busy = false }, 1800)
     }
     const turn = (down) => {
       // Только если человек уже стоит на краю, а не долетел до него с разгона.

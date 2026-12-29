@@ -20,6 +20,9 @@ const nextFrame = () => new Promise((r) => { const c = new MessageChannel(); c.p
 function random(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
 
 // Создаёт сцену на готовом <canvas>. Страница только сообщает прогресс прокрутки и слушает события.
+// Длительность перелёта по кругу, секунды.
+export const FLIGHT = 2
+
 export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PROJECT', onProgress = () => {}, onHover = () => {}, onQuality = () => {}, onLost = () => {}, manual = false, withSlot = true } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: manual })
   const gl = renderer.getContext()
@@ -159,6 +162,11 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
   const pos = new Vector3(), tgt = new Vector3(), a3 = [0, 0, 0], b3 = [0, 0, 0], right = new Vector3(), up = new Vector3(), dir = new Vector3(), prevPos = new Vector3()
 
   // На остановке камера почти стоит, между остановками летит.
+  // Перелёт по прямой между двумя остановками: камера не идёт через все районы, а поднимается дугой.
+  const from = { pos: new Vector3(), tgt: new Vector3(), fov: 40, x: 0, y: 0, fog: 0.0082 }
+  const base = { pos: new Vector3(), tgt: new Vector3(), fov: 40, x: 0, y: 0, fog: 0.0082 }
+  let flown = 1
+
   const dwell = (u) => {
     const i = Math.min(LAST - 1, Math.floor(u)), f = u - i
     const hold = 0.2, x = clamp((f - hold) / (1 - hold * 2))
@@ -179,6 +187,14 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     const over = clamp(1 - u * 1.6), end = withSlot ? clamp((u - LAST + 0.6) * 1.6) : 0
     if (over > 0) { const a = Math.sin(t * 0.11) * 0.13 * over, c = Math.cos(a), s = Math.sin(a), x0 = pos.x, z0 = pos.z; pos.x = x0 * c - z0 * s; pos.z = x0 * s + z0 * c }
     pos.y += Math.sin(t * 0.5) * 0.18
+    // Во время перелёта плавно переходим от прежнего кадра к новому.
+    if (flown < 1) flown = Math.min(1, flown + dt / FLIGHT)
+    const fk = smoother(flown)
+    if (flown < 1) {
+      pos.lerpVectors(from.pos, pos, fk); tgt.lerpVectors(from.tgt, tgt, fk); fov = from.fov + (fov - from.fov) * fk
+      pos.y += Math.sin(Math.PI * fk) * 16
+    }
+    base.pos.copy(pos); base.tgt.copy(tgt); base.fov = fov
     // Вступление: крупно процессор, потом отъезд.
     let far = 1
     if (state.intro < 1) {
@@ -207,13 +223,16 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     const calm = 1 - Math.min(1, Math.abs(u - Math.round(u)) * 2.2)
     const mid = over > 0.5 || end > 0.5
     const goalX = (tall ? 0 : mid ? (over > 0.5 ? 0.30 : 0.34) : 0.36) * (0.25 + 0.75 * calm), goalY = tall ? (over > 0.5 ? 0.30 : 0.36) * (0.4 + 0.6 * calm) : (over > 0.5 ? -0.06 : 0)
-    camera.projectionMatrix.elements[8] = -goalX; camera.projectionMatrix.elements[9] = -goalY
+    base.x = flown < 1 ? from.x + (goalX - from.x) * fk : goalX; base.y = flown < 1 ? from.y + (goalY - from.y) * fk : goalY
+    camera.projectionMatrix.elements[8] = -base.x; camera.projectionMatrix.elements[9] = -base.y
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
     camera.updateMatrixWorld()
     state.focus = dist * (state.intro < 0.4 && u < 0.5 ? 0.9 : 1); state.at = u
     // Над городом воздух чище, внизу дымка; макросъёмка только вблизи.
     const wide = clamp(Math.max(1 - u * 2, withSlot ? (u - LAST + 0.5) * 0.9 : 0)) * far
-    U.uFog.value = 0.0082 - 0.0046 * wide
+    const fog = 0.0082 - 0.0046 * wide
+    base.fog = flown < 1 ? from.fog + (fog - from.fog) * fk : fog
+    U.uFog.value = base.fog
     state.aper = 0.85 - 0.5 * wide
   }
 
@@ -231,6 +250,11 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     // Прокрутка: 0 общий вид, 1..7 районы, 8 свободное место.
     setProgress(u) { state.goal = clamp(u, 0, LAST) },
     jump(u) { state.goal = state.u = clamp(u, 0, LAST); state.vel = 0 },
+    fly(u) {
+      from.pos.copy(base.pos); from.tgt.copy(base.tgt); from.fov = base.fov; from.x = base.x; from.y = base.y; from.fog = base.fog
+      api.jump(u); flown = 0
+    },
+    get flown() { return flown },
     pointer(x, y, inside = true) { state.mx = clamp(x, -1, 1); state.my = clamp(y, -1, 1); state.pointer = inside },
     // Нажатие пускает волну по плате. Возвращает район под пальцем.
     press(x, y) {
@@ -268,7 +292,7 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
       near.set(B.d.pos[0], 5, B.d.pos[1])
       const dist = near.distanceTo(camera.position)
       near.applyMatrix4(camera.matrixWorldInverse)
-      const vis = near.z < 16 && !(q.lite && dist > 95 && state.at > 0.7)
+      const vis = near.z < 16 && !(q.lite && dist > 95 && state.at > 0.7 && flown === 1)
       B.g.visible = vis
       if (vis) { B.update(t, dt, dist); B.boost(state.hover === i ? 1 : 0) }
     })

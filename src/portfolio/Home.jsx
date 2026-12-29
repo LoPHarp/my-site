@@ -6,11 +6,15 @@ import { useLenisInstance } from '../components/SmoothScroll.jsx'
 import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { flickerLamp, revealBlocks, revealTitle } from '../lib/effects.js'
+import { KpiLogo, LyceumLogo, StepLogo } from '../components/Logos.jsx'
 import Card from './Card.jsx'
 import CityCard from './CityCard.jsx'
 import Icon from './Icon.jsx'
 import { Contacts } from './Frame.jsx'
 import { commercial, other, unfinished } from './projects.js'
+
+// Эмблемы к образованию, в порядке списка: магистратура, бакалавриат, лицей, IT STEP.
+const LOGOS = [KpiLogo, KpiLogo, LyceumLogo, StepLogo]
 
 // «C/C++» не должно разрываться посреди строки.
 const whole = (text) => text.split(/(C\/C\+\+|C\+\+)/).map((part, i) => (i % 2 ? <span className="pf-whole" key={i}>{part}</span> : <Fragment key={i}>{part}</Fragment>))
@@ -114,7 +118,10 @@ export default function Home() {
         <div>
           <h2 className="display big-title">{t.educationTitle}</h2>
           <dl>
-            {t.education.map((e) => <div key={e.when} data-reveal><dt>{e.when}</dt><dd><strong>{e.title}</strong><br />{e.text}</dd></div>)}
+            {t.education.map((e, i) => {
+              const Logo = LOGOS[i]
+              return <div className="pf-study" key={e.when} data-reveal><Logo /><dt>{e.when}</dt><dd><strong>{e.title}</strong><br />{e.text}</dd></div>
+            })}
           </dl>
           <p className="pf-small">{about.small}</p>
         </div>
