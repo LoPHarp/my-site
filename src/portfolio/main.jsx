@@ -1,34 +1,72 @@
-import React, { useEffect } from 'react'
+// Портфолио для работодателей: /my-site/portfolio/. Для посетителя это отдельный сайт:
+// свои шапка, главная, страницы проектов и 3D-город, ссылок на основной сайт нет и обратно тоже.
 import { createRoot } from 'react-dom/client'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import '@fontsource-variable/unbounded'
 import '@fontsource-variable/inter'
-import { LANGS, applyLang, loadLang, useLang, useText } from '../lib/i18n.js'
-import Portfolio from './Portfolio.jsx'
+import '../styles/global.css'
 import './portfolio.css'
+import { LANGS, applyLang, loadLang, setLangUrl, useText } from '../lib/i18n.js'
+import { startScale } from '../lib/scale.js'
+import { SiteContext } from '../lib/site.js'
+import SmoothScroll from '../components/SmoothScroll.jsx'
+import Layout from '../components/Layout.jsx'
+import TelegramParser from '../pages/TelegramParser.jsx'
+import TelegramSender from '../pages/TelegramSender.jsx'
+import Novostroy from '../pages/Novostroy.jsx'
+import PasswordVault from '../pages/PasswordVault.jsx'
+import NexusGrid from '../pages/NexusGrid.jsx'
+import WebSocketDaemon from '../pages/WebSocketDaemon.jsx'
+import CipherSort from '../pages/CipherSort.jsx'
+import WorkspaceManager from '../pages/WorkspaceManager.jsx'
+import EspAudit from '../pages/EspAudit.jsx'
+import NeonFront from '../pages/NeonFront.jsx'
+import City from '../pages/City.jsx'
+import Home from './Home.jsx'
+import { Bottom, Top } from './Frame.jsx'
 
-// Страница для работодателей: всегда открывается по-английски, другой язык только по ?lang=.
-// Выбор языка на основном сайте здесь не учитывается.
-const asked = new URLSearchParams(window.location.search).get('lang')
-const first = LANGS.some((l) => l.id === asked) ? asked : 'en'
+const SITE = { portfolio: true, hidden: [] }
+// На страницах проектов кнопки «Заказать похожее» нет: здесь человек смотрит работы, а не заказывает.
+const PROJECT = { portfolio: true, hidden: ['/contacts'] }
 
-async function show(lang) {
-  applyLang(await loadLang(lang))
-}
+const path = window.location.pathname
+setLangUrl((lang) => `${path}${lang === 'en' ? '' : `?lang=${lang}`}${window.location.hash}`)
+startScale()
+
+const project = (page) => <SiteContext.Provider value={PROJECT}>{page}</SiteContext.Provider>
 
 function App() {
-  const lang = useLang()
   const t = useText('portfolio')
-
-  useEffect(() => { document.title = t.pageTitle }, [t])
-
-  const pick = (e, id) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-    e.preventDefault()
-    window.history.replaceState(null, '', id === 'en' ? window.location.pathname : `?lang=${id}`)
-    show(id)
-  }
-
-  return <Portfolio lang={lang} onLang={pick} />
+  return (
+    <SiteContext.Provider value={SITE}>
+      <SmoothScroll>
+        <Layout Top={Top} Bottom={Bottom} brand={t.name} home={{ title: t.pageTitle, description: t.description }} music={false}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/works" element={<Home />} />
+            <Route path="/contacts" element={<Home />} />
+            <Route path="/city" element={<City />} />
+            <Route path="/works/telegram-parser" element={project(<TelegramParser />)} />
+            <Route path="/works/telegram-sender" element={project(<TelegramSender />)} />
+            <Route path="/works/novostroy" element={project(<Novostroy />)} />
+            <Route path="/works/password-vault" element={project(<PasswordVault />)} />
+            <Route path="/works/nexus-grid" element={project(<NexusGrid />)} />
+            <Route path="/works/websocket-daemon" element={project(<WebSocketDaemon />)} />
+            <Route path="/works/ciphersort" element={project(<CipherSort />)} />
+            <Route path="/works/esp32-wifi-audit" element={project(<EspAudit />)} />
+            <Route path="/works/neon-front" element={project(<NeonFront />)} />
+            <Route path="/works/workspace-manager" element={project(<WorkspaceManager />)} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+      </SmoothScroll>
+    </SiteContext.Provider>
+  )
 }
 
-show(first).then(() => createRoot(document.getElementById('root')).render(<App />))
+// Всегда открывается по-английски, другой язык только по ?lang= (его ставит переключатель).
+const asked = new URLSearchParams(window.location.search).get('lang')
+loadLang(LANGS.some((l) => l.id === asked) ? asked : 'en').then((data) => {
+  applyLang(data)
+  createRoot(document.getElementById('root')).render(<HashRouter><App /></HashRouter>)
+})

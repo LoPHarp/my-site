@@ -24,7 +24,8 @@ function loadFonts({ home }) {
   return Promise.race([Promise.allSettled(fonts), new Promise((done) => setTimeout(done, 2500))])
 }
 
-export default function Layout({ children }) {
+// Шапка, подвал, подписи вкладки и музыка заменяются: этим же каркасом пользуется /portfolio/.
+export default function Layout({ children, Top = Header, Bottom = Footer, brand = 'Denys', home, music = true }) {
   const navigate = useNavigate()
   const location = useLocation()
   const lenis = useLenisInstance()
@@ -39,9 +40,9 @@ export default function Layout({ children }) {
   useEffect(() => {
     const path = location.pathname
     const name = path === '/city' ? nav.city : path.startsWith('/works/') ? texts[path.slice(7)]?.card?.title : nav[sectionOf(path)]
-    document.title = path === '/' ? meta.title : `${name || notFound.title} · Denys`
-    document.querySelector('meta[name="description"]').content = meta.description
-  }, [location.pathname, texts, nav, meta, notFound])
+    document.title = path === '/' ? home?.title || meta.title : `${name || notFound.title} · ${brand}`
+    document.querySelector('meta[name="description"]').content = home?.description || meta.description
+  }, [location.pathname, texts, nav, meta, notFound, brand, home?.title, home?.description])
 
   // Первый заход: занавес уезжает вверх.
   useGSAP(() => {
@@ -103,11 +104,11 @@ export default function Layout({ children }) {
     <TransitionContext.Provider value={go}>
       {location.pathname !== '/city' && <CircuitBackground />}
       <SwitchLangContext.Provider value={switchLang}>
-        <Header />
+        <Top />
       </SwitchLangContext.Provider>
       <main key={lang + location.pathname}>{children}</main>
-      {location.pathname !== '/city' && <Footer />}
-      <SoundWaves hidden={location.pathname === '/works/neon-front'} />
+      {location.pathname !== '/city' && <Bottom />}
+      {music && <SoundWaves hidden={location.pathname === '/works/neon-front'} />}
       <div className="veil" ref={veil} aria-hidden="true">
         <span className="veil__label" ref={label} />
       </div>

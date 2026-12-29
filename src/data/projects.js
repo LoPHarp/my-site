@@ -110,4 +110,7 @@ export const projects = [
 ]
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug)
-export const nextProject = (slug) => projects[(projects.findIndex((p) => p.slug === slug) + 1) % projects.length]
+export const nextProject = (slug, ready) => {
+  const list = ready ? projects.filter((p) => p.cover) : projects
+  return list[(list.findIndex((p) => p.slug === slug) + 1) % list.length]
+}

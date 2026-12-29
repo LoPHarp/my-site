@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useContext, useMemo, useRef } from 'react'
 import PageHead from '../components/PageHead.jsx'
 import TLink from '../components/TLink.jsx'
 import Magnetic from '../components/Magnetic.jsx'
@@ -7,6 +7,7 @@ import Viewer from '../components/Viewer.jsx'
 import NextProject from '../components/NextProject.jsx'
 import { getProject } from '../data/projects.js'
 import { media, useLang, useText } from '../lib/i18n.js'
+import { SiteContext } from '../lib/site.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
 
@@ -21,6 +22,7 @@ export default function NeonFront() {
   const t = useText('neon-front')
   const ui = useText('site').project
   const lang = useLang()
+  const from = useContext(SiteContext).portfolio ? '&from=portfolio' : ''
   const project = getProject('neon-front')
   const list = useMemo(() => screens.map((s) => ({ ...s, ...t.inside.screens[s.id] })), [t])
 
@@ -35,7 +37,7 @@ export default function NeonFront() {
       <PageHead kicker={t.kicker} title={t.title} lead={t.lead} />
       <div className="parser__cta">
         {/* Игра живёт на отдельной странице и скачивается только по этой кнопке */}
-        <Magnetic><a className="btn btn--solid" href={`${BASE}neonfront/?lang=${lang}`}>{t.play}</a></Magnetic>
+        <Magnetic><a className="btn btn--solid" href={`${BASE}neonfront/?lang=${lang}${from}`}>{t.play}</a></Magnetic>
         <Magnetic><a className="btn" href={CODE} target="_blank" rel="noreferrer">{ui.code}</a></Magnetic>
         <Magnetic><TLink to="/contacts" className="btn">{ui.order}</TLink></Magnetic>
       </div>

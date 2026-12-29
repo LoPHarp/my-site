@@ -50,10 +50,13 @@ export async function initLang() {
 
 // Запоминаем только то, что человек выбрал сам. Язык остаётся и в адресе, чтобы ссылку можно было отправить.
 export function rememberLang(lang) {
-  try { localStorage.setItem(KEY, lang) } catch { /* хранилище закрыто: язык останется в адресе */ }
+  if (urls.store) try { localStorage.setItem(KEY, lang) } catch { /* хранилище закрыто: язык останется в адресе */ }
   window.history.replaceState(window.history.state, '', langUrl(lang))
 }
-export const langUrl = (lang) => `${BASE}${lang}/${window.location.hash}`
+const urls = { store: true, make: (lang) => `${BASE}${lang}/${window.location.hash}` }
+export const langUrl = (lang) => urls.make(lang)
+// У /portfolio/ свои адреса, и выбор языка там не переносится на основной сайт.
+export const setLangUrl = (make) => Object.assign(urls, { make, store: false })
 
 export const useLang = () => useSyncExternalStore(subscribe, () => current.lang)
 

@@ -1,6 +1,5 @@
 {
   "pageTitle": "Denys Manuilov — portfolio",
-  "fullSite": "Full animated site",
   "name": "Denys Manuilov",
   "role": "AI-Assisted Developer: C/C++, Python, automation, websites",
   "summary": "Computer engineer who builds working software with AI tools (Claude Code, Gemini, ChatGPT): I define the task, assemble the project, test it and bring it to a working state. Main languages are C and C++. I have delivered commercial orders: a website, Telegram tools and a real-time server.",
@@ -14,14 +13,13 @@
     "site": "Open the site",
     "details": "Details",
     "code": "Code on GitHub",
-    "play": "Play",
-    "open": "Open"
+    "play": "Play"
   },
   "projects": {
     "novostroy": {
       "title": "Website for a construction company",
       "stack": "HTML, CSS, JavaScript",
-      "text": "A website presenting the company’s new-build properties."
+      "text": "A website for a company doing turnkey renovation and construction in Cyprus."
     },
     "parser": {
       "title": "Telegram lead parser",
@@ -67,11 +65,6 @@
       "title": "NEON FRONT",
       "stack": "JavaScript, Three.js, WebGL",
       "text": "A 3D shooter in the browser with classes, vehicles, weather and destruction."
-    },
-    "city": {
-      "title": "3D project city",
-      "stack": "Three.js, WebGL",
-      "text": "An interactive 3D city on my site that presents the projects."
     },
     "routing": {
       "title": "Network routing simulator",
@@ -127,5 +120,12 @@
       "title": "Software development",
       "text": "IT STEP Computer Academy"
     }
-  ]
+  ],
+  "description": "Denys Manuilov, developer in Limassol, Cyprus: C/C++, Python, automation, websites.",
+  "navHome": "Portfolio",
+  "seeProjects": "See projects",
+  "moreTitle": "Not yet written up",
+  "cityTitle": "3D project city",
+  "cityText": "All my main projects on one circuit board you can fly through.",
+  "cityOpen": "Walk through the city"
 }
