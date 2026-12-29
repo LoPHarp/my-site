@@ -17,10 +17,10 @@ export class Occupancy {
   maxH(cx, cz, w, d) { let h = 99; for (let x = cx - w / 2 + 0.5; x < cx + w / 2; x++) for (let z = cz - d / 2 + 0.5; z < cz + d / 2; z++) { const i = this.idx(x, z); if (i >= 0) h = Math.min(h, this.h[i]) } return h }
 }
 
-export function reserve(occ) {
+export function reserve(occ, withSlot = true) {
   occ.rect(0, 0, CORE.half * 2 + 5, CORE.half * 2 + 5, 2)
   for (const d of DISTRICTS) occ.disc(d.pos[0], d.pos[1], 11.5, 2)
-  occ.rect(SLOT.pos[0], SLOT.pos[1] + 2, 22, 24, 2)
+  if (withSlot) occ.rect(SLOT.pos[0], SLOT.pos[1] + 2, 22, 24, 2)
   // Края платы и крепёжные отверстия.
   const { w, d } = BOARD
   for (const s of [-1, 1]) { occ.rect(0, s * (d / 2 - 1), w, 3, 2); occ.rect(s * (w / 2 - 1), 0, 3, d, 2) }

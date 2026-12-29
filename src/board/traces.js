@@ -55,12 +55,12 @@ export class Ribbons {
 }
 
 // Шины к районам и мелкие дорожки между корпусами. Возвращает занятые места, чтобы город их не закрывал.
-export function buildTraces(U, rnd, occ) {
+export function buildTraces(U, rnd, occ, withSlot = true) {
   const rb = new Ribbons()
   const lime = col(LIME)
   const vias = []
 
-  for (const d of [...DISTRICTS, SLOT]) {
+  for (const d of withSlot ? [...DISTRICTS, SLOT] : DISTRICTS) {
     const mid = BUSES[d.id], ink2 = col(d.color)
     const n = d.id === 'slot' ? 9 : 8, pitch = 0.52
     for (let i = 0; i < n; i++) {
@@ -89,6 +89,8 @@ export function buildTraces(U, rnd, occ) {
     [[42, -32], [47, -27], [47, -14], [52, -9]], [[52, 9], [47, 14], [47, 28], [42, 33]],
     [[28, 34], [23, 39], [9.5, 39]], [[-9.5, 39], [-23, 39], [-28, 34]],
   ]
+  // Без свободного места кольцо идёт напрямую там, где оно стояло.
+  if (!withSlot) ringPts.push([[9.5, 39], [-9.5, 39]])
   ringPts.forEach((pts, k) => {
     const A = col([...DISTRICTS, SLOT][k % 8].color), B = col([...DISTRICTS, SLOT][(k + 1) % 8].color)
     for (let i = 0; i < 4; i++) rb.line(offsetLine(pts, (i - 1.5) * 0.5), { w: 0.13, halo: 0.42, ink: A, ink2: B, a: 0.5, seed: rnd(), dir: rnd() < 0.5 ? 1 : -1 })

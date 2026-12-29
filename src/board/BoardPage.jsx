@@ -3,8 +3,6 @@ import { DISTRICTS, SLOT } from './layout.js'
 import './board.css'
 
 // Витрина: закреплённая 3D-сцена и обычная страница поверх неё. Прокрутка только выбирает место, всё остальное живёт само.
-const STOPS = [...DISTRICTS, SLOT]
-const LAST = STOPS.length
 // Готовые кадры для тех, у кого 3D не запускается.
 const POSTERS = import.meta.glob('./posters/*.webp', { eager: true, query: '?url', import: 'default' })
 
@@ -32,7 +30,10 @@ function Neon({ text, tag: Tag = 'h2' }) {
   )
 }
 
-export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
+// closed: город для портфолио. Свободного места нет, а прокрутка идёт по кругу.
+export default function BoardPage({ t, links, onBoard, quality, scrollTo, closed, lock }) {
+  const STOPS = useMemo(() => (closed ? DISTRICTS : [...DISTRICTS, SLOT]), [closed])
+  const LAST = STOPS.length
   const root = useRef(null), canvas = useRef(null), labels = useRef([]), rail = useRef([]), board = useRef(null)
   const [mode, setMode] = useState(() => (media('(prefers-reduced-motion: reduce)') || !hasWebGL() ? 'still' : 'live'))
   const [ready, setReady] = useState(false)
@@ -112,7 +113,7 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
       if (dead) return
       const el = canvas.current
       const b = await createBoard(el, {
-        quality, slotText: t.slot.label,
+        quality, slotText: t.slot.label, withSlot: !closed,
         onProgress: (v) => { if (!dead) setLoad(v) },
         onHover: (id, i) => { if (!dead) setHover(i) },
         onQuality: (name) => { root.current?.style.setProperty('--glow', name === 'low' || name === 'lite' ? 0.6 : 1); onBoard?.(board.current, name) },
@@ -163,7 +164,7 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
         })
         const r = Math.min(LAST, Math.max(0, at)); rail.current[0]?.style.setProperty('--at', r / LAST)
         // На телефоне деталь сама встаёт на свободное место.
-        if (coarse) { took = on === LAST ? took + dt : 0; b.takeSlot(took > 1.3) }
+        if (coarse && !closed) { took = on === LAST ? took + dt : 0; b.takeSlot(took > 1.3) }
       }
       setReady(true)
       b.run(); requestAnimationFrame(() => b.start())
@@ -186,6 +187,44 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => { window.removeEventListener('scroll', on); setHeld(true) }
   }, [mode])
+
+  // По кругу: вверх с начала ведёт к последнему проекту, вниз с конца возвращает к общему виду.
+  useEffect(() => {
+    if (!closed) return
+    let moved = 0, busy = false, touch = null, timer = 0
+    const scroll = () => { moved = performance.now() }
+    const jump = (i) => {
+      busy = true
+      root.current.classList.add('is-jump')
+      timer = setTimeout(() => {
+        lock?.(true)
+        const s = root.current.querySelectorAll('[data-stop]')[i]
+        const top = i ? s.getBoundingClientRect().top + window.scrollY + (s.offsetHeight - window.innerHeight) / 2 : 0
+        if (scrollTo) scrollTo(top, true); else window.scrollTo({ top, behavior: 'instant' })
+        board.current?.jump(i)
+        timer = setTimeout(() => { root.current.classList.remove('is-jump'); lock?.(false); busy = false }, 500)
+      }, 250)
+    }
+    const turn = (down) => {
+      // Только если человек уже стоит на краю, а не долетел до него с разгона.
+      if (busy || performance.now() - moved < 400) return
+      const end = document.documentElement.scrollHeight - window.innerHeight
+      if (!down && window.scrollY <= 2) jump(LAST)
+      else if (down && window.scrollY >= end - 2) jump(0)
+    }
+    const wheel = (e) => { if (Math.abs(e.deltaY) > 4) turn(e.deltaY > 0) }
+    const start = (e) => { touch = e.touches[0].clientY }
+    const end = (e) => { const d = touch - e.changedTouches[0].clientY; if (Math.abs(d) > 60) turn(d > 0) }
+    const key = (e) => { if (['ArrowUp', 'PageUp'].includes(e.key)) turn(false); else if (['ArrowDown', 'PageDown'].includes(e.key)) turn(true) }
+    const opt = { passive: true }
+    window.addEventListener('scroll', scroll, opt); window.addEventListener('wheel', wheel, opt)
+    window.addEventListener('touchstart', start, opt); window.addEventListener('touchend', end, opt); window.addEventListener('keydown', key)
+    return () => {
+      clearTimeout(timer); lock?.(false)
+      window.removeEventListener('scroll', scroll); window.removeEventListener('wheel', wheel)
+      window.removeEventListener('touchstart', start); window.removeEventListener('touchend', end); window.removeEventListener('keydown', key)
+    }
+  }, [closed, LAST, scrollTo, lock])
 
   const take = (v) => () => { if (!coarse) board.current?.takeSlot(v) }
   const cls = (i) => `bd-panel${active === i && held ? ' is-on' : ''}`
@@ -231,7 +270,7 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
         </section>
       ))}
 
-      <section className="bd-stop bd-stop--slot" data-stop style={{ '--c': SLOT.color }}>
+      {!closed && <section className="bd-stop bd-stop--slot" data-stop style={{ '--c': SLOT.color }}>
         <div className={cls(LAST)}>
           <Neon text={t.slot.title} />
           <p>{t.slot.text}</p>
@@ -240,7 +279,7 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo }) {
             <a className="bd-btn" {...links.works}>{t.slot.works}</a>
           </div>
         </div>
-      </section>
+      </section>}
 
       <nav className="bd-rail" aria-label={t.route} ref={(e) => { rail.current[0] = e }}>
         <i aria-hidden="true" />

@@ -75,3 +75,7 @@
   .is-on .bd-ch { animation: none; }
   .bd-stage picture { transition: none; }
 }
+
+/* Прыжок по кругу: кадр на миг гаснет, чтобы камера не летела через весь город. */
+.bd .bd-stage { transition: opacity 0.25s; }
+.bd.is-jump .bd-stage { opacity: 0; }

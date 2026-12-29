@@ -20,7 +20,7 @@ const nextFrame = () => new Promise((r) => { const c = new MessageChannel(); c.p
 function random(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
 
 // Создаёт сцену на готовом <canvas>. Страница только сообщает прогресс прокрутки и слушает события.
-export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PROJECT', onProgress = () => {}, onHover = () => {}, onQuality = () => {}, onLost = () => {}, manual = false } = {}) {
+export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PROJECT', onProgress = () => {}, onHover = () => {}, onQuality = () => {}, onLost = () => {}, manual = false, withSlot = true } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: manual })
   const gl = renderer.getContext()
   renderer.autoClear = false
@@ -41,9 +41,9 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
 
   // Сборка по частям, чтобы страница не замирала.
   const occ = new Occupancy(BOARD.w, BOARD.d)
-  reserve(occ)
+  reserve(occ, withSlot)
   const labels = new Labels(U, aniso)
-  const { mesh: traces, vias } = buildTraces(U, rnd, occ)
+  const { mesh: traces, vias } = buildTraces(U, rnd, occ, withSlot)
   scene.add(traces)
   onProgress(0.1); await nextFrame()
   const city = buildCity(U, rnd, occ, scene)
@@ -55,7 +55,7 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
   const core = buildCore({ U, labels, quality: q })
   scene.add(core.group)
   const slot = buildSlot({ U, labels, quality: q, text: slotText })
-  scene.add(slot.group)
+  if (withSlot) scene.add(slot.group)
   onProgress(0.45); await nextFrame()
   const districts = []
   for (const B of buildDistricts({ U, labels, quality: q, rnd, trash })) { scene.add(B.g); districts.push(B); onProgress(0.45 + (districts.length / DISTRICTS.length) * 0.45); await nextFrame() }
@@ -154,7 +154,7 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
   }
 
   // ------------------------------------------------------------ камера
-  const LAST = DISTRICTS.length + 1
+  const LAST = DISTRICTS.length + (withSlot ? 1 : 0)
   const state = { goal: 0, u: 0, vel: 0, intro: 0, introOn: false, mx: 0, my: 0, sx: 0, sy: 0, hover: null, take: false, time: 0, roll: 0, shiftX: 0, shiftY: 0, pointer: false }
   const pos = new Vector3(), tgt = new Vector3(), a3 = [0, 0, 0], b3 = [0, 0, 0], right = new Vector3(), up = new Vector3(), dir = new Vector3(), prevPos = new Vector3()
 
@@ -176,7 +176,7 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     let fov = sample(keys, u, 'fov')
     pos.set(...a3); tgt.set(...b3)
     // Общий план медленно плывёт.
-    const over = clamp(1 - u * 1.6), end = clamp((u - LAST + 0.6) * 1.6)
+    const over = clamp(1 - u * 1.6), end = withSlot ? clamp((u - LAST + 0.6) * 1.6) : 0
     if (over > 0) { const a = Math.sin(t * 0.11) * 0.13 * over, c = Math.cos(a), s = Math.sin(a), x0 = pos.x, z0 = pos.z; pos.x = x0 * c - z0 * s; pos.z = x0 * s + z0 * c }
     pos.y += Math.sin(t * 0.5) * 0.18
     // Вступление: крупно процессор, потом отъезд.
@@ -212,14 +212,14 @@ export async function createBoard(canvas, { quality: forced, slotText = 'YOUR PR
     camera.updateMatrixWorld()
     state.focus = dist * (state.intro < 0.4 && u < 0.5 ? 0.9 : 1); state.at = u
     // Над городом воздух чище, внизу дымка; макросъёмка только вблизи.
-    const wide = clamp(Math.max(1 - u * 2, (u - LAST + 0.5) * 0.9)) * far
+    const wide = clamp(Math.max(1 - u * 2, withSlot ? (u - LAST + 0.5) * 0.9 : 0)) * far
     U.uFog.value = 0.0082 - 0.0046 * wide
     state.aper = 0.85 - 0.5 * wide
   }
 
   // ------------------------------------------------------------ указатель
   const ray = new Raycaster(), ndc = new Vector2(), hitP = new Vector3(), oc = new Vector3()
-  const spots = [...DISTRICTS, SLOT].map((d, i) => ({ id: d.id, i: i + 1, c: new Vector3(d.pos[0], 4.5, d.pos[1]), r: 7.5 }))
+  const spots = (withSlot ? [...DISTRICTS, SLOT] : DISTRICTS).map((d, i) => ({ id: d.id, i: i + 1, c: new Vector3(d.pos[0], 4.5, d.pos[1]), r: 7.5 }))
   const groundAt = () => { const o = ray.ray.origin, d = ray.ray.direction; if (d.y > -0.02) return null; const t = -o.y / d.y; return t > 0 && t < 200 ? hitP.copy(o).addScaledVector(d, t) : null }
   function pick() {
     ndc.set(state.mx, -state.my); ray.setFromCamera(ndc, camera)

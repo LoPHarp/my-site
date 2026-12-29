@@ -6,8 +6,9 @@ import { useLenisInstance } from '../components/SmoothScroll.jsx'
 import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { flickerLamp, revealBlocks, revealTitle } from '../lib/effects.js'
-import cityPoster from '../board/posters/0.webp'
 import Card from './Card.jsx'
+import CityCard from './CityCard.jsx'
+import Icon from './Icon.jsx'
 import { Contacts } from './Frame.jsx'
 import { commercial, other, unfinished } from './projects.js'
 
@@ -62,13 +63,15 @@ export default function Home() {
             <path className="trace__pulse" d="M0 20 H120 L140 6 H260 L280 20 H400 L420 34 H520 L540 20 H600" />
             <circle cx="140" cy="6" r="3" /><circle cx="280" cy="20" r="3" /><circle cx="420" cy="34" r="3" /><circle cx="540" cy="20" r="3" />
           </svg>
-          <p className="pf-role hero__fade">{whole(t.role)}</p>
-          <p className="pf-summary hero__fade">{whole(t.summary)}</p>
-          <p className="pf-where hero__fade">{t.where}</p>
+          <div className="pf-about hero__fade">
+          <p className="pf-role">{whole(t.role)}</p>
+          <p className="pf-summary">{whole(t.summary)}</p>
+          <p className="pf-where">{t.where}</p>
+          </div>
           <div className="hero__fade"><Contacts /></div>
           <div className="hero__cta hero__fade">
-            <Magnetic><button className="btn btn--solid" onClick={() => scrollTo('projects')}>{t.seeProjects}</button></Magnetic>
-            <Magnetic><TLink to="/city" className="btn" data-cursor="link">{t.cityTitle}</TLink></Magnetic>
+            <Magnetic><button className="btn btn--solid" onClick={() => scrollTo('projects')}><Icon name="down" />{t.seeProjects}</button></Magnetic>
+            <Magnetic><TLink to="/city" className="btn" data-cursor="link"><Icon name="city" />{t.cityTitle}</TLink></Magnetic>
           </div>
         </div>
         <div className="pf-photo hero__fade">
@@ -98,14 +101,7 @@ export default function Home() {
       </section>
 
       <section className="pf-section">
-        <div className="pf-city" data-reveal>
-          <img src={cityPoster} alt="" loading="lazy" decoding="async" />
-          <div>
-            <h2>{t.cityTitle}</h2>
-            <p>{t.cityText}</p>
-            <TLink to="/city" className="btn btn--solid" data-cursor="link">{t.cityOpen}</TLink>
-          </div>
-        </div>
+        <CityCard />
       </section>
 
       <section className="pf-section pf-facts">

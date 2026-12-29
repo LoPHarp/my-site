@@ -31,7 +31,8 @@ const PROJECT = { portfolio: true, hidden: ['/contacts'] }
 
 const path = window.location.pathname
 setLangUrl((lang) => `${path}${lang === 'en' ? '' : `?lang=${lang}`}${window.location.hash}`)
-startScale()
+// Мельче 92% не уменьшаем: на небольших окнах текст и картинки должны оставаться крупными.
+startScale(0.92)
 
 const project = (page) => <SiteContext.Provider value={PROJECT}>{page}</SiteContext.Provider>
 

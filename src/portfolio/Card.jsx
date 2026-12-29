@@ -4,6 +4,7 @@ import CardCover from '../components/CardCover.jsx'
 import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import Routing from './Routing.jsx'
+import Icon from './Icon.jsx'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -29,7 +30,7 @@ export default function Card({ item }) {
     return () => { el.removeEventListener('mousemove', move); el.removeEventListener('mouseleave', leave) }
   }, { scope: ref })
 
-  const out = (href, label) => <a href={href} target="_blank" rel="noreferrer" data-cursor="link">{label}</a>
+  const out = (href, label, icon) => <a href={href} target="_blank" rel="noreferrer" data-cursor="link"><Icon name={icon} />{label}</a>
 
   return (
     <div className="card-wrap" data-reveal>
@@ -50,9 +51,9 @@ export default function Card({ item }) {
           </h3>
           <p className="card__text">{p.text}</p>
           <p className="pf-card__links">
-            {item.page && <TLink to={`/works/${item.page}`} data-cursor="link">{t.links.details}</TLink>}
-            {item.site && out(item.site, t.links.site)}
-            {item.code && out(item.code, t.links.code)}
+            {item.page && <TLink to={`/works/${item.page}`} data-cursor="link"><Icon name="details" />{t.links.details}</TLink>}
+            {item.site && out(item.site, t.links.site, 'site')}
+            {item.code && out(item.code, t.links.code, 'github')}
           </p>
         </div>
         <span className="card__arrow" aria-hidden="true">↗</span>
