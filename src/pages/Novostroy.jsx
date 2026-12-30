@@ -7,7 +7,7 @@ import Clip from '../components/Clip.jsx'
 import Viewer from '../components/Viewer.jsx'
 import NextProject from '../components/NextProject.jsx'
 import { getProject } from '../data/projects.js'
-import { SITE, screens, langs } from '../data/novostroy.js'
+import { SITE, SITE_V2, screens, langs } from '../data/novostroy.js'
 import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle } from '../lib/effects.js'
@@ -33,6 +33,7 @@ export default function Novostroy() {
       <PageHead kicker={t.kicker} title={<>{t.title[0]}<br />{t.title[1]}</>} lead={t.lead} />
       <div className="parser__cta">
         <Magnetic><a className="btn btn--solid" href={SITE} target="_blank" rel="noreferrer">{t.visit}</a></Magnetic>
+        <Magnetic><a className="btn" href={SITE_V2} target="_blank" rel="noreferrer">{t.visit2}</a></Magnetic>
         <Magnetic><TLink to="/contacts" className="btn">{common.order}</TLink></Magnetic>
       </div>
       <div className="parser__film">
