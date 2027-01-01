@@ -14,6 +14,7 @@ import CipherSort from './pages/CipherSort.jsx'
 import WorkspaceManager from './pages/WorkspaceManager.jsx'
 import EspAudit from './pages/EspAudit.jsx'
 import NeonFront from './pages/NeonFront.jsx'
+import RoutingSimulator from './pages/RoutingSimulator.jsx'
 import City from './pages/City.jsx'
 import Services from './pages/Services.jsx'
 import Contacts from './pages/Contacts.jsx'
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/works/esp32-wifi-audit" element={<EspAudit />} />
           <Route path="/works/neon-front" element={<NeonFront />} />
           <Route path="/works/workspace-manager" element={<WorkspaceManager />} />
+          <Route path="/works/routing-simulator" element={<RoutingSimulator />} />
           <Route path="/works/:slug" element={<Project />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contacts" element={<Contacts />} />

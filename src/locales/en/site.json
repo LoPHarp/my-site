@@ -45,6 +45,7 @@
     "lead": "Apps, websites, hardware and backend."
   },
   "categories": {
+    "network": "Networks",
     "games": "Games",
     "all": "All",
     "telegram": "Telegram",

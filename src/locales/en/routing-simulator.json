@@ -1,0 +1,136 @@
+{
+  "card": {
+    "title": "Routing simulator",
+    "short": "Routers find the way on their own. Cut a cable and watch them go around it."
+  },
+  "kicker": "C++ and Qt for Windows and Linux",
+  "title": [
+    "Routing",
+    "simulator"
+  ],
+  "lead": "A living network of routers, switches and computers. You see packets travel, routers learn the way, and what happens when a cable breaks.",
+  "film": "Film: the course work version 1, then the new version 2 with all its features",
+  "note": "The film starts with my university course work (its window is in Ukrainian only), then shows the new version, written from scratch.",
+  "path": {
+    "title": "One packet’s journey",
+    "lead": "PC1 writes to PC3. Five links: on each one the packet gets new MAC addresses, while the IP addresses stay the same.",
+    "label": "Links of the path",
+    "alt": "The packet on the network map",
+    "mac": "changes on every link",
+    "ip": "stays the same all the way",
+    "ttl": "only a router lowers it",
+    "from": "From",
+    "to": "To",
+    "hops": [
+      "The computer hands the packet to its switch. It is allowed to pass 64 routers.",
+      "A switch only passes the packet on, so TTL is untouched.",
+      "The first router picked the way from its table and took one off TTL.",
+      "The second router took one more off and passed the packet into the receiver’s network.",
+      "The packet has arrived. The IP addresses are the same as at the start."
+    ]
+  },
+  "gallery": {
+    "title": "What happens in the network",
+    "alt": "Simulator screen",
+    "screens": {
+      "04-failures-traffic": {
+        "title": "Failures and busy network",
+        "text": "Background traffic and random failures test the network."
+      },
+      "06-dijkstra-steps": {
+        "title": "Dijkstra step by step",
+        "text": "Watch the shortest paths being found one router at a time."
+      },
+      "05-map-exchange": {
+        "title": "Routers learn the network",
+        "text": "Messages spread until every router has the same map."
+      },
+      "03-cable-cut": {
+        "title": "A cut cable",
+        "text": "Cut a cable during a transfer and the network finds another way."
+      },
+      "09-packet-inside": {
+        "title": "Inside a packet",
+        "text": "Click a flying packet to read its headers."
+      },
+      "07-ping-traceroute": {
+        "title": "Ping and traceroute",
+        "text": "A console like on real equipment shows whether a device answers and by which way."
+      },
+      "11-rip-vs-ospf": {
+        "title": "RIP against OSPF",
+        "text": "Both protocols measured on the same network."
+      },
+      "12-analysis": {
+        "title": "Analysis charts",
+        "text": "How packet size and line errors change overhead, time and delivery."
+      }
+    }
+  },
+  "more": {
+    "title": "And also",
+    "list": {
+      "01-network": {
+        "title": "A network with addresses",
+        "text": "Routers, switches, computers and servers, each with its own IP address."
+      },
+      "02-transfer": {
+        "title": "Sending a message",
+        "text": "The message is split into packets that travel the chosen path; routers light up as they pass."
+      },
+      "08-show-ip-route": {
+        "title": "The routing table",
+        "text": "show ip route lists where a router sends each address."
+      },
+      "10-rip": {
+        "title": "RIP protocol",
+        "text": "Switch the network to RIP and see how it behaves differently."
+      },
+      "13-live-charts": {
+        "title": "Live charts",
+        "text": "Speed, delay, losses and the busiest cables while you watch."
+      },
+      "14-routing-table": {
+        "title": "Routes of a router",
+        "text": "Every destination with its path and cost."
+      },
+      "15-event-log": {
+        "title": "Event log",
+        "text": "Everything that happened, in order."
+      },
+      "16-results": {
+        "title": "Results and CSV",
+        "text": "Totals of each transfer, saved to a table file."
+      },
+      "17-editor": {
+        "title": "Build your own network",
+        "text": "Add devices and cables, then save the network."
+      },
+      "18-view-no-zones": {
+        "title": "A clean view",
+        "text": "Zones and addresses can be switched on and off."
+      }
+    }
+  },
+  "details": {
+    "title": "How it is built",
+    "list": [
+      {
+        "title": "From course work",
+        "text": "Version 1 was my course work at Kyiv Polytechnic. Version 2 is written from scratch, with addresses, a console, two protocols and charts."
+      },
+      {
+        "title": "A separate core",
+        "text": "The network is simulated in a part of its own, without the window, and it is covered by automated tests."
+      },
+      {
+        "title": "Own charts",
+        "text": "The charts and the map are drawn by the program’s own code, so they update while data is moving."
+      },
+      {
+        "title": "Four languages",
+        "text": "Russian, Ukrainian, English and Greek, switched with one button."
+      }
+    ]
+  }
+}

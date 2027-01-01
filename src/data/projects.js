@@ -1,5 +1,5 @@
 // Единый список проектов. Название и подпись карточки лежат в src/locales/<язык>/<slug>.json (card), названия категорий в site.json.
-export const categories = ['all', 'telegram', 'web', 'games', 'hardware', 'backend', 'security', 'automation']
+export const categories = ['all', 'telegram', 'web', 'games', 'hardware', 'network', 'backend', 'security', 'automation']
 
 export const projects = [
   {
@@ -76,6 +76,16 @@ export const projects = [
     coverCalm: true, // на телефоне нарисованная сцена, а не ролик при наведении
   },
   {
+    slug: 'routing-simulator',
+    category: 'network',
+    year: '2027',
+    // У проекта своя страница: src/pages/RoutingSimulator.jsx
+    stack: ['C++17', 'Qt 6', 'Qt Quick', 'CMake', 'Dijkstra', 'OSPF', 'RIP'],
+    accent: '#2de2e6',
+    cover: 'routing/card',
+    mainOnly: true, // на /portfolio/ этой страницы пока нет
+  },
+  {
     slug: 'websocket-daemon',
     category: 'backend',
     year: '2026',
@@ -111,6 +121,6 @@ export const projects = [
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug)
 export const nextProject = (slug, ready) => {
-  const list = ready ? projects.filter((p) => p.cover) : projects
+  const list = ready ? projects.filter((p) => p.cover && !p.mainOnly) : projects
   return list[(list.findIndex((p) => p.slug === slug) + 1) % list.length]
 }
