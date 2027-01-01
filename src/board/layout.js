@@ -1,10 +1,13 @@
 // План платы: где что стоит, как идут шины и как летит камера. Одна единица примерно как этаж дома.
 export const BOARD = { w: 148, d: 102, r: 5 }
 export const CORE = { half: 8 }
+// На /portfolio/ симулятора маршрутизации нет: там свой город, без этого района.
+const PORTFOLIO = typeof window !== 'undefined' && window.location.pathname.includes('/portfolio')
 
 // Порядок такой же, как у проектов на сайте. Облёт по часовой стрелке, если смотреть сверху.
-export const DISTRICTS = [
+const ALL = [
   { id: 'parser', slug: 'telegram-parser', color: '#e09a4a', pos: [-36, 27], yaw: -45, half: 8 },
+  { id: 'routing', slug: 'routing-simulator', color: '#2de2e6', pos: [-58, 36], yaw: -58, half: 8 },
   { id: 'sender', slug: 'telegram-sender', color: '#8f74ff', pos: [-56, 0], yaw: -90, half: 8 },
   { id: 'novostroy', slug: 'novostroy', color: '#ffcf92', pos: [-58, -36], yaw: -140, half: 8 },
   { id: 'workspace', slug: 'workspace-manager', color: '#ff4d8f', pos: [-36, -27], yaw: -135, half: 8 },
@@ -15,12 +18,14 @@ export const DISTRICTS = [
   { id: 'neon', slug: 'neon-front', color: '#c6ff3d', pos: [58, 36], yaw: 58, half: 8 },
   { id: 'daemon', slug: 'websocket-daemon', color: '#4f82ff', pos: [36, 27], yaw: 45, half: 8 },
 ]
+export const DISTRICTS = PORTFOLIO ? ALL.filter((d) => d.id !== 'routing') : ALL
 export const SLOT = { id: 'slot', color: '#c6ff3d', pos: [0, 36], yaw: 0, half: 8 }
 export const LIME = '#c6ff3d'
 
 // Осевые линии шин от процессора к районам: только прямые и 45°, как на настоящих платах.
 export const BUSES = {
   parser: [[-8, 5], [-14, 5], [-30.2, 21.2]],
+  routing: [[-8, 3], [-16, 3], [-23, 10], [-44, 10], [-51, 17], [-51, 31]],
   sender: [[-8, 0], [-20, 0], [-25, 5], [-36, 5], [-41, 0], [-47.6, 0]],
   novostroy: [[-8, -3], [-22, -3], [-29, -10], [-44, -10], [-51, -17], [-51, -31]],
   vault: [[0, -8], [0, -13], [-4, -17], [-4, -22], [0, -26], [0, -28.6]],
@@ -43,6 +48,7 @@ export function toWorld(d, [x, y, z]) {
 
 // Кадры камеры в координатах района: откуда, куда, угол, сдвиг картинки (доля экрана), расстояние резкости.
 const SHOTS = {
+  routing: { pos: [-6.5, 12, 25], tgt: [0, 5.3, 0], fov: 40, tall: { pos: [-9, 17, 41], tgt: [0.6, 5, 0], fov: 49 } },
   parser: { pos: [7, 7.8, 26], tgt: [4, 4.4, 0], fov: 37, tall: { pos: [10, 10.5, 40], tgt: [3.2, 3.6, 0], fov: 46 } },
   sender: { pos: [-7.5, 9, 26.5], tgt: [0, 7, 0], fov: 39, tall: { pos: [-8, 9, 36], tgt: [0, 7, 0], fov: 46 } },
   novostroy: { pos: [13, 8.4, 25.5], tgt: [0.6, 7.6, 0], fov: 39, tall: { pos: [15, 9, 33], tgt: [0.4, 6.6, 0], fov: 46 } },
@@ -69,6 +75,9 @@ const VIA = [
   { pos: [42, 10, 52], tgt: [52, 4.5, 36] },
   { pos: [22, 12, 52], tgt: [12, 3, 26] },
 ]
+
+// С симулятором дорога из парсера в рассыльщик идёт через передний левый угол.
+if (!PORTFOLIO) VIA.splice(1, 1, { pos: [-42, 7, 54], tgt: [-50, 4, 34] }, { pos: [-75, 8, 20], tgt: [-58, 4.5, 16] })
 
 const HERO = { pos: [63, 81, 127], tgt: [14, 0, -1], fov: 40, tall: { pos: [-60, 78, 78], tgt: [4, 0, 2], fov: 53 } }
 // Последний кадр задан относительно свободного места.

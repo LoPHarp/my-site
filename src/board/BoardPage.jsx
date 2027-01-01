@@ -30,6 +30,9 @@ function Neon({ text, tag: Tag = 'h2' }) {
   )
 }
 
+// На какой высоте над районом висит его подпись.
+const TAG_Y = { parser: 11, routing: 13.5, sender: 16.5, novostroy: 19, workspace: 12.5, vault: 13, nexus: 12.5, esp: 14.5, cipher: 14, neon: 13, daemon: 11, slot: 9.5 }
+
 // closed: город для портфолио. Свободного места нет, а прокрутка идёт по кругу.
 export default function BoardPage({ t, links, onBoard, quality, scrollTo, closed, lock }) {
   const STOPS = useMemo(() => (closed ? DISTRICTS : [...DISTRICTS, SLOT]), [closed])
@@ -156,7 +159,7 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo, closed
         labels.current.forEach((l, k) => {
           if (!l) return
           if (tag <= 0) { if (l.style.opacity !== '0') { l.style.opacity = '0'; l.style.visibility = 'hidden' } return }
-          p.y0 = [11, 16.5, 19, 12.5, 13, 12.5, 14.5, 14, 13, 11, 9.5][k]; b.project(k, p)
+          p.y0 = TAG_Y[STOPS[k].id]; b.project(k, p)
           // Подпись не лезет на заголовок и на маршрут справа.
           const half = (wide.current[k] ||= l.firstChild.offsetWidth / 2), y0 = p.y - 60, W = window.innerWidth
           const clash = p.x + half > W - 76 || p.x - half < 12 || y0 < 84 || hero.current.some((b) => p.x - half < b[0] + 18 && p.y > b[1] - 8 && y0 < b[2] + 8)
@@ -232,10 +235,10 @@ export default function BoardPage({ t, links, onBoard, quality, scrollTo, closed
       <div className={`bd-stage${active === 0 ? ' is-top' : ''}${hover > 0 ? ' is-hot' : ''}`} aria-hidden="true">
         {mode === 'live'
           ? <canvas ref={canvas} />
-          : [0, ...STOPS.map((_, i) => i + 1)].map((i) => (Math.abs(i - Math.max(0, active)) < 2 && (
-            <picture key={i} className={active === i ? 'is-on' : ''}>
-              <source media="(max-aspect-ratio: 85/100)" srcSet={POSTERS[`./posters/${i}-tall.webp`]} />
-              <img src={POSTERS[`./posters/${i}.webp`]} alt="" />
+          : ['top', ...STOPS.map((s) => s.id)].map((id, i) => (Math.abs(i - Math.max(0, active)) < 2 && (
+            <picture key={id} className={active === i ? 'is-on' : ''}>
+              <source media="(max-aspect-ratio: 85/100)" srcSet={POSTERS[`./posters/${id}-tall.webp`]} />
+              <img src={POSTERS[`./posters/${id}.webp`]} alt="" />
             </picture>
           )))}
       </div>

@@ -1284,7 +1284,113 @@ function workspace(ctx, d) {
   return B
 }
 
-const MAKERS = { parser, sender, novostroy, vault, nexus, cipher, neon, daemon, esp, workspace }
+// ---------------------------------------------------------------- Симулятор маршрутизации: пакеты идут по сети, кабель рвётся, находят обход
+function routing(ctx, d) {
+  const B = base(ctx, d), { labels } = ctx
+  const hull = B.hull(), k = B.kit()
+  platform(k)
+  const tinted = (hex, emit = 1) => { const m = B.hull(); m.uniforms.uTint.value.set(...new Color(hex).toArray(), 0.37); m.uniforms.uEmit.value = emit; return m }
+  // Узлы сети: [x, высота, z].
+  const N = { pc1: [-6, 2.5, 4.9], a: [-3.4, 3.4, 2.2], b: [0, 2.7, 4.7], c: [-0.5, 5.1, -0.4], e: [3.3, 3.8, 1.8], f: [-5.2, 4.2, -2.6], g: [4.9, 4.6, -2.9], pc3: [6, 2.5, 4.9], top: [0, 9.2, -5] }
+  const ROUTERS = ['a', 'b', 'c', 'e', 'f', 'g']
+
+  // Роутер как в программе: плоская коробка, три антенны и огоньки.
+  const body = (q, w, h, dp, frame) => {
+    q.box(w, h, dp, M.dark, { bevel: h * 0.3 })
+    for (const z of [1, -1]) q.box(w * 0.92, 0.07, 0.07, frame, { y: h, z: z * dp * 0.46, bevel: 0 })
+    for (const x of [1, -1]) q.box(0.07, 0.07, dp * 0.92, frame, { x: x * w * 0.46, y: h, bevel: 0 })
+    ;[-1, 0, 1].forEach((i) => {
+      const a = [i * w * 0.3, h * 0.8, -dp * 0.35], b = [i * w * 0.44, h + w * 0.5, -dp * 0.5]
+      q.beam(a, b, w * 0.055, frame); q.box(w * 0.1, w * 0.1, w * 0.1, M.white, { x: b[0], y: b[1] - w * 0.05, z: b[2], bevel: 0.03 })
+    })
+    for (let i = 0; i < 4; i++) q.box(w * 0.07, h * 0.24, 0.04, frame, { x: -w * 0.3 + i * w * 0.14, y: h * 0.34, z: dp / 2, bevel: 0 })
+  }
+  ROUTERS.forEach((id) => {
+    const [x, y, z] = N[id]
+    k.box(1.1, 0.3, 1.1, M.gun, { x, y: TOP, z, bevel: 0.1 }); k.box(0.24, y - TOP - 0.3, 0.24, M.steel, { x, y: TOP + 0.3, z, bevel: 0.05 })
+    k.at(x, y, z, () => body(k, 1.75, 0.5, 1.15, M.neonDim))
+  })
+  // Главный роутер на башне.
+  const [tx, ty, tz] = N.top
+  k.cyl(1.5, 0.5, 8, M.gun, { x: tx, y: TOP, z: tz, bevel: 0.14, smooth: false }); k.cyl(0.85, ty - TOP - 0.5, 8, M.brushed, { x: tx, y: TOP + 0.5, z: tz, top: 0.45, smooth: false })
+  for (let i = 1; i < 5; i++) k.ring(0.95 - i * 0.08, 1.15 - i * 0.08, 0.09, 24, M.neonDim, { x: tx, y: TOP + 0.5 + i * 1.45, z: tz })
+  k.at(tx, ty, tz, () => body(k, 4.4, 1.1, 2.4, M.neon))
+  B.add(solid(k, hull))
+
+  // Компьютеры: отправитель бирюзовый, получатель розовый.
+  for (const [id, hex] of [['pc1', '#2de2e6'], ['pc3', '#ff3d8e']]) {
+    const [x, y, z] = N[id], q = B.kit()
+    q.box(1.1, 0.18, 0.8, M.gun, { x, y: TOP, z, bevel: 0.05 }); q.box(0.2, y - TOP - 0.5, 0.2, M.steel, { x, y: TOP, z, bevel: 0.03 })
+    q.at(x, y, z, () => {
+      q.slab(shapes.round(1.9, 1.35, 0.16), 0.16, M.dark, { bevel: 0.04 })
+      q.frame(shapes.round(1.86, 1.31, 0.15), shapes.round(1.68, 1.13, 0.09), 0.05, M.neon, { z: 0.16 })
+      ;[0.26, 0, -0.26].forEach((dy, i) => q.box(1.1 - i * 0.25, 0.09, 0.02, M.neon, { x: -0.06 - i * 0.12, y: dy - 0.05, z: 0.17, bevel: 0 }))
+    })
+    B.add(solid(q, tinted(hex)))
+  }
+
+  const at = (id) => (id.startsWith('pc') ? N[id] : [N[id][0], N[id][1] + (id === 'top' ? 0.55 : 0.25), N[id][2]])
+  const line = (p, q) => Array.from({ length: 17 }, (_, i) => { const t = i / 16; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + Math.sin(Math.PI * t) * 0.35, p[2] + (q[2] - p[2]) * t] })
+  const cables = (list, color, o) => B.add(glowLines(ctx.U, list.map(([p, q], i) => ({ pts: line(at(p), at(q)), color, seed: i * 0.173 })), o))
+  cables([['pc1', 'a'], ['a', 'c'], ['a', 'b'], ['b', 'e'], ['e', 'pc3'], ['a', 'f'], ['f', 'c'], ['c', 'g'], ['g', 'e'], ['f', 'top'], ['g', 'top'], ['c', 'top']], d.color, { w: 0.07, halo: 0.24, base: 0.55, gap: 5, speed: 0.35 })
+  const whole = cables([['c', 'e']], d.color, { w: 0.07, halo: 0.24, base: 0.55, gap: 5, speed: 0.35 })
+  // Порванный кабель: два красных обрубка.
+  const [c0, e0] = [at('c'), at('e')], cut = (a, b) => [a, [a[0] + (b[0] - a[0]) * 0.32, a[1] + (b[1] - a[1]) * 0.32 - 0.5, a[2] + (b[2] - a[2]) * 0.32]]
+  const torn = B.add(glowLines(ctx.U, [cut(c0, e0), cut(e0, c0)].map((pts) => ({ pts, color: '#ff3048' })), { w: 0.18, halo: 0.7, base: 2.4 }))
+  // Крестик в месте обрыва.
+  const xq = B.kit()
+  for (const s of [1, -1]) xq.beam([-0.42, -0.42 * s, 0], [0.42, 0.42 * s, 0], 0.17, M.neon)
+  const cross = solid(xq, tinted('#ff3048', 1.5)); cross.position.set((c0[0] + e0[0]) / 2, (c0[1] + e0[1]) / 2 + 0.35, (c0[2] + e0[2]) / 2); B.add(cross)
+
+  // Два пути: прямой и обход. На пути горят жёлтым кабели и роутеры.
+  const PATHS = [['pc1', 'a', 'c', 'e', 'pc3'], ['pc1', 'a', 'b', 'e', 'pc3']]
+  const roads = PATHS.map((p) => cables(p.slice(1).map((to, i) => [p[i], to]), '#ffbe3c', { w: 0.13, halo: 0.45, base: 0.9, gap: 2.2, speed: 0.9 }))
+  const lit = Object.fromEntries(ROUTERS.map((id) => {
+    const q = B.kit(), [x, y, z] = N[id]
+    q.at(x, y + 0.012, z, () => body(q, 1.79, 0.52, 1.18, M.neon))
+    const m = solid(q, tinted('#ffbe3c', 1.3)); B.add(m)
+    return [id, m]
+  }))
+  const mq = B.kit()
+  mq.box(0.86, 0.56, 0.16, M.neon, { y: -0.28, bevel: 0.04 })
+  for (const z of [0.09, -0.09]) { mq.beam([-0.4, 0.25, z], [0, -0.02, z], 0.06, M.dark); mq.beam([0.4, 0.25, z], [0, -0.02, z], 0.06, M.dark) }
+  const mm = tinted('#ffbe3c', 1.1)
+  const mail = [0, 1, 2].map(() => { const m = solid(mq, mm); B.add(m); return m })
+
+  // Волны связи над главным роутером.
+  const wk = B.kit(); wk.ring(0.975, 1, 0.03, 64, M.neon, { bevel: 0 })
+  const wm = tinted(d.color, 1.2)
+  const waves = [0, 1, 2].map(() => { const w = solid(wk, wm); w.position.set(tx, ty + 3.4, tz); B.add(w); return w })
+
+  B.g.add(labels.mesh([['PC1', 'pc1', '#2de2e6'], ['PC3', 'pc3', '#ff3d8e']].map(([t, id, ink]) => ({ r: labels.text(t, { weight: 700, size: 70 }), h: 0.66, at: [N[id][0], N[id][1] + 1.15, N[id][2]], ax: X, ay: Y, a: 1.6, ink }))))
+  B.shade([...ROUTERS.map((id) => [N[id][0], N[id][2], 1.3, 1.3]), [tx, tz, 3, 3], [N.pc1[0], N.pc1[2], 1.2, 0.9], [N.pc3[0], N.pc3[2], 1.2, 0.9]])
+  nameplate(ctx, B, 'Routing simulator')
+  B.lampAt(0, 6, 2)
+  B.update = (t) => {
+    const c = t % 10, broken = c > 5, n = broken ? 1 : 0, path = PATHS[n]
+    whole.visible = !broken; torn.visible = cross.visible = broken
+    cross.scale.setScalar(1 + Math.max(0, 5.6 - c) * 1.2)
+    torn.material.uniforms.uGain.value = 0.7 + 0.3 * Math.sin(t * 14)
+    // Сразу после обрыва пути нет: роутеры ищут обход.
+    const search = broken && c < 5.9
+    roads.forEach((m, i) => { m.visible = i === n && !search })
+    const on = new Set()
+    mail.forEach((m, i) => {
+      const u = (t * 0.42 + i / 3) % 1, s = u * (path.length - 1), j = Math.min(path.length - 2, Math.floor(s)), f = s - j
+      const p = at(path[j]), q = at(path[j + 1])
+      m.visible = !search
+      m.position.set(p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f + Math.sin(Math.PI * f) * 0.35 + 0.55, p[2] + (q[2] - p[2]) * f + 0.1)
+      m.rotation.z = Math.sin(t * 5 + i * 2) * 0.08
+      if (f < 0.25) on.add(path[j]); if (f > 0.75) on.add(path[j + 1])
+    })
+    ROUTERS.forEach((id, i) => { lit[id].visible = search ? Math.sin(t * 16 + i * 2.1) > 0.4 : on.has(id) })
+    waves.forEach((w, i) => { const u = (t * 0.45 + i / 3) % 1; w.scale.set(0.4 + u * 3.4, 1, 0.4 + u * 3.4); w.position.y = ty + 3.1 + u * 1.6; w.visible = u < 0.85 })
+    B.lamp(1 + 0.15 * Math.sin(t * 2) + (broken ? Math.exp(-(c - 5) * 3) * 0.8 : 0))
+  }
+  return B
+}
+
+const MAKERS = { routing, parser, sender, novostroy, vault, nexus, cipher, neon, daemon, esp, workspace }
 
 export function* buildDistricts(ctx) {
   for (const d of DISTRICTS) {

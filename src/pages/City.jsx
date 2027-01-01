@@ -18,9 +18,11 @@ export default function City() {
     const to = (path) => ({ href: `#${path}`, onClick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); go(path) } })
     return { project: (slug) => to(`/works/${slug}`), works: to('/works'), write: to('/contacts') }
   }, [go])
+  // Основной город на один район больше портфолио.
+  const all = useMemo(() => ({ ...t, title: t.titleAll }), [t])
   return (
     <Suspense fallback={<div style={{ height: '150svh' }} />}>
-      <BoardPage t={t} links={links} scrollTo={lenis ? scrollTo : undefined} closed={portfolio} lock={lock} />
+      <BoardPage t={portfolio ? t : all} links={links} scrollTo={lenis ? scrollTo : undefined} closed={portfolio} lock={lock} />
     </Suspense>
   )
 }
