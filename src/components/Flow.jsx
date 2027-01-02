@@ -223,15 +223,17 @@ export default function Flow() {
       .to(q('.scene__sender'), { rotationY: L.sender.tilt, duration: 0.6 }, T.work - 0.2)
       .fromTo(all('.scene__label'), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12, immediateRender: false }, T.work - 0.2)
 
+    // В fromTo каждое свойство из «откуда» повторяется в «куда»: иначе при повторе сцены GSAP сбрасывает его в ноль и элемент прыгает.
     // Сообщения летят в парсер: лишние гаснут, заказ вылетает вперёд.
     all('.scene__msg').forEach((m, i) => {
       const y = L.bubbles.y[i % L.bubbles.y.length]
       const at = T.work + i * 0.3
-      tl.fromTo(m, { x: L.bubbles.fromX, y, scale: 1 }, { autoAlpha: 1, x: L.parser.x + 20 + rnd(i) * 140, duration: 0.75, ease: 'power2.out', immediateRender: false }, at)
+      tl.fromTo(m, { x: L.bubbles.fromX, y, scale: 1 }, { autoAlpha: 1, x: L.parser.x + 20 + rnd(i) * 140, y, scale: 1, duration: 0.75, ease: 'power2.out', immediateRender: false }, at)
         .to(m, { autoAlpha: 0, scale: 0.7, y: y + 30, duration: 0.35, ease: 'power2.in' }, at + 0.85)
     })
     const tag = q('.scene__tag')
-    tl.fromTo(tag, { x: L.bubbles.fromX, y: L.parser.y + L.parser.h * 0.4, scale: 0.8 }, { autoAlpha: 1, x: L.parser.x + 60, scale: 1, duration: 0.6, immediateRender: false }, T.work + 1.9)
+    const tagY = L.parser.y + L.parser.h * 0.4
+    tl.fromTo(tag, { x: L.bubbles.fromX, y: tagY, scale: 0.8 }, { autoAlpha: 1, x: L.parser.x + 60, y: tagY, scale: 1, duration: 0.6, immediateRender: false }, T.work + 1.9)
       .to(tag, { scale: 1.12, y: L.parser.y + L.parser.h - 90, duration: 0.6, ease: 'back.out(2)' }, T.work + 2.6)
       .fromTo(q('.scene__tag b'), { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(3)', immediateRender: false }, T.work + 2.9)
 
