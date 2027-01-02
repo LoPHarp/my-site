@@ -669,25 +669,36 @@ a.merge__part:hover { background: color-mix(in srgb, var(--c) 16%, var(--bg-2));
 .merge__pulse { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.06 1.2; animation: merge 2.8s linear infinite; }
 @keyframes merge { from { stroke-dashoffset: 0.06; } to { stroke-dashoffset: -1.2; } }
 .merge__hub { display: inline-flex; align-items: center; gap: 0.7rem; padding: 1.1rem clamp(1.6rem, 5vw, 4rem); border-radius: 999px; background: var(--accent); color: #000; font-size: var(--fs-h3); box-shadow: 0 0 4rem -0.8rem var(--accent); }
-.multi__group { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-.multi__group > h3 { margin-bottom: 1.2rem; font-size: var(--fs-h3); color: var(--accent); }
-.multi .viewer { display: flex; flex-direction: column; }
-.multi .viewer__tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.multi .viewer__tabs button { padding: 0.5rem 1rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-family: inherit; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; transform: none; }
+/* Шапка прозрачная: на этой длинной странице подкладываем под неё фон, чтобы заголовки уезжали под неё, а не накладывались. */
+body:has(.multi) .header::before { content: ''; position: absolute; inset: 0 0 -1.5rem; z-index: -1; background: linear-gradient(var(--bg) 62%, transparent); pointer-events: none; }
+/* Функции: всё по центру. Сверху ровные ряды названий, под ними крупный снимок, под ним пояснение. */
+.multi__funcs > .big-title, .multi__looks > .big-title { text-align: center; }
+.multi__group { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.multi__group > h3 { margin-bottom: 1.5rem; font-size: var(--fs-h3); color: var(--accent); text-align: center; }
+.multi .viewer { display: flex; flex-direction: column; align-items: center; }
+.multi .viewer__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; width: 100%; max-width: 78rem; }
+.multi .viewer__tabs button { flex: 0 0 calc((100% - 2.5rem) / 6); display: flex; align-items: center; justify-content: center; min-height: 2.7rem; padding: 0.35rem 0.7rem; border-radius: 0.8rem; box-shadow: inset 0 0 0 1px var(--line); font-family: inherit; font-size: 0.92rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-align: center; transform: none; }
 .multi .viewer__tabs button.is-on { background: var(--accent); box-shadow: none; color: #000; }
-.multi .viewer__text { margin: 1.2rem 0 1.5rem; max-width: 70ch; min-height: 3.4em; }
-.multi .viewer__stage { width: 100%; max-width: 72rem; aspect-ratio: 1600 / 1000; }
+/* Ширина снимка считается от высоты экрана, чтобы названия, снимок и подпись помещались вместе. */
+.multi .viewer__stage { order: 1; width: min(100%, max(38rem, (100svh - 23rem) * 1.6)); max-width: 78rem; margin-top: 1.5rem; aspect-ratio: 1600 / 1000; }
+.multi .viewer__stage img { box-shadow: 0 0 0 1px var(--line), 0 2rem 6rem -2.5rem color-mix(in srgb, var(--accent) 55%, transparent); }
+.multi .viewer__text { order: 2; margin: 1.5rem auto 0; max-width: 60ch; min-height: 3.4em; text-align: center; }
 .multi__looks { padding-top: 0; }
-.multi__looks .lead { margin: 1.5rem 0 3.5rem; }
-.multi__looks .forms { align-items: start; row-gap: 4rem; }
+.multi__looks .lead { margin: 1.5rem auto 3.5rem; text-align: center; }
+.multi__looks .forms { align-items: start; row-gap: 4rem; max-width: 78rem; margin-inline: auto; }
+.multi__looks figure { text-align: center; }
+.multi__looks figure p { margin-inline: auto; }
 .multi__looks figure:first-child { grid-column: 1 / -1; }
 .multi__looks img { width: 100%; height: auto; }
 .multi__care { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--gap); }
 .multi__care li { padding: 1rem 0; border-top: 1px solid var(--line); font-size: 1.15rem; }
 .multi__facts { list-style: none; padding: 0; margin: 2rem 0; color: var(--muted); }
+@media (max-width: 1199px) { .multi .viewer__tabs button { flex-basis: calc((100% - 1.5rem) / 4); } }
 @media (max-width: 959px) {
-  .multi .viewer__tabs { flex-wrap: nowrap; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
-  .multi .viewer__tabs button { padding: 0.5rem 1rem; }
-  .multi .viewer__text { min-height: 6em; }
+  /* Телефон: названия листаются лентой, снимок на всю ширину. */
+  .multi .viewer__tabs { flex-wrap: nowrap; justify-content: flex-start; width: auto; align-self: stretch; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .multi .viewer__tabs button { flex: none; padding: 0.5rem 1rem; }
+  .multi .viewer__stage { width: 100%; margin-top: 1rem; }
+  .multi .viewer__text { min-height: 6em; margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .card__ring::before { animation: none; } .merge__pulse { display: none; } }
