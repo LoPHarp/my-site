@@ -50,7 +50,7 @@
     },
     {
       "name": "Нейросети",
-      "main": "ChatGPT, Gemini, Grok, Claude",
+      "main": "Claude, Gemini, Grok, ChatGPT",
       "text": "Работаю с ними с 2022 года, в том числе с Claude Code. Музыку и голос делал в сервисах Google, видео и локальные модели (Ollama) запускал на своей видеокарте. Обучал модели на PyTorch и встраивал их в программу на C++."
     },
     {

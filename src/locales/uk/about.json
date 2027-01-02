@@ -50,7 +50,7 @@
     },
     {
       "name": "Нейромережі",
-      "main": "ChatGPT, Gemini, Grok, Claude",
+      "main": "Claude, Gemini, Grok, ChatGPT",
       "text": "Працюю з ними з 2022 року, зокрема з Claude Code. Музику й голос робив у сервісах Google, відео та локальні моделі (Ollama) запускав на своїй відеокарті. Навчав моделі на PyTorch і вбудовував їх у програму на C++."
     },
     {
