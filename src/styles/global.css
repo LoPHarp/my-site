@@ -646,3 +646,48 @@ ul { list-style: none; padding: 0; }
   .funcs__list button { padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hop__mail { animation: none; transform: translateX(50%); } }
+
+/* Главная работа в списке: еле заметный огонёк бежит по краю карточки. Крутится один слой, это дёшево и на слабом телефоне. */
+.card--star { border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.card__ring { position: absolute; inset: 0; z-index: 2; padding: 1.5px; border-radius: 23px; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.card__ring::before { content: ''; position: absolute; left: 50%; top: 50%; width: 220%; aspect-ratio: 1; background: conic-gradient(transparent 0 62%, color-mix(in srgb, var(--accent) 85%, transparent) 78%, transparent 86%); animation: ring 8s linear infinite; }
+@keyframes ring { from { transform: translate(-50%, -50%) rotate(0turn); } to { transform: translate(-50%, -50%) rotate(1turn); } }
+
+/* Страница Telegram Мультитула */
+.merge { text-align: center; }
+.merge .big-title { text-wrap: balance; }
+.merge__parts { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 56rem; margin: 2.5rem auto 0; align-items: end; }
+.merge__part { justify-self: center; max-width: calc(100% - 0.4rem); padding: 0.8rem clamp(0.7rem, 2vw, 1.8rem); border-radius: 999px; background: var(--bg-2); box-shadow: inset 0 0 0 1.5px var(--c); font-family: var(--font-display); font-weight: 600; font-size: clamp(0.72rem, 1.6vw, 1.15rem); line-height: 1.25; overflow-wrap: anywhere; }
+.merge__part { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.merge__part img { width: clamp(1.1rem, 3vw, 1.7rem); height: auto; }
+.merge__hub img { width: clamp(1.8rem, 4vw, 2.6rem); height: auto; }
+@media (max-width: 600px) { .merge__part { flex-direction: column; gap: 0.35rem; width: calc(100% - 0.4rem); padding: 0.6rem 0.15rem; border-radius: 1rem; font-size: 0.66rem; } .merge__parts { align-items: stretch; } }
+a.merge__part:hover { background: color-mix(in srgb, var(--c) 16%, var(--bg-2)); }
+.merge__svg { display: block; width: 100%; max-width: 56rem; margin: 0 auto; }
+.merge__line, .merge__pulse { stroke-width: 2; vector-effect: none; }
+.merge__line { opacity: 0.55; stroke-dasharray: 1; }
+.merge__pulse { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.06 1.2; animation: merge 2.8s linear infinite; }
+@keyframes merge { from { stroke-dashoffset: 0.06; } to { stroke-dashoffset: -1.2; } }
+.merge__hub { display: inline-flex; align-items: center; gap: 0.7rem; padding: 1.1rem clamp(1.6rem, 5vw, 4rem); border-radius: 999px; background: var(--accent); color: #000; font-size: var(--fs-h3); box-shadow: 0 0 4rem -0.8rem var(--accent); }
+.multi__group { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.multi__group > h3 { margin-bottom: 1.2rem; font-size: var(--fs-h3); color: var(--accent); }
+.multi .viewer { display: flex; flex-direction: column; }
+.multi .viewer__tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.multi .viewer__tabs button { padding: 0.5rem 1rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-family: inherit; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; transform: none; }
+.multi .viewer__tabs button.is-on { background: var(--accent); box-shadow: none; color: #000; }
+.multi .viewer__text { margin: 1.2rem 0 1.5rem; max-width: 70ch; min-height: 3.4em; }
+.multi .viewer__stage { width: 100%; max-width: 72rem; aspect-ratio: 1600 / 1000; }
+.multi__looks { padding-top: 0; }
+.multi__looks .lead { margin: 1.5rem 0 3.5rem; }
+.multi__looks .forms { align-items: start; row-gap: 4rem; }
+.multi__looks figure:first-child { grid-column: 1 / -1; }
+.multi__looks img { width: 100%; height: auto; }
+.multi__care { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--gap); }
+.multi__care li { padding: 1rem 0; border-top: 1px solid var(--line); font-size: 1.15rem; }
+.multi__facts { list-style: none; padding: 0; margin: 2rem 0; color: var(--muted); }
+@media (max-width: 959px) {
+  .multi .viewer__tabs { flex-wrap: nowrap; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .multi .viewer__tabs button { padding: 0.5rem 1rem; }
+  .multi .viewer__text { min-height: 6em; }
+}
+@media (prefers-reduced-motion: reduce) { .card__ring::before { animation: none; } .merge__pulse { display: none; } }

@@ -104,11 +104,14 @@ export const projects = [
     cover: 'workspace/card',
   },
   {
-    slug: 'telegram-toolkit',
+    slug: 'telegram-multitool',
     category: 'telegram',
-    year: '2026',
-    stack: ['Python', 'Telethon', 'Desktop UI'],
-    accent: '#ff6b4a',
+    year: '2027',
+    // У проекта своя страница: src/pages/TelegramMultitool.jsx
+    stack: ['Python', 'Telethon', 'PySide6', 'Qt Quick', 'SQLite', 'qasync', 'Claude Code'],
+    accent: '#6b9bfa',
+    featured: true, // в «Работах» стоит первой, с бегущей рамкой
+    cover: 'multitool/card',
   },
   {
     slug: 'automations',

@@ -28,7 +28,7 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <div className="card-wrap" data-reveal>
-      <TLink ref={ref} to={`/works/${project.slug}`} className={project.cover ? 'card card--cover' : 'card'} data-cursor="link" style={{ '--accent': project.accent }}>
+      <TLink ref={ref} to={`/works/${project.slug}`} className={`card${project.cover ? ' card--cover' : ''}${project.featured ? ' card--star' : ''}`} data-cursor="link" style={{ '--accent': project.accent }}>
         {project.cover && <CardCover base={import.meta.env.BASE_URL + project.cover} calm={project.coverCalm} />}
         <span className="card__num">{String(index + 1).padStart(2, '0')}</span>
         {!project.cover && <span className="card__glow" />}
@@ -38,6 +38,7 @@ export default function ProjectCard({ project, index }) {
           <span className="card__text">{card.short}</span>
         </span>
         <span className="card__arrow">↗</span>
+        {project.featured && <span className="card__ring" aria-hidden="true" />}
       </TLink>
     </div>
   )

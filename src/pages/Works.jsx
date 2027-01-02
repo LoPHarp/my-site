@@ -10,7 +10,8 @@ export default function Works() {
   const [cat, setCat] = useState('all')
   const root = useRef(null)
   const { works: t, categories: names } = useText('site')
-  const list = cat === 'all' ? projects : projects.filter((p) => p.category === cat)
+  // Главная работа стоит первой, остальные в обычном порядке.
+  const list = (cat === 'all' ? projects : projects.filter((p) => p.category === cat)).toSorted((a, b) => !!b.featured - !!a.featured)
 
   useGSAP(() => { revealBlocks(root.current) }, { scope: root })
   useGSAP(() => {

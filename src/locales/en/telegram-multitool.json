@@ -1,0 +1,336 @@
+{
+  "card": {
+    "title": "Telegram Multitool",
+    "short": "Finds jobs in chats, drafts the reply and runs your ads. Parser, broadcaster and auto-reply in one app."
+  },
+  "kicker": "Desktop app",
+  "title": [
+    "Telegram",
+    "Multitool"
+  ],
+  "lead": "One app for working with orders in Telegram. The parser finds an order in chats, auto-reply prepares the answer and the broadcaster posts your ads. All in one window.",
+  "film": "Video about the app: an order from a chat, the reply, posting ads",
+  "note": "The app is in Russian. Chats, people and figures are invented.",
+  "merge": {
+    "title": "There were two tools. Now there is one",
+    "label": "Diagram: parser, broadcaster and auto-reply merge into one app",
+    "parser": "Parser",
+    "sender": "Broadcaster",
+    "reply": "Auto-reply",
+    "hub": "Multitool"
+  },
+  "relay": {
+    "title": "The way of one order",
+    "label": "Show the way of an order",
+    "steps": [
+      {
+        "title": "A person writes in a chat",
+        "text": "They need a website. They send the message and go back to their chats."
+      },
+      {
+        "title": "The parser found the order",
+        "text": "A couple of seconds later the message is in the app's feed."
+      },
+      {
+        "title": "Neural networks checked it",
+        "text": "Free filters, then two models: is the person looking for a contractor, and does the order fit."
+      },
+      {
+        "title": "Auto-reply suggested what to write",
+        "text": "The first message is ready: from your prices and in your style."
+      },
+      {
+        "title": "You pressed Send",
+        "text": "The person gets the message. They open it and see that you are still typing."
+      },
+      {
+        "title": "The talk goes on by itself",
+        "text": "The app answers in short messages like a real person and finds out the details and the phone. All that is left is to call."
+      }
+    ]
+  },
+  "funcs": {
+    "title": "Everything inside",
+    "alt": "App screen",
+    "groups": {
+      "parser": {
+        "title": "Parser: finds orders",
+        "list": {
+          "parser-feed": {
+            "title": "Order feed",
+            "text": "The app reads the chosen chats and shows the orders it found. Each one lists the checks it passed."
+          },
+          "parser-dropped": {
+            "title": "Dropped, with a reason",
+            "text": "Nothing vanishes silently: every dropped message says what stopped it. The “This is an order” button fixes a mistake."
+          },
+          "parser-chats": {
+            "title": "Choosing chats",
+            "text": "Tick the groups, channels and topics to read. Chats can be sorted into your own folders."
+          },
+          "parser-filters": {
+            "title": "Free filtering",
+            "text": "Ads, repeats, short messages and stop words are cut without a neural network. Only likely orders reach the paid check."
+          },
+          "parser-models": {
+            "title": "Neural network chain",
+            "text": "A message goes down through blocks: a cheap model drops the noise, a strong one decides. You see the price of a thousand messages."
+          },
+          "parser-block": {
+            "title": "Testing a block",
+            "text": "Try any block on your own message and see what the model answers and why."
+          },
+          "parser-card": {
+            "title": "Order card",
+            "text": "You design the message the bot sends: photo, budget, urgency, link to the author. A preview sits next to it."
+          },
+          "parser-bot": {
+            "title": "Bot and chat",
+            "text": "Cards arrive in the Telegram chat you choose. Each setup can have its own bot."
+          },
+          "parser-stats": {
+            "title": "Statistics",
+            "text": "How many messages were read, dropped for free, dropped by a neural network, and how many orders arrived."
+          },
+          "parser-schemes": {
+            "title": "Several setups",
+            "text": "Each kind of order has its own chats, filters and bot. They run at the same time."
+          },
+          "parser-money": {
+            "title": "Neural network costs",
+            "text": "Spending by day and the price of one found order."
+          },
+          "parser-extra": {
+            "title": "Missed and edited",
+            "text": "If the computer was off, the app goes through what came in. If the author edits a message, the card updates itself."
+          }
+        }
+      },
+      "reply": {
+        "title": "Auto-reply: holds the conversation",
+        "list": {
+          "reply-draft": {
+            "title": "A reply ready to go",
+            "text": "The parser found an order and the first message is already written. Send it, edit it or ask for a rewrite."
+          },
+          "reply-talks": {
+            "title": "Conversations",
+            "text": "All chats in one place, with what is already known: the task, dates, phone. When it is complete, you can call."
+          },
+          "reply-listen": {
+            "title": "Who gets a reply",
+            "text": "People the parser found, people who answered your ad, or any new person. Contacts and friends are left alone."
+          },
+          "reply-about": {
+            "title": "What to tell",
+            "text": "Prices, dates and promises come only from your text. Anything else is answered by a human."
+          },
+          "reply-examples": {
+            "title": "Your style",
+            "text": "Give examples of your replies and the app picks up your words, length and greeting."
+          },
+          "reply-models": {
+            "title": "Who writes the replies",
+            "text": "Free simple rules, a neural network by key, or Claude Code on subscription. One model reads, another writes, a third checks."
+          },
+          "reply-pauses": {
+            "title": "Human pauses",
+            "text": "The app reads, thinks and types at a normal speed. A preview shows how the other person will see it."
+          },
+          "reply-sending": {
+            "title": "Who presses Send",
+            "text": "You in the window, you with a button in Telegram, or the app itself. It can ask only about the first message."
+          },
+          "reply-trial": {
+            "title": "Dry run",
+            "text": "Paste any message and see what the scenario would answer. Nothing is sent."
+          },
+          "reply-bots": {
+            "title": "Helper bots",
+            "text": "A bot sends you the reply to check, calls you when a human is needed and delivers the finished order with all details."
+          },
+          "reply-limits": {
+            "title": "Accounts and limits",
+            "text": "No more than four new people a day, pauses between them and a spending cap. Telegram restrictions are checked automatically."
+          }
+        }
+      },
+      "sender": {
+        "title": "Broadcaster: posts your ads",
+        "list": {
+          "sender-chats": {
+            "title": "My chats",
+            "text": "All groups and channels of the account, with search. Turn on the ones to post in."
+          },
+          "sender-post": {
+            "title": "The ad",
+            "text": "Text, photos and formatting, with an exact preview of the message. You can send it to yourself first."
+          },
+          "sender-words": {
+            "title": "New wording each time",
+            "text": "Word variants go in curly brackets, so the ad comes out differently. A button shows a new mix."
+          },
+          "sender-topics": {
+            "title": "Group topics",
+            "text": "In groups with topics you tick the ones you need. Each topic can have its own text."
+          },
+          "sender-schedule": {
+            "title": "Schedule",
+            "text": "By weekday, every few days or on exact calendar dates. The time inside the window is random."
+          },
+          "sender-spread": {
+            "title": "Spread automatically",
+            "text": "The app finds the freer days and shows the moves before you agree."
+          },
+          "sender-calendar": {
+            "title": "Shared calendar",
+            "text": "The whole month on one screen: what went out, what is coming and which days are closed."
+          },
+          "sender-queue": {
+            "title": "Queue",
+            "text": "The next posts with their times. A one-off post is added here too."
+          },
+          "sender-guard": {
+            "title": "Ban protection",
+            "text": "A random 4 to 10 minute pause between chats, a daily post limit, daytime hours and blocked days."
+          },
+          "sender-check": {
+            "title": "Chat check",
+            "text": "Before posting you see where you may write and where it is forbidden or you are asked to wait."
+          },
+          "sender-history": {
+            "title": "History",
+            "text": "What went where and how many views it got. A failure has its reason in plain words."
+          },
+          "sender-stats": {
+            "title": "Statistics",
+            "text": "Views, errors and posting hours, by day and by chat."
+          }
+        }
+      },
+      "helper": {
+        "title": "Claude Code: an assistant on subscription",
+        "list": {
+          "helper-connect": {
+            "title": "Control by words",
+            "text": "Claude Code connects to the app and sets it up at your request. It never sees keys or tokens."
+          },
+          "helper-collect": {
+            "title": "Collecting messages",
+            "text": "New messages from chosen chats go into one file, with no neural networks and no cost."
+          },
+          "helper-consent": {
+            "title": "Waiting for approval",
+            "text": "Claude suggests whom to answer and what, and explains why. Nothing goes out without your click."
+          },
+          "helper-answers": {
+            "title": "People's answers",
+            "text": "The correspondence with everyone you replied to is visible right in the app."
+          }
+        }
+      },
+      "common": {
+        "title": "Across the whole app",
+        "list": {
+          "app-output": {
+            "title": "Output panel",
+            "text": "A live line for every action: what the parser found, what auto-reply sent, what was posted. Next to it, Problems with a hint what to do."
+          },
+          "app-search": {
+            "title": "Search everything",
+            "text": "Ctrl+K opens any page, chat, setup or scenario from a few letters."
+          },
+          "set-accounts": {
+            "title": "One sign-in",
+            "text": "You sign in to Telegram once and the account works in every section. There can be several accounts."
+          },
+          "set-keys": {
+            "title": "Neural network keys",
+            "text": "Claude, OpenAI, Gemini and others. Keys are stored only on this computer and hidden on screen."
+          },
+          "set-prices": {
+            "title": "Model prices",
+            "text": "Costs are counted from them. If a company changes a price, you can correct it."
+          },
+          "set-blacklist": {
+            "title": "Blacklist",
+            "text": "One for the whole app: the parser does not read these people and auto-reply does not write to them."
+          },
+          "set-computer": {
+            "title": "Window and computer",
+            "text": "Interface size, start with the system, animations. A copy of the broadcaster data is saved every day."
+          }
+        }
+      }
+    }
+  },
+  "looks": {
+    "title": "Five window layouts",
+    "lead": "The window adapts to a big monitor, half a screen and large text.",
+    "list": {
+      "look-wide": {
+        "title": "Big monitor",
+        "text": "Tree, page, person details and panel are visible at once."
+      },
+      "look-work": {
+        "title": "Work only",
+        "text": "Tree and panel are hidden, the page gets all the room."
+      },
+      "look-large": {
+        "title": "Large text",
+        "text": "The whole interface scales to the size you need, here 140%."
+      },
+      "look-half": {
+        "title": "Half a screen",
+        "text": "The tree hides itself, the calendar and panel stay."
+      },
+      "look-half-talk": {
+        "title": "Chat next to another app",
+        "text": "A conversation fits in half a screen."
+      }
+    }
+  },
+  "care": {
+    "title": "Looks after your account",
+    "list": [
+      "Random 4 to 10 minute pause between chats",
+      "No more than four new people a day",
+      "Daily limit on posts and spending",
+      "At night replies wait for the morning",
+      "A chat where posting is forbidden switches itself off",
+      "Telegram restrictions are checked every six hours",
+      "The first message goes only after your Send, if you choose so"
+    ],
+    "facts": [
+      "103 automatic tests",
+      "Runs on Linux (not tested on Windows)",
+      "Keys and chats stay only on the owner's computer"
+    ]
+  },
+  "ads": {
+    "title": "The way of one ad",
+    "label": "Show the way of an ad",
+    "steps": [
+      {
+        "title": "You pick groups and times",
+        "text": "The queue shows what goes out where. You change the time right in the row."
+      },
+      {
+        "title": "Posts go out by themselves",
+        "text": "The time comes and the ad goes to the group. The computer does it without you."
+      },
+      {
+        "title": "First group",
+        "text": "A person opens the group: the ad went out 2 minutes ago."
+      },
+      {
+        "title": "Second group",
+        "text": "Here it went out 15 minutes ago, and others are already writing below."
+      },
+      {
+        "title": "Third group",
+        "text": "An hour has passed here. The person scrolls up and sees the same ad."
+      }
+    ]
+  }
+}
