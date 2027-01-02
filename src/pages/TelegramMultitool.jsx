@@ -8,7 +8,7 @@ import Viewer from '../components/Viewer.jsx'
 import Merge from '../components/Merge.jsx'
 import NextProject from '../components/NextProject.jsx'
 import { getProject } from '../data/projects.js'
-import { steps, adSteps, sections, looks } from '../data/multitool.js'
+import { sections, looks } from '../data/multitool.js'
 import { media, useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
 import { revealTitle, revealBlocks } from '../lib/effects.js'
@@ -46,9 +46,9 @@ export default function TelegramMultitool() {
         <p className="parser__note">{t.note}</p>
       </div>
 
-      <Relay src={`${dir}path`} steps={steps.map((s, i) => ({ ...s, ...t.relay.steps[i] }))} title={t.relay.title} label={t.relay.label} />
+      <Relay src={`${dir}path`} steps={t.relay.steps} title={t.relay.title} label={t.relay.label} />
 
-      <Relay src={`${dir}ads`} steps={adSteps.map((s, i) => ({ ...s, ...t.ads.steps[i] }))} title={t.ads.title} label={t.ads.label} />
+      <Relay src={`${dir}ads`} steps={t.ads.steps} title={t.ads.title} label={t.ads.label} />
 
       <section className="section multi__funcs">
         <h2 className="display big-title">{t.funcs.title}</h2>

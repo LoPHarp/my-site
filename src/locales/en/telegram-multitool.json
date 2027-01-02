@@ -10,7 +10,7 @@
   ],
   "lead": "One app for working with orders in Telegram. The parser finds an order in chats, auto-reply prepares the answer and the broadcaster posts your ads. All in one window.",
   "film": "Video about the app: an order from a chat, the reply, posting ads",
-  "note": "The app is in Russian. Chats, people and figures are invented.",
+  "note": "Chats, people and figures are invented.",
   "merge": {
     "title": "There were two tools. Now there is one",
     "label": "Diagram: parser, broadcaster and auto-reply merge into one app",
@@ -24,26 +24,32 @@
     "label": "Show the way of an order",
     "steps": [
       {
+        "at": 0.0,
         "title": "A person writes in a chat",
         "text": "They need a website. They send the message and go back to their chats."
       },
       {
+        "at": 3.8,
         "title": "The parser found the order",
         "text": "A couple of seconds later the message is in the app's feed."
       },
       {
+        "at": 6.7,
         "title": "Neural networks checked it",
         "text": "Free filters, then two models: is the person looking for a contractor, and does the order fit."
       },
       {
+        "at": 9.1,
         "title": "Auto-reply suggested what to write",
         "text": "The first message is ready: from your prices and in your style."
       },
       {
+        "at": 14.5,
         "title": "You pressed Send",
         "text": "The person gets the message. They open it and see that you are still typing."
       },
       {
+        "at": 20.5,
         "title": "The talk goes on by itself",
         "text": "The app answers in short messages like a real person and finds out the details and the phone. All that is left is to call."
       }
@@ -86,14 +92,14 @@
           },
           "parser-bot": {
             "title": "Bot and chat",
-            "text": "Cards arrive in the Telegram chat you choose. Each setup can have its own bot."
+            "text": "Cards arrive in the Telegram chat you choose. Each flow can have its own bot."
           },
           "parser-stats": {
             "title": "Statistics",
             "text": "How many messages were read, dropped for free, dropped by a neural network, and how many orders arrived."
           },
           "parser-schemes": {
-            "title": "Several setups",
+            "title": "Several flows",
             "text": "Each kind of order has its own chats, filters and bot. They run at the same time."
           },
           "parser-money": {
@@ -142,7 +148,7 @@
             "text": "You in the window, you with a button in Telegram, or the app itself. It can ask only about the first message."
           },
           "reply-trial": {
-            "title": "Dry run",
+            "title": "Trial",
             "text": "Paste any message and see what the scenario would answer. Nothing is sent."
           },
           "reply-bots": {
@@ -220,7 +226,7 @@
             "text": "New messages from chosen chats go into one file, with no neural networks and no cost."
           },
           "helper-consent": {
-            "title": "Waiting for approval",
+            "title": "To confirm",
             "text": "Claude suggests whom to answer and what, and explains why. Nothing goes out without your click."
           },
           "helper-answers": {
@@ -238,7 +244,7 @@
           },
           "app-search": {
             "title": "Search everything",
-            "text": "Ctrl+K opens any page, chat, setup or scenario from a few letters."
+            "text": "Ctrl+K opens any page, chat, flow or scenario from a few letters."
           },
           "set-accounts": {
             "title": "One sign-in",
@@ -302,9 +308,10 @@
       "The first message goes only after your Send, if you choose so"
     ],
     "facts": [
-      "103 automatic tests",
+      "107 automated checks",
       "Runs on Linux (not tested on Windows)",
-      "Keys and chats stay only on the owner's computer"
+      "Keys and chats stay only on the owner's computer",
+      "Interface in four languages"
     ]
   },
   "ads": {
@@ -312,22 +319,27 @@
     "label": "Show the way of an ad",
     "steps": [
       {
+        "at": 0.0,
         "title": "You pick groups and times",
         "text": "The queue shows what goes out where. You change the time right in the row."
       },
       {
+        "at": 4.0,
         "title": "Posts go out by themselves",
         "text": "The time comes and the ad goes to the group. The computer does it without you."
       },
       {
+        "at": 12.9,
         "title": "First group",
         "text": "A person opens the group: the ad went out 2 minutes ago."
       },
       {
+        "at": 16.2,
         "title": "Second group",
         "text": "Here it went out 15 minutes ago, and others are already writing below."
       },
       {
+        "at": 21.2,
         "title": "Third group",
         "text": "An hour has passed here. The person scrolls up and sees the same ad."
       }
