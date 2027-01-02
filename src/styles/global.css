@@ -209,14 +209,44 @@ ul { list-style: none; padding: 0; }
 .chip:hover { border-color: var(--accent); }
 .chip.is-on { background: var(--accent); color: #000; border-color: var(--accent); }
 
-/* Схема со стрелками */
-.flow__svg { width: 100%; max-width: 62.5rem; display: block; margin: 0 auto; overflow: visible; }
-.flow__svg path { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.flow__node rect { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.5; }
-.flow__node text { fill: var(--fg); font-family: var(--font-display); font-weight: 600; font-size: 22px; }
-.flow__node--hub rect { stroke: var(--accent); }
-.flow__node--hub text { font-size: 18px; }
-.flow__node { transform-box: fill-box; transform-origin: center; }
+/* Схема: две программы сходятся в Мультитул */
+.flow__map { display: grid; grid-template-columns: auto minmax(5rem, 16rem) minmax(0, 36rem); justify-content: center; align-items: center; }
+.flow__tools { display: grid; align-self: stretch; grid-template-rows: 1fr 1fr; align-items: center; justify-items: stretch; }
+.flow__tool { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 2rem 1rem 1.2rem; border-radius: 999px; background: var(--bg-2); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent); font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; transition: background 0.3s; }
+.flow__tool:hover { background: color-mix(in srgb, var(--c) 16%, var(--bg-2)); }
+.flow__tool img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.flow__lines { display: block; width: 100%; height: 100%; align-self: stretch; min-height: 0; overflow: visible; }
+.flow__lines--tall { display: none; }
+.flow__lines path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.flow__line { stroke-width: 2; opacity: 0.5; }
+.flow__pulse { stroke-width: 4; stroke-dasharray: 18 600; animation: flow 3s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -600; } }
+.flow__card { position: relative; display: grid; gap: 0.7rem; padding: 1rem 1rem 1.4rem; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: var(--bg-2); box-shadow: 0 2rem 7rem -2.5rem color-mix(in srgb, var(--accent) 60%, transparent); transition: transform 0.5s var(--ease); }
+.flow__card:hover { transform: translateY(-6px); }
+.flow__card:focus-visible, .flow__tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.flow__shot { width: 100%; height: auto; border-radius: 12px; }
+.flow__name { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.4rem; padding-inline: 0.5rem; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.15; }
+.flow__name img { width: 2.6rem; height: auto; }
+.flow__text { padding-inline: 0.5rem; color: var(--muted); }
+.flow__open { padding-inline: 0.5rem; color: var(--accent); font-weight: 600; }
+/* Широкий экран: карточка лежачая, блок остаётся невысоким. */
+@media (min-width: 1200px) {
+  .flow__map { grid-template-columns: auto minmax(4rem, 12rem) minmax(0, 54rem); }
+  .flow__card { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 1rem; align-items: center; padding: 1rem; }
+  .flow__shot { grid-row: 1 / -1; }
+  .flow__name { grid-column: 2; grid-row: 2; margin-top: 0; font-size: 1.5rem; }
+  .flow__text { grid-column: 2; grid-row: 3; }
+  .flow__open { grid-column: 2; grid-row: 4; }
+}
+@media (max-width: 959px) {
+  .flow__map { grid-template-columns: minmax(0, 1fr); }
+  .flow__tools { grid-template-rows: none; grid-template-columns: 1fr 1fr; justify-items: center; }
+  .flow__tool { gap: 0.5rem; padding: 0.7rem 1rem 0.7rem 0.8rem; font-size: 0.85rem; max-width: calc(100% - 0.4rem); }
+  .flow__tool img { width: 1.8rem; height: 1.8rem; }
+  .flow__lines--wide { display: none; }
+  .flow__lines--tall { display: block; height: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .flow__pulse { display: none; } }
 
 /* Теги и ряды */
 .tags { display: flex; flex-wrap: wrap; gap: 0.7rem; }

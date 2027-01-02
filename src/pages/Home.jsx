@@ -5,7 +5,8 @@ import HeroTitle from '../components/HeroTitle.jsx'
 import Marquee from '../components/Marquee.jsx'
 import About from '../components/About.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
-import { projects } from '../data/projects.js'
+import Flow from '../components/Flow.jsx'
+import { getProject } from '../data/projects.js'
 import { services } from '../data/services.js'
 import { useText } from '../lib/i18n.js'
 import { gsap, useGSAP, reduceMotion } from '../lib/gsap.js'
@@ -15,6 +16,9 @@ const stack = [
   'Python', 'Telegram', 'React', 'Node.js', 'WebSocket', 'ESP32', 'PostgreSQL', 'Docker', 'TypeScript', 'asyncio', 'Telethon',
   'SQLite', 'Nginx', 'Linux', 'Go', 'C', 'C++', 'Lisp', 'PlatformIO', 'systemd', 'REST API', 'AES-GCM', 'Argon2', 'GSAP', 'Vite', 'Git',
 ]
+
+// Работы на главной, в этом порядке (выбор Дениса).
+const featured = ['novostroy', 'telegram-multitool', 'websocket-daemon', 'neon-front'].map(getProject)
 
 const CODE = [
   'const app = express()', 'app.post("/order", async (req) => {', '  await db.insert(order)', '  bot.sendMessage(chatId, text)', '})',
@@ -82,14 +86,7 @@ export default function Home() {
     revealBlocks(el)
     parallax(el)
     el.querySelectorAll('.big-title').forEach((t) => revealTitle(t, { scroll: true }))
-    drawPaths(el.querySelector('.flow__svg'), el.querySelector('.flow'), { start: 'top 65%', end: 'center 45%', scrub: 1 })
     drawPaths(el.querySelector('.how__line'), el.querySelector('.how__wrap'), { start: 'top 70%', end: 'bottom 70%', scrub: 1 })
-    if (!reduceMotion) {
-      gsap.from(el.querySelectorAll('.flow__node'), {
-        scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.25,
-        scrollTrigger: { trigger: el.querySelector('.flow'), start: 'top 70%' },
-      })
-    }
   }, { scope: root })
 
   return (
@@ -124,7 +121,7 @@ export default function Home() {
         <p className="kicker" data-reveal>{t.worksKicker}</p>
         <h2 className="display big-title">{t.worksTitle}</h2>
         <div className="grid">
-          {projects.slice(0, 4).map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
+          {featured.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
         </div>
         <div className="center center--pair" data-reveal>
           <Magnetic><TLink to="/works" className="btn" data-cursor="link">{t.allWorks} →</TLink></Magnetic>
@@ -137,14 +134,7 @@ export default function Home() {
       <section className="section flow">
         <p className="kicker" data-reveal>{t.flowKicker}</p>
         <h2 className="display big-title">{t.flowTitle}</h2>
-        <svg className="flow__svg" viewBox="0 0 1000 440" fill="none" role="img" aria-label={t.flowLabel}>
-          <path data-draw d="M250 110 C 450 110, 480 220, 680 220" />
-          <path data-draw d="M250 330 C 450 330, 480 220, 680 220" />
-          <path data-draw d="M664 206 L 684 220 L 664 234" />
-          <g className="flow__node"><rect x="30" y="70" width="220" height="80" rx="40" /><text x="140" y="116" textAnchor="middle">{t.flowParser}</text></g>
-          <g className="flow__node"><rect x="30" y="290" width="220" height="80" rx="40" /><text x="140" y="336" textAnchor="middle">{t.flowSender}</text></g>
-          <g className="flow__node flow__node--hub"><rect x="690" y="170" width="300" height="100" rx="50" /><text x="840" y="226" textAnchor="middle">{t.flowTool}</text></g>
-        </svg>
+        <Flow />
       </section>
 
       <section className="section how">
