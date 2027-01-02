@@ -131,9 +131,7 @@ export default function Home() {
 
       <About />
 
-      <section className="section flow">
-        <p className="kicker" data-reveal>{t.flowKicker}</p>
-        <h2 className="display big-title">{t.flowTitle}</h2>
+      <section className="flow">
         <Flow />
       </section>
 
