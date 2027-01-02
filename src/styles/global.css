@@ -330,6 +330,8 @@ ul { list-style: none; padding: 0; }
 .footer__cta { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); text-transform: uppercase; letter-spacing: -0.03em; line-height: 1; }
 .footer__row { flex-wrap: wrap; display: flex; gap: 2rem; margin-top: 4rem; color: var(--muted); font-size: 0.9rem; }
 .footer__row a:hover { color: var(--accent); }
+.footer--plain { padding-top: 2rem; }
+.footer--plain .footer__row { margin-top: 0; }
 
 /* Компактный режим (масштаб браузера выше ~200% или узкий экран): фото уходит в «Обо мне», текст по центру и крупнее. */
 @media (max-width: 959px) {
