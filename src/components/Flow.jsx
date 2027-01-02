@@ -249,7 +249,7 @@ export default function Flow() {
       .to(all('.scene__winglow'), { autoAlpha: 0, duration: 0.6 }, T.melt - 0.65)
       .to(wins, { '--ring': 0, duration: 0.6, ease: 'sine.inOut' }, T.melt - 0.65)
     if (morph) tl.set(wins, { autoAlpha: 0 }, T.melt).set(multi, { autoAlpha: 1 }, T.whole - 0.02)
-    else tl.to(wins, { autoAlpha: 0, duration: 1.2 }, T.melt).to(multi, { autoAlpha: 1, duration: 1.2 }, T.mixed)
+    else tl.to(wins, { autoAlpha: 0, duration: 1.2 }, T.melt).to(multi, { autoAlpha: 1, duration: 1.2 }, T.melt + 0.6)
     tl.fromTo(glow, { opacity: 0 }, { opacity: 0.9, duration: 0.7, ease: 'sine.inOut', immediateRender: false }, T.whole)
 
     // 4. Один заказ по шагам, потом рассылка, потом Claude. Справа всегда что-то одно.
